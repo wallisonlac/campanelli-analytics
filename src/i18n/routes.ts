@@ -16,6 +16,7 @@ export const routes = {
   svcAutomation:{ pt: "/pt/servicos/automacao-de-relatorios/",    en: "/en/services/report-automation/" },
   offer:      { pt: "/pt/mapa-de-oportunidades/", en: "/en/opportunity-map/" },
   svcFabric:    { pt: "/pt/servicos/engenharia-de-dados-fabric/", en: "/en/services/data-engineering-fabric/" },
+  svcPremiumFabric: { pt: "/pt/migracao-power-bi-premium-fabric/", en: "/en/power-bi-premium-to-fabric/" },
 } as const;
 
 export type PageKey = keyof typeof routes;

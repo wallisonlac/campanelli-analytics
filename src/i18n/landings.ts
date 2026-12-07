@@ -2,7 +2,7 @@
 // key, with PT and EN versions. Meta titles/descriptions live in pt.json/en.json.
 import type { Lang } from "./routes";
 
-export type LandingKey = "svcPowerBI" | "svcAutomation" | "svcFabric";
+export type LandingKey = "svcPowerBI" | "svcAutomation" | "svcFabric" | "svcPremiumFabric";
 
 interface Landing {
   eyebrow: string;
@@ -304,6 +304,102 @@ export const landings: Record<LandingKey, Record<Lang, Landing>> = {
       ],
       cta: { title: "Planning a move to the cloud?", text: "Spend 30 minutes with us on the right architecture for your data." },
       serviceName: "Data engineering with Microsoft Fabric and Azure",
+    },
+  },
+  svcPremiumFabric: {
+    pt: {
+      eyebrow: "Migração Power BI Premium → Microsoft Fabric",
+      title: "Seu Power BI Premium vai acabar no fim do contrato. Migre para o Fabric sem parar os relatórios.",
+      subtitle:
+        "A Microsoft não vende nem renova mais as capacidades Power BI Premium (P SKU). Planejamos e executamos a mudança para capacidade Fabric (F SKU), com o tamanho certo e sem surpresas no custo.",
+      pains: {
+        title: "O que muda para quem usa Power BI Premium",
+        items: [
+          "A capacidade P SKU deixa de existir no fim do contrato atual",
+          "A migração não é automática, cada workspace precisa ser reatribuído",
+          "Sem uma capacidade F SKU pronta, o conteúdo entra em período de carência e depois fica inacessível",
+          "Dimensionar a F SKU errada gera throttling ou custo desnecessário",
+          "Gateways, permissões e atualizações agendadas precisam ser validados",
+        ],
+      },
+      solution: {
+        title: "Como fazemos a migração",
+        text:
+          "Levantamos o uso real da capacidade atual, definimos a F SKU adequada, movemos os workspaces por etapas e validamos cada relatório antes de desligar o P SKU. Depois mostramos o que o Fabric passa a permitir no mesmo contrato, como lakehouse e engenharia de dados.",
+        items: [
+          "Inventário de workspaces, modelos, gateways e atualizações",
+          "Dimensionamento da F SKU com base no uso medido",
+          "Plano de migração por ondas, sem janela de indisponibilidade",
+          "Validação de relatórios, permissões e agendamentos",
+          "Controle de custo e pausa/escala da capacidade",
+          "Roteiro opcional para lakehouse e engenharia de dados no Fabric",
+        ],
+      },
+      steps: {
+        title: "Como funciona o projeto",
+        items: [
+          { title: "Assessment", text: "Medimos o uso atual e mapeamos riscos e dependências." },
+          { title: "Plano", text: "Definimos a F SKU, a região e a ordem das ondas de migração." },
+          { title: "Migração", text: "Reatribuímos os workspaces e validamos cada relatório." },
+          { title: "Otimização", text: "Ajustamos capacidade e custo e só então o P SKU é cancelado." },
+        ],
+      },
+      stack: ["Microsoft Fabric", "Power BI", "Fabric Capacity Metrics", "Azure", "Microsoft 365 admin"],
+      faq: [
+        { q: "Posso continuar renovando o Power BI Premium?", a: "Não. A Microsoft deixou de vender e renovar as capacidades P SKU. A continuidade é pela capacidade Fabric (F SKU)." },
+        { q: "A migração é automática?", a: "Não. É preciso contratar a F SKU no Azure, reatribuir os workspaces e validar. O P SKU também precisa ser cancelado manualmente depois." },
+        { q: "Quando devo começar?", a: "Antes do vencimento do contrato. Assessment, arquitetura e testes levam semanas, e deixar para a última hora aumenta o risco." },
+        { q: "Vocês já trabalham com Fabric?", a: "Sim. Entregamos projetos de plataforma de dados em Microsoft Fabric e Azure para empresas na Europa." },
+      ],
+      cta: { title: "Quando vence o seu contrato Premium?", text: "Em 30 minutos avaliamos o seu cenário e o caminho mais seguro para o Fabric." },
+      serviceName: "Migração de Power BI Premium para Microsoft Fabric",
+    },
+    en: {
+      eyebrow: "Power BI Premium → Microsoft Fabric migration",
+      title: "Your Power BI Premium capacity ends with your contract. Move to Fabric without stopping your reports.",
+      subtitle:
+        "Microsoft no longer sells or renews Power BI Premium capacities (P SKU). We plan and run the move to Fabric capacity (F SKU), right-sized and with no cost surprises.",
+      pains: {
+        title: "What changes for Power BI Premium customers",
+        items: [
+          "Your P SKU capacity ends with your current agreement",
+          "Migration is not automatic, every workspace must be reassigned",
+          "Without an F SKU in place, content enters a grace period and then becomes inaccessible",
+          "A wrongly sized F SKU means throttling or wasted spend",
+          "Gateways, permissions and scheduled refreshes must be validated",
+        ],
+      },
+      solution: {
+        title: "How we run the migration",
+        text:
+          "We measure how your current capacity is really used, pick the right F SKU, move workspaces in waves and validate every report before the P SKU is switched off. Then we show what Fabric unlocks in the same contract, such as lakehouse and data engineering.",
+        items: [
+          "Inventory of workspaces, models, gateways and refreshes",
+          "F SKU sizing based on measured usage",
+          "Wave-based migration plan with no downtime window",
+          "Validation of reports, permissions and schedules",
+          "Cost control, pause and scale of capacity",
+          "Optional roadmap for lakehouse and data engineering on Fabric",
+        ],
+      },
+      steps: {
+        title: "How the project works",
+        items: [
+          { title: "Assessment", text: "We measure current usage and map risks and dependencies." },
+          { title: "Plan", text: "We choose the F SKU, the region and the order of migration waves." },
+          { title: "Migration", text: "We reassign workspaces and validate every report." },
+          { title: "Optimise", text: "We tune capacity and cost, and only then is the P SKU cancelled." },
+        ],
+      },
+      stack: ["Microsoft Fabric", "Power BI", "Fabric Capacity Metrics", "Azure", "Microsoft 365 admin"],
+      faq: [
+        { q: "Can I keep renewing Power BI Premium?", a: "No. Microsoft stopped selling and renewing P SKU capacities. Continuity is through Fabric capacity (F SKU)." },
+        { q: "Is the migration automatic?", a: "No. You buy the F SKU in Azure, reassign workspaces and validate. The P SKU must also be cancelled manually afterwards." },
+        { q: "When should I start?", a: "Before your agreement ends. Assessment, architecture and testing take weeks, and leaving it to the last minute adds risk." },
+        { q: "Do you already work with Fabric?", a: "Yes. We have delivered data platform projects on Microsoft Fabric and Azure for companies in Europe." },
+      ],
+      cta: { title: "When does your Premium agreement end?", text: "In 30 minutes we review your setup and the safest path to Fabric." },
+      serviceName: "Power BI Premium to Microsoft Fabric migration",
     },
   },
 };

@@ -54,6 +54,10 @@
     "offer": {
       "title": "Mapa de oportunidades em dados e automação | Campanelli Analytics",
       "description": "Chamada gratuita de 30 minutos para mapear até 3 oportunidades de dados, BI e automação em um processo da sua prefeitura ou empresa."
+    },
+    "svcPremiumFabric": {
+      "title": "Migração Power BI Premium para Microsoft Fabric | Campanelli Analytics",
+      "description": "A Microsoft não vende mais Power BI Premium (P SKU). Planejamos e executamos a migração para capacidade Fabric (F SKU) sem interromper os seus relatórios."
     }
   },
   "nav": {
@@ -229,8 +233,8 @@
   "services": {
     "hero": {
       "eyebrow": "Serviços",
-      "title": "Automação, dados e BI com resultado mensurável.",
-      "subtitle": "Cada projeto começa por uma pergunta simples: quanto tempo e dinheiro este processo custa hoje? A partir daí, escolhemos a solução mais enxuta que resolve."
+      "title": "Projetos de dados ponta a ponta, do sistema de origem à decisão.",
+      "subtitle": "Integramos ERP e planilhas, construímos a engenharia de dados, entregamos painéis e automatizamos relatórios e fechamento. O resultado é uma base confiável, pronta para BI e para IA."
     },
     "items": [
       {
@@ -281,7 +285,8 @@
           "Databricks, Snowflake, Spark / PySpark",
           "Arquitetura lakehouse e data warehouse",
           "Orquestração, monitoramento e custos",
-          "Migração on-premises para nuvem"
+          "Migração on-premises para nuvem",
+          "Migração Power BI Premium (P SKU) para Microsoft Fabric (F SKU)"
         ],
         "outcome": "Uma plataforma que cresce com a operação, sem retrabalho a cada nova área."
       },
@@ -297,6 +302,19 @@
           "Python, Azure AI, modelos de linguagem"
         ],
         "outcome": "Tarefas repetitivas de análise feitas em escala, com revisão humana onde precisa."
+      },
+      {
+        "id": "reforma-tributaria",
+        "title": "Dados para a Reforma Tributária",
+        "summary": "Cadastros, conciliações e indicadores preparados para a convivência entre o regime atual e CBS/IBS. Trabalhamos a camada de dados, junto da sua contabilidade ou consultoria tributária.",
+        "bullets": [
+          "Saneamento de cadastros de clientes, fornecedores e produtos",
+          "Integração entre ERP, fiscal e financeiro",
+          "Conciliação automática de documentos fiscais",
+          "Painel de acompanhamento do impacto CBS/IBS",
+          "Não substitui a consultoria tributária, complementa"
+        ],
+        "outcome": "Dados fiscais confiáveis para atravessar a transição sem surpresas no caixa."
       }
     ],
     "partners": {

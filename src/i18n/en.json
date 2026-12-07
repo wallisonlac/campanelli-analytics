@@ -54,6 +54,10 @@
     "offer": {
       "title": "Data and automation opportunity map | Campanelli Analytics",
       "description": "Free 30-minute call to map up to 3 data, BI and automation opportunities in one of your processes."
+    },
+    "svcPremiumFabric": {
+      "title": "Power BI Premium to Microsoft Fabric Migration | Campanelli Analytics",
+      "description": "Microsoft no longer sells Power BI Premium P SKUs. We plan and run your move to Fabric capacity (F SKU) without disrupting your reports."
     }
   },
   "nav": {
@@ -229,8 +233,8 @@
   "services": {
     "hero": {
       "eyebrow": "Services",
-      "title": "Automation, data and BI with measurable outcomes.",
-      "subtitle": "Every project starts with one question: what does this process cost you today in time and money? From there, we choose the leanest solution that solves it."
+      "title": "End-to-end data projects, from source system to decision.",
+      "subtitle": "We integrate ERPs and spreadsheets, build the data engineering, deliver dashboards and automate reporting and month-end close. The result is a trusted data foundation, ready for BI and AI."
     },
     "items": [
       {
@@ -281,7 +285,8 @@
           "Databricks, Snowflake, Spark / PySpark",
           "Lakehouse and data warehouse architecture",
           "Orchestration, monitoring and cost control",
-          "On-premises to cloud migration"
+          "On-premises to cloud migration",
+          "Power BI Premium (P SKU) to Microsoft Fabric (F SKU) migration"
         ],
         "outcome": "A platform that grows with the business, without rework for every new area."
       },
@@ -297,6 +302,19 @@
           "Python, Azure AI, language models"
         ],
         "outcome": "Repetitive analysis done at scale, with human review where it matters."
+      },
+      {
+        "id": "tax-reform",
+        "title": "Data for Brazil's tax reform",
+        "summary": "Master data, reconciliations and indicators ready for the transition between the current regime and CBS/IBS. We handle the data layer, alongside your accountants or tax advisors.",
+        "bullets": [
+          "Customer, supplier and product master data clean-up",
+          "ERP, tax and finance integration",
+          "Automated reconciliation of tax documents",
+          "CBS/IBS impact tracking dashboard",
+          "Complements, does not replace, tax advisory"
+        ],
+        "outcome": "Reliable tax data to get through the transition without cash-flow surprises."
       }
     ],
     "partners": {
