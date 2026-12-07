@@ -13,7 +13,9 @@ const { lang, page, title, description, ogLocale, noindex = false } = Astro.prop
 const canonical = `${SITE}${routes[page][lang]}`;
 const ptUrl = `${SITE}${routes[page].pt}`;
 const enUrl = `${SITE}${routes[page].en}`;
-const ogImage = `${SITE}/og-${lang}.png`;
+// Pages with their own share image; the rest use the site default.
+const ogByPage: Partial<Record<string, string>> = { svcPremiumFabric: "og-premium", offer: "og-mapa" };
+const ogImage = `${SITE}/${ogByPage[page] ?? "og"}-${lang}.png`;
 
 const orgSchema = {
   "@context": "https://schema.org",
