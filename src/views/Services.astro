@@ -8,9 +8,9 @@ export interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const c = t(lang);
 const s = c.services;
-const icons = ["automation", "data", "bi", "cloud", "ai"];
+const icons = ["automation", "data", "bi", "cloud", "ai", "data"];
 // Dedicated landing page per service row (by position), where one exists.
-const landingFor = ["svcAutomation", "svcFabric", "svcPowerBI", "svcFabric", null] as const;
+const landingFor = ["svcAutomation", "svcFabric", "svcPowerBI", "svcPremiumFabric", null, null] as const;
 ---
 <BaseLayout lang={lang} page="services">
   <PageHero eyebrow={s.hero.eyebrow} title={s.hero.title} subtitle={s.hero.subtitle}>
