@@ -36,7 +36,8 @@ const year = new Date().getFullYear();
     <span>&copy; {year} {c.footer.company}</span>
     <span>
       <a href={href("privacy", lang)}>{c.footer.privacy}</a> ·
-      <a href={href("terms", lang)}>{c.footer.terms}</a>
+      <a href={href("terms", lang)}>{c.footer.terms}</a> ·
+      <a href="#" data-cookie-prefs>{lang === "pt" ? "Cookies" : "Cookies"}</a>
     </span>
   </div>
 </footer>

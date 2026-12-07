@@ -3,18 +3,58 @@
   "htmlLang": "pt-BR",
   "ogLocale": "pt_BR",
   "meta": {
-    "home": { "title": "Campanelli Analytics | Automação, Engenharia de Dados e BI", "description": "Automatizamos processos, integramos sistemas e construímos bancos de dados e painéis que reduzem custo operacional. Empresas e governos no Brasil e na Europa." },
-    "services": { "title": "Serviços | Automação de processos, dados e BI | Campanelli Analytics", "description": "Automação de processos, bancos de dados e engenharia de dados, BI e painéis de gestão, plataformas em nuvem (Microsoft Fabric, Azure) e IA aplicada." },
-    "publicSector": { "title": "Prefeituras e Setor Público | Campanelli Analytics", "description": "Automação e dados para prefeituras: arrecadação, hora extra, prestação de contas, saúde e painel do gabinete. Fazer mais com a mesma equipe, dentro da Lei 14.133." },
-    "cases": { "title": "Cases | Projetos em governo, saúde, energia e indústria | Campanelli Analytics", "description": "Projetos de dados, automação e BI entregues para governo, saúde pública, energia, óleo & gás, saneamento, semicondutores e indústria no Brasil e na Europa." },
-    "about": { "title": "Sobre | Campanelli Analytics", "description": "Empresa brasileira de engenharia de dados, automação e BI, com sede em Minas Gerais e operação em Lisboa. Conheça a empresa e o fundador." },
-    "contact": { "title": "Contato | Agende um diagnóstico gratuito | Campanelli Analytics", "description": "Conte o seu desafio de dados ou automação. Agende uma conversa de 30 minutos ou fale pelo WhatsApp." },
-    "privacy": { "title": "Política de Privacidade | Campanelli Analytics", "description": "Como a Campanelli Analytics trata os dados enviados por este site." },
-    "terms": { "title": "Termos de Uso | Campanelli Analytics", "description": "Termos de uso do site da Campanelli Analytics." },
-    "thanks": { "title": "Mensagem recebida | Campanelli Analytics", "description": "Obrigado pelo contato." },
-    "svcPowerBI": { "title": "Migração de Excel para Power BI | Consultoria Power BI | Campanelli Analytics", "description": "Migramos planilhas complexas e relatórios manuais para Power BI: modelo em estrela, DAX, atualização automática e validação linha a linha. Atendimento remoto no Brasil e em Portugal." },
-    "svcAutomation": { "title": "Automação de Relatórios e Processos | Campanelli Analytics", "description": "Automatizamos relatórios, conciliações e fechamentos com Python, SQL, Power Automate e Power BI. Menos horas manuais e menos erros, sem trocar de sistema." },
-    "svcFabric": { "title": "Engenharia de Dados com Microsoft Fabric e Azure | Campanelli Analytics", "description": "Pipelines, lakehouse e data warehouse em Microsoft Fabric e Azure, migração de SSIS para a nuvem e modelos prontos para Power BI." }
+    "home": {
+      "title": "Campanelli Analytics | Automação, Engenharia de Dados e BI",
+      "description": "Automatizamos processos, integramos sistemas e construímos bancos de dados e painéis que reduzem custo operacional. Empresas e governos no Brasil e na Europa."
+    },
+    "services": {
+      "title": "Serviços | Automação de processos, dados e BI | Campanelli Analytics",
+      "description": "Automação de processos, bancos de dados e engenharia de dados, BI e painéis de gestão, plataformas em nuvem (Microsoft Fabric, Azure) e IA aplicada."
+    },
+    "publicSector": {
+      "title": "Prefeituras e Setor Público | Campanelli Analytics",
+      "description": "Automação e dados para prefeituras: arrecadação, hora extra, prestação de contas, saúde e painel do gabinete. Fazer mais com a mesma equipe, dentro da Lei 14.133."
+    },
+    "cases": {
+      "title": "Cases | Projetos em governo, saúde, energia e indústria | Campanelli Analytics",
+      "description": "Projetos de dados, automação e BI entregues para governo, saúde pública, energia, óleo & gás, saneamento, semicondutores e indústria no Brasil e na Europa."
+    },
+    "about": {
+      "title": "Sobre | Campanelli Analytics",
+      "description": "Empresa brasileira de engenharia de dados, automação e BI, com sede em Minas Gerais e operação em Lisboa. Conheça a empresa e o fundador."
+    },
+    "contact": {
+      "title": "Contato | Agende um diagnóstico gratuito | Campanelli Analytics",
+      "description": "Conte o seu desafio de dados ou automação. Agende uma conversa de 30 minutos ou fale pelo WhatsApp."
+    },
+    "privacy": {
+      "title": "Política de Privacidade | Campanelli Analytics",
+      "description": "Como a Campanelli Analytics trata os dados enviados por este site."
+    },
+    "terms": {
+      "title": "Termos de Uso | Campanelli Analytics",
+      "description": "Termos de uso do site da Campanelli Analytics."
+    },
+    "thanks": {
+      "title": "Mensagem recebida | Campanelli Analytics",
+      "description": "Obrigado pelo contato."
+    },
+    "svcPowerBI": {
+      "title": "Migração de Excel para Power BI | Consultoria Power BI | Campanelli Analytics",
+      "description": "Migramos planilhas complexas e relatórios manuais para Power BI: modelo em estrela, DAX, atualização automática e validação linha a linha. Atendimento remoto no Brasil e em Portugal."
+    },
+    "svcAutomation": {
+      "title": "Automação de Relatórios e Processos | Campanelli Analytics",
+      "description": "Automatizamos relatórios, conciliações e fechamentos com Python, SQL, Power Automate e Power BI. Menos horas manuais e menos erros, sem trocar de sistema."
+    },
+    "svcFabric": {
+      "title": "Engenharia de Dados com Microsoft Fabric e Azure | Campanelli Analytics",
+      "description": "Pipelines, lakehouse e data warehouse em Microsoft Fabric e Azure, migração de SSIS para a nuvem e modelos prontos para Power BI."
+    },
+    "offer": {
+      "title": "Mapa de oportunidades em dados e automação | Campanelli Analytics",
+      "description": "Chamada gratuita de 30 minutos para mapear até 3 oportunidades de dados, BI e automação em um processo da sua prefeitura ou empresa."
+    }
   },
   "nav": {
     "home": "Início",
@@ -48,22 +88,55 @@
       "title": "Menos trabalho manual. Mais decisões com dados.",
       "subtitle": "Automatizamos processos, integramos sistemas e construímos bancos de dados e painéis que reduzem o custo operacional, para empresas e governos no Brasil e na Europa.",
       "trustLabel": "Experiência em projetos para",
-      "trust": ["Governo", "Saúde pública", "Energia", "Óleo & gás", "Saneamento", "Semicondutores", "Automotivo", "Indústria"]
+      "trust": [
+        "Governo",
+        "Saúde pública",
+        "Energia",
+        "Óleo & gás",
+        "Saneamento",
+        "Semicondutores",
+        "Automotivo",
+        "Indústria"
+      ]
     },
     "stats": [
-      { "value": "9", "label": "setores atendidos" },
-      { "value": "4+", "label": "países com projetos entregues" },
-      { "value": "2 continentes", "label": "Brasil e Europa" },
-      { "value": "PT · EN · ES", "label": "atendimento em três idiomas" }
+      {
+        "value": "9",
+        "label": "setores atendidos"
+      },
+      {
+        "value": "4+",
+        "label": "países com projetos entregues"
+      },
+      {
+        "value": "2 continentes",
+        "label": "Brasil e Europa"
+      },
+      {
+        "value": "PT · EN · ES",
+        "label": "atendimento em três idiomas"
+      }
     ],
     "pains": {
       "eyebrow": "Onde atuamos",
       "title": "Se a sua operação vive assim, dá para automatizar.",
       "items": [
-        { "title": "Planilhas e retrabalho", "text": "Equipes gastando horas copiando dados entre planilhas, e-mails e sistemas." },
-        { "title": "Sistemas que não conversam", "text": "Cada área com a sua base, e nenhum número bate na reunião." },
-        { "title": "Relatórios que levam dias", "text": "Fechamento, indicadores e prestação de contas montados à mão todo mês." },
-        { "title": "Custo de pessoal subindo", "text": "Hora extra e novas contratações só para dar conta do operacional." }
+        {
+          "title": "Planilhas e retrabalho",
+          "text": "Equipes gastando horas copiando dados entre planilhas, e-mails e sistemas."
+        },
+        {
+          "title": "Sistemas que não conversam",
+          "text": "Cada área com a sua base, e nenhum número bate na reunião."
+        },
+        {
+          "title": "Relatórios que levam dias",
+          "text": "Fechamento, indicadores e prestação de contas montados à mão todo mês."
+        },
+        {
+          "title": "Custo de pessoal subindo",
+          "text": "Hora extra e novas contratações só para dar conta do operacional."
+        }
       ]
     },
     "services": {
@@ -75,9 +148,21 @@
       "eyebrow": "Para quem",
       "title": "Atendemos três perfis de cliente.",
       "items": [
-        { "title": "Prefeituras e órgãos públicos", "text": "Automação e dados para fazer mais com a mesma equipe: arrecadação, folha, prestação de contas, saúde e gabinete.", "page": "publicSector" },
-        { "title": "Empresas no Brasil e na Europa", "text": "Indústria, energia, saúde, serviços. Menos custo operacional, dados confiáveis e plataformas que escalam.", "page": "services" },
-        { "title": "Consultorias e integradores", "text": "Capacidade sênior sob demanda em Microsoft Fabric, Azure, Power BI e engenharia de dados, por projeto ou subcontratação.", "page": "contact" }
+        {
+          "title": "Prefeituras e órgãos públicos",
+          "text": "Automação e dados para fazer mais com a mesma equipe: arrecadação, folha, prestação de contas, saúde e gabinete.",
+          "page": "publicSector"
+        },
+        {
+          "title": "Empresas no Brasil e na Europa",
+          "text": "Indústria, energia, saúde, serviços. Menos custo operacional, dados confiáveis e plataformas que escalam.",
+          "page": "services"
+        },
+        {
+          "title": "Consultorias e integradores",
+          "text": "Capacidade sênior sob demanda em Microsoft Fabric, Azure, Power BI e engenharia de dados, por projeto ou subcontratação.",
+          "page": "contact"
+        }
       ]
     },
     "casesPreview": {
@@ -89,20 +174,44 @@
       "eyebrow": "Como trabalhamos",
       "title": "Partimos do básico. Entregamos resultados. Depois escalamos.",
       "steps": [
-        { "title": "Diagnóstico", "text": "Conversa gratuita de 30 minutos e mapeamento dos processos que mais consomem tempo e dinheiro." },
-        { "title": "Piloto", "text": "Uma frente de alto retorno, entregue em semanas, com resultado medido antes de ampliar." },
-        { "title": "Escala", "text": "Expansão para outras áreas, reaproveitando a base de dados e os modelos já construídos." },
-        { "title": "Sustentação", "text": "Suporte, evolução contínua e transferência de conhecimento para a sua equipe." }
+        {
+          "title": "Diagnóstico",
+          "text": "Conversa gratuita de 30 minutos e mapeamento dos processos que mais consomem tempo e dinheiro."
+        },
+        {
+          "title": "Piloto",
+          "text": "Uma frente de alto retorno, entregue em semanas, com resultado medido antes de ampliar."
+        },
+        {
+          "title": "Escala",
+          "text": "Expansão para outras áreas, reaproveitando a base de dados e os modelos já construídos."
+        },
+        {
+          "title": "Sustentação",
+          "text": "Suporte, evolução contínua e transferência de conhecimento para a sua equipe."
+        }
       ]
     },
     "models": {
       "eyebrow": "Modelos de contratação",
       "title": "Flexível para o seu orçamento.",
       "items": [
-        { "title": "Projeto fechado", "text": "Escopo, prazo e preço definidos." },
-        { "title": "Banco de horas", "text": "Contratação por hora, para demandas contínuas." },
-        { "title": "Profissional dedicado", "text": "Especialista sênior alocado no seu time." },
-        { "title": "Subcontratação", "text": "Para consultorias e integradores." }
+        {
+          "title": "Projeto fechado",
+          "text": "Escopo, prazo e preço definidos."
+        },
+        {
+          "title": "Banco de horas",
+          "text": "Contratação por hora, para demandas contínuas."
+        },
+        {
+          "title": "Profissional dedicado",
+          "text": "Especialista sênior alocado no seu time."
+        },
+        {
+          "title": "Subcontratação",
+          "text": "Para consultorias e integradores."
+        }
       ]
     },
     "founder": {
@@ -128,35 +237,65 @@
         "id": "automacao",
         "title": "Automação de processos",
         "summary": "Rotinas manuais viram fluxos automáticos: extração, conferência, conciliação, relatórios e alertas.",
-        "bullets": ["Automação de rotinas, relatórios e fechamentos", "Integração entre sistemas, APIs e planilhas", "Conciliação e validação automática de dados", "Alertas e notificações por e-mail ou Teams", "Power Automate, Python, SQL, VBA"],
+        "bullets": [
+          "Automação de rotinas, relatórios e fechamentos",
+          "Integração entre sistemas, APIs e planilhas",
+          "Conciliação e validação automática de dados",
+          "Alertas e notificações por e-mail ou Teams",
+          "Power Automate, Python, SQL, VBA"
+        ],
         "outcome": "Menos horas operacionais, menos erro humano e equipe livre para o que importa."
       },
       {
         "id": "dados",
         "title": "Bancos de dados e engenharia de dados",
         "summary": "Uma base única e confiável, alimentada automaticamente a partir de todos os seus sistemas.",
-        "bullets": ["Modelagem e criação de bancos de dados", "Pipelines ETL/ELT e integração de fontes", "Migração de legados (Excel, Access, SSIS)", "Qualidade, documentação e governança de dados", "SQL Server, Oracle, PostgreSQL"],
+        "bullets": [
+          "Modelagem e criação de bancos de dados",
+          "Pipelines ETL/ELT e integração de fontes",
+          "Migração de legados (Excel, Access, SSIS)",
+          "Qualidade, documentação e governança de dados",
+          "SQL Server, Oracle, PostgreSQL"
+        ],
         "outcome": "Um número só para cada indicador, sem planilha paralela."
       },
       {
         "id": "bi",
         "title": "BI e painéis de gestão",
         "summary": "Painéis executivos e operacionais que se atualizam sozinhos e respondem às perguntas da gestão.",
-        "bullets": ["Power BI, DAX e modelagem em estrela", "Definição de KPIs e metas", "Painéis executivos e operacionais", "Migração de relatórios em Excel para Power BI", "Modelos de custeio e rateio"],
+        "bullets": [
+          "Power BI, DAX e modelagem em estrela",
+          "Definição de KPIs e metas",
+          "Painéis executivos e operacionais",
+          "Migração de relatórios em Excel para Power BI",
+          "Modelos de custeio e rateio"
+        ],
         "outcome": "Decisões em minutos, não em dias de fechamento."
       },
       {
         "id": "cloud",
         "title": "Plataformas de dados em nuvem",
         "summary": "Arquitetura moderna para empresas que precisam escalar dados com segurança e governança.",
-        "bullets": ["Microsoft Fabric e Azure", "Databricks, Snowflake, Spark / PySpark", "Arquitetura lakehouse e data warehouse", "Orquestração, monitoramento e custos", "Migração on-premises para nuvem"],
+        "bullets": [
+          "Microsoft Fabric e Azure",
+          "Databricks, Snowflake, Spark / PySpark",
+          "Arquitetura lakehouse e data warehouse",
+          "Orquestração, monitoramento e custos",
+          "Migração on-premises para nuvem"
+        ],
         "outcome": "Uma plataforma que cresce com a operação, sem retrabalho a cada nova área."
       },
       {
         "id": "ia",
         "title": "IA aplicada",
         "summary": "Inteligência artificial onde ela gera retorno concreto, em cima de dados confiáveis.",
-        "bullets": ["Classificação e extração de documentos", "Previsão de demanda, receita e custos", "Detecção de anomalias e fraudes", "Assistentes de IA integrados aos seus dados", "Python, Azure AI, modelos de linguagem"],
+        "bullets": [
+          "Classificação e extração de documentos",
+          "Previsão de demanda, receita e custos",
+          "Detecção de anomalias e fraudes",
+          "Assistentes de IA integrados aos seus dados",
+          "Python, Azure AI, modelos de linguagem"
+        ],
         "outcome": "Tarefas repetitivas de análise feitas em escala, com revisão humana onde precisa."
       }
     ],
@@ -188,18 +327,42 @@
       "eyebrow": "O que entregamos",
       "title": "Frentes de automação e dados para a gestão municipal.",
       "items": [
-        { "title": "Arrecadação e dívida ativa", "text": "Cruzamento de cadastros (IPTU, ISS, alvarás), régua de cobrança e painel de inadimplência. É a frente que costuma se pagar com receita nova." },
-        { "title": "Folha, frequência e hora extra", "text": "Controle automático de horas extras por secretaria, com alertas de limite de despesa com pessoal." },
-        { "title": "Prestação de contas e transparência", "text": "Relatórios para o Tribunal de Contas, RREO/RGF e portal da transparência gerados automaticamente." },
-        { "title": "Saúde", "text": "Painéis da atenção primária, filas e indicadores que impactam repasses federais." },
-        { "title": "Educação", "text": "Matrículas, frequência escolar, transporte e merenda em um só painel." },
-        { "title": "Painel do gabinete", "text": "As metas de todas as secretarias em uma tela, atualizada automaticamente." }
+        {
+          "title": "Arrecadação e dívida ativa",
+          "text": "Cruzamento de cadastros (IPTU, ISS, alvarás), régua de cobrança e painel de inadimplência. É a frente que costuma se pagar com receita nova."
+        },
+        {
+          "title": "Folha, frequência e hora extra",
+          "text": "Controle automático de horas extras por secretaria, com alertas de limite de despesa com pessoal."
+        },
+        {
+          "title": "Prestação de contas e transparência",
+          "text": "Relatórios para o Tribunal de Contas, RREO/RGF e portal da transparência gerados automaticamente."
+        },
+        {
+          "title": "Saúde",
+          "text": "Painéis da atenção primária, filas e indicadores que impactam repasses federais."
+        },
+        {
+          "title": "Educação",
+          "text": "Matrículas, frequência escolar, transporte e merenda em um só painel."
+        },
+        {
+          "title": "Painel do gabinete",
+          "text": "As metas de todas as secretarias em uma tela, atualizada automaticamente."
+        }
       ]
     },
     "results": {
       "eyebrow": "O que muda",
       "title": "Resultado para a gestão e para o cidadão.",
-      "items": ["Menos horas extras e retrabalho", "Mais arrecadação própria", "Menos risco de apontamentos no Tribunal de Contas", "Servidores focados no atendimento, não na planilha", "Decisões baseadas em dados"]
+      "items": [
+        "Menos horas extras e retrabalho",
+        "Mais arrecadação própria",
+        "Menos risco de apontamentos no Tribunal de Contas",
+        "Servidores focados no atendimento, não na planilha",
+        "Decisões baseadas em dados"
+      ]
     },
     "experience": {
       "title": "Experiência em governo e saúde pública",
@@ -209,13 +372,30 @@
       "eyebrow": "Como contratar",
       "title": "Um caminho simples e dentro da lei.",
       "steps": [
-        { "title": "Diagnóstico sem custo", "text": "Mapeamos os processos de uma ou mais secretarias e estimamos as horas e os reais economizados." },
-        { "title": "Piloto por contratação direta", "text": "Uma frente de alto retorno, dentro dos limites de dispensa da Lei 14.133/2021." },
-        { "title": "Expansão", "text": "Licitação ou adesão a ata de registro de preços para as demais secretarias." },
-        { "title": "Sustentação", "text": "Suporte mensal, evolução dos painéis e capacitação dos servidores." }
+        {
+          "title": "Diagnóstico sem custo",
+          "text": "Mapeamos os processos de uma ou mais secretarias e estimamos as horas e os reais economizados."
+        },
+        {
+          "title": "Piloto por contratação direta",
+          "text": "Uma frente de alto retorno, dentro dos limites de dispensa da Lei 14.133/2021."
+        },
+        {
+          "title": "Expansão",
+          "text": "Licitação ou adesão a ata de registro de preços para as demais secretarias."
+        },
+        {
+          "title": "Sustentação",
+          "text": "Suporte mensal, evolução dos painéis e capacitação dos servidores."
+        }
       ]
     },
-    "compliance": ["Empresa brasileira com CNPJ ativo", "Adequação à LGPD", "Transferência de conhecimento para os servidores", "Soluções compatíveis com os sistemas que o município já usa"],
+    "compliance": [
+      "Empresa brasileira com CNPJ ativo",
+      "Adequação à LGPD",
+      "Transferência de conhecimento para os servidores",
+      "Soluções compatíveis com os sistemas que o município já usa"
+    ],
     "finalCta": {
       "title": "Vamos mapear onde a sua prefeitura pode economizar?",
       "text": "Diagnóstico gratuito, com estimativa de economia por secretaria."
@@ -228,15 +408,118 @@
       "subtitle": "Projetos entregues pela nossa liderança técnica, diretamente ou em parceria com consultorias. Por confidencialidade, não citamos nomes de clientes; mais detalhes podem ser apresentados em reunião, conforme os acordos de confidencialidade."
     },
     "items": [
-      { "sector": "Governo", "region": "Portugal", "title": "Dados e reporting para um ministério de governo europeu", "challenge": "Informação dispersa entre sistemas e relatórios de gestão montados manualmente.", "delivered": "Engenharia de dados e analytics para consolidar fontes e entregar reporting confiável à gestão.", "stack": ["SQL", "Engenharia de dados", "Power BI"], "featured": true },
-      { "sector": "Saúde pública", "region": "Portugal", "title": "Analytics de prescrição médica para um serviço nacional de saúde", "challenge": "Modelo analítico complexo, difícil de manter e lento para responder às perguntas da gestão.", "delivered": "Refatoração do modelo para esquema em estrela sobre Oracle, com painéis em Power BI.", "stack": ["Oracle", "Power BI", "DAX", "Modelagem dimensional"], "featured": true },
-      { "sector": "Saúde e assistência social", "region": "Portugal", "title": "Dados para uma rede de instituições de saúde e assistência social", "challenge": "Unidades com informação descentralizada e pouca visão consolidada.", "delivered": "Consolidação de dados e painéis de gestão para acompanhamento da rede.", "stack": ["Engenharia de dados", "Power BI"] },
-      { "sector": "Energia", "region": "Portugal", "title": "Modelos de custeio migrados do Excel para Power BI em um grupo europeu de energia", "challenge": "Modelos de custeio críticos dependentes de planilhas extensas e processos manuais.", "delivered": "Migração dos modelos para Power BI e projetos de plataforma em Microsoft Fabric.", "stack": ["Power BI", "DAX", "Microsoft Fabric"], "featured": true },
-      { "sector": "Óleo & gás", "region": "Suíça", "title": "Plataforma de dados para grupos de óleo & gás offshore", "challenge": "Dados operacionais em ETLs legados e fontes desconectadas.", "delivered": "Plataforma de dados em Microsoft Fabric/Azure, com pipelines em PySpark e modernização de SSIS.", "stack": ["Microsoft Fabric", "Azure", "PySpark", "SSIS"] },
-      { "sector": "Saneamento", "region": "Reino Unido", "title": "Plataforma de dados para uma empresa de água e saneamento", "challenge": "Necessidade de consolidar dados operacionais e comerciais em uma plataforma moderna.", "delivered": "Plataforma de dados em Microsoft Fabric/Azure, com pipelines e camada analítica.", "stack": ["Microsoft Fabric", "Azure", "PySpark"] },
-      { "sector": "Semicondutores", "region": "Internacional", "title": "Engenharia de dados para um fabricante global de semicondutores", "challenge": "Grande volume de dados de produção e de negócio a integrar.", "delivered": "Pipelines e modelos de dados para analytics.", "stack": ["Engenharia de dados", "SQL", "Python"] },
-      { "sector": "Automotivo", "region": "Portugal", "title": "Dados para um grupo multinacional do setor automotivo", "challenge": "Operação distribuída em vários países e negócios.", "delivered": "Engenharia de dados e analytics para a operação do grupo.", "stack": ["Engenharia de dados", "Power BI"], "ongoing": true },
-      { "sector": "Indústria", "region": "Brasil", "title": "Analytics para uma multinacional industrial", "challenge": "Relatórios operacionais e comerciais dependentes de trabalho manual.", "delivered": "Automação de relatórios e painéis de indicadores.", "stack": ["Power BI", "VBA", "SQL"] }
+      {
+        "sector": "Governo",
+        "region": "Portugal",
+        "title": "Dados e reporting para um ministério de governo europeu",
+        "challenge": "Informação dispersa entre sistemas e relatórios de gestão montados manualmente.",
+        "delivered": "Engenharia de dados e analytics para consolidar fontes e entregar reporting confiável à gestão.",
+        "stack": [
+          "SQL",
+          "Engenharia de dados",
+          "Power BI"
+        ],
+        "featured": true
+      },
+      {
+        "sector": "Saúde pública",
+        "region": "Portugal",
+        "title": "Analytics de prescrição médica para um serviço nacional de saúde",
+        "challenge": "Modelo analítico complexo, difícil de manter e lento para responder às perguntas da gestão.",
+        "delivered": "Refatoração do modelo para esquema em estrela sobre Oracle, com painéis em Power BI.",
+        "stack": [
+          "Oracle",
+          "Power BI",
+          "DAX",
+          "Modelagem dimensional"
+        ],
+        "featured": true
+      },
+      {
+        "sector": "Saúde e assistência social",
+        "region": "Portugal",
+        "title": "Dados para uma rede de instituições de saúde e assistência social",
+        "challenge": "Unidades com informação descentralizada e pouca visão consolidada.",
+        "delivered": "Consolidação de dados e painéis de gestão para acompanhamento da rede.",
+        "stack": [
+          "Engenharia de dados",
+          "Power BI"
+        ]
+      },
+      {
+        "sector": "Energia",
+        "region": "Portugal",
+        "title": "Modelos de custeio migrados do Excel para Power BI em um grupo europeu de energia",
+        "challenge": "Modelos de custeio críticos dependentes de planilhas extensas e processos manuais.",
+        "delivered": "Migração dos modelos para Power BI e projetos de plataforma em Microsoft Fabric.",
+        "stack": [
+          "Power BI",
+          "DAX",
+          "Microsoft Fabric"
+        ],
+        "featured": true
+      },
+      {
+        "sector": "Óleo & gás",
+        "region": "Suíça",
+        "title": "Plataforma de dados para grupos de óleo & gás offshore",
+        "challenge": "Dados operacionais em ETLs legados e fontes desconectadas.",
+        "delivered": "Plataforma de dados em Microsoft Fabric/Azure, com pipelines em PySpark e modernização de SSIS.",
+        "stack": [
+          "Microsoft Fabric",
+          "Azure",
+          "PySpark",
+          "SSIS"
+        ]
+      },
+      {
+        "sector": "Saneamento",
+        "region": "Reino Unido",
+        "title": "Plataforma de dados para uma empresa de água e saneamento",
+        "challenge": "Necessidade de consolidar dados operacionais e comerciais em uma plataforma moderna.",
+        "delivered": "Plataforma de dados em Microsoft Fabric/Azure, com pipelines e camada analítica.",
+        "stack": [
+          "Microsoft Fabric",
+          "Azure",
+          "PySpark"
+        ]
+      },
+      {
+        "sector": "Semicondutores",
+        "region": "Internacional",
+        "title": "Engenharia de dados para um fabricante global de semicondutores",
+        "challenge": "Grande volume de dados de produção e de negócio a integrar.",
+        "delivered": "Pipelines e modelos de dados para analytics.",
+        "stack": [
+          "Engenharia de dados",
+          "SQL",
+          "Python"
+        ]
+      },
+      {
+        "sector": "Automotivo",
+        "region": "Portugal",
+        "title": "Dados para um grupo multinacional do setor automotivo",
+        "challenge": "Operação distribuída em vários países e negócios.",
+        "delivered": "Engenharia de dados e analytics para a operação do grupo.",
+        "stack": [
+          "Engenharia de dados",
+          "Power BI"
+        ],
+        "ongoing": true
+      },
+      {
+        "sector": "Indústria",
+        "region": "Brasil",
+        "title": "Analytics para uma multinacional industrial",
+        "challenge": "Relatórios operacionais e comerciais dependentes de trabalho manual.",
+        "delivered": "Automação de relatórios e painéis de indicadores.",
+        "stack": [
+          "Power BI",
+          "VBA",
+          "SQL"
+        ]
+      }
     ],
     "finalCta": {
       "title": "Quer um resultado parecido na sua operação?",
@@ -256,10 +539,22 @@
     "values": {
       "title": "Como trabalhamos",
       "items": [
-        { "title": "Resultado mensurável", "text": "Todo projeto começa com uma meta clara de horas, custo ou receita." },
-        { "title": "Entrega sênior", "text": "Sem camadas: quem desenha a solução é quem implementa." },
-        { "title": "Confidencialidade", "text": "Dados de clientes e projetos tratados com sigilo e conforme LGPD/GDPR." },
-        { "title": "Autonomia do cliente", "text": "Documentação e transferência de conhecimento para o seu time." }
+        {
+          "title": "Resultado mensurável",
+          "text": "Todo projeto começa com uma meta clara de horas, custo ou receita."
+        },
+        {
+          "title": "Entrega sênior",
+          "text": "Sem camadas: quem desenha a solução é quem implementa."
+        },
+        {
+          "title": "Confidencialidade",
+          "text": "Dados de clientes e projetos tratados com sigilo e conforme LGPD/GDPR."
+        },
+        {
+          "title": "Autonomia do cliente",
+          "text": "Documentação e transferência de conhecimento para o seu time."
+        }
       ]
     },
     "founder": {
@@ -274,11 +569,26 @@
     "company": {
       "title": "Dados da empresa",
       "rows": [
-        { "label": "Razão social", "value": "Campanelli Analytics LTDA" },
-        { "label": "CNPJ", "value": "62.856.593/0001-40" },
-        { "label": "Sede", "value": "Muzambinho, MG, Brasil" },
-        { "label": "Operação", "value": "Brasil e Portugal, com projetos em toda a Europa" },
-        { "label": "Idiomas", "value": "Português, inglês e espanhol" }
+        {
+          "label": "Razão social",
+          "value": "Campanelli Analytics LTDA"
+        },
+        {
+          "label": "CNPJ",
+          "value": "62.856.593/0001-40"
+        },
+        {
+          "label": "Sede",
+          "value": "Muzambinho, MG, Brasil"
+        },
+        {
+          "label": "Operação",
+          "value": "Brasil e Portugal, com projetos em toda a Europa"
+        },
+        {
+          "label": "Idiomas",
+          "value": "Português, inglês e espanhol"
+        }
       ]
     }
   },
@@ -289,9 +599,19 @@
       "subtitle": "Escolha o canal mais prático. Retornamos em até 2 dias úteis com uma proposta de próximo passo."
     },
     "channels": {
-      "call": { "title": "Agendar conversa de 30 min", "text": "Diagnóstico gratuito por videochamada.", "cta": "Escolher horário" },
-      "whatsapp": { "title": "WhatsApp", "text": "Resposta rápida para dúvidas e agendamentos." },
-      "email": { "title": "E-mail", "text": "Para propostas e documentos." }
+      "call": {
+        "title": "Agendar conversa de 30 min",
+        "text": "Diagnóstico gratuito por videochamada.",
+        "cta": "Escolher horário"
+      },
+      "whatsapp": {
+        "title": "WhatsApp",
+        "text": "Resposta rápida para dúvidas e agendamentos."
+      },
+      "email": {
+        "title": "E-mail",
+        "text": "Para propostas e documentos."
+      }
     },
     "form": {
       "title": "Ou envie uma mensagem",
@@ -306,7 +626,16 @@
       "consent": "Concordo em ser contatado(a) sobre esta solicitação, conforme a Política de Privacidade.",
       "submit": "Enviar mensagem",
       "subject": "Novo contato pelo site (PT)",
-      "interestOptions": ["Automação de processos", "Banco de dados / engenharia de dados", "BI e painéis de gestão", "Plataforma em nuvem (Fabric / Azure)", "IA aplicada", "Prefeitura / setor público", "Parceria ou subcontratação", "Outro"]
+      "interestOptions": [
+        "Automação de processos",
+        "Banco de dados / engenharia de dados",
+        "BI e painéis de gestão",
+        "Plataforma em nuvem (Fabric / Azure)",
+        "IA aplicada",
+        "Prefeitura / setor público",
+        "Parceria ou subcontratação",
+        "Outro"
+      ]
     }
   },
   "thanks": {
@@ -317,21 +646,59 @@
   "privacy": {
     "title": "Política de Privacidade",
     "sections": [
-      { "heading": "Visão geral", "text": "Esta política explica como a Campanelli Analytics LTDA (CNPJ 62.856.593/0001-40) trata as informações enviadas voluntariamente por este site, em conformidade com a LGPD (Lei 13.709/2018) e, quando aplicável, com o RGPD/GDPR europeu." },
-      { "heading": "O que coletamos", "text": "Nome, e-mail, telefone, organização, localização e a mensagem enviada pelo formulário de contato, exclusivamente para responder à sua solicitação." },
-      { "heading": "Como os dados são enviados", "text": "O formulário é processado pelo serviço FormSubmit, que encaminha a mensagem ao nosso e-mail. Não armazenamos os dados em bancos próprios do site e não os vendemos nem compartilhamos para fins de marketing." },
-      { "heading": "Seus direitos", "text": "Você pode solicitar acesso, correção ou exclusão dos seus dados a qualquer momento." },
-      { "heading": "Contato sobre privacidade", "text": "contato@campanellianalytics.com" }
+      {
+        "heading": "Visão geral",
+        "text": "Esta política explica como a Campanelli Analytics LTDA (CNPJ 62.856.593/0001-40) trata as informações enviadas voluntariamente por este site, em conformidade com a LGPD (Lei 13.709/2018) e, quando aplicável, com o RGPD/GDPR europeu."
+      },
+      {
+        "heading": "O que coletamos",
+        "text": "Nome, e-mail, telefone, organização, localização e a mensagem enviada pelo formulário de contato, exclusivamente para responder à sua solicitação."
+      },
+      {
+        "heading": "Como os dados são enviados",
+        "text": "O formulário é processado pelo serviço FormSubmit, que encaminha a mensagem ao nosso e-mail. Não armazenamos os dados em bancos próprios do site e não os vendemos nem compartilhamos para fins de marketing."
+      },
+      {
+        "heading": "Seus direitos",
+        "text": "Você pode solicitar acesso, correção ou exclusão dos seus dados a qualquer momento."
+      },
+      {
+        "heading": "Cookies, Meta Pixel e Google",
+        "text": "Com o seu consentimento no aviso de cookies, o site usa o Meta Pixel (Meta Platforms) e as tags do Google (Google Analytics e Google Ads) para medir visitas e cliques em agendamento, WhatsApp e e-mail e para exibir anúncios a quem já visitou o site. Sem consentimento, esses scripts não são carregados. Você pode mudar sua escolha a qualquer momento pelo link Cookies no rodapé."
+      },
+      {
+        "heading": "Base legal e retenção",
+        "text": "O tratamento para medição e publicidade se baseia no consentimento (art. 7º, I, da LGPD). Os dados de navegação são processados pela Meta e pelo Google conforme as políticas dessas empresas e podem ser transferidos para fora do Brasil. Não vendemos dados pessoais."
+      },
+      {
+        "heading": "Contato sobre privacidade",
+        "text": "contato@campanellianalytics.com"
+      }
     ]
   },
   "terms": {
     "title": "Termos de Uso",
     "sections": [
-      { "heading": "Aceitação", "text": "Ao acessar este site, você concorda com estes termos de uso." },
-      { "heading": "Finalidade do site", "text": "Este site apresenta informações institucionais e comerciais sobre a Campanelli Analytics LTDA. Não constitui oferta comercial vinculante; condições de contratação são definidas em proposta e contrato específicos." },
-      { "heading": "Cases e experiência", "text": "Os projetos descritos foram entregues pela liderança técnica da empresa, diretamente ou em parceria com consultorias. Os nomes de clientes são omitidos por confidencialidade." },
-      { "heading": "Sem garantias", "text": "O conteúdo é fornecido para fins informativos. Fazemos esforços razoáveis para mantê-lo correto e atualizado." },
-      { "heading": "Contato", "text": "contato@campanellianalytics.com" }
+      {
+        "heading": "Aceitação",
+        "text": "Ao acessar este site, você concorda com estes termos de uso."
+      },
+      {
+        "heading": "Finalidade do site",
+        "text": "Este site apresenta informações institucionais e comerciais sobre a Campanelli Analytics LTDA. Não constitui oferta comercial vinculante; condições de contratação são definidas em proposta e contrato específicos."
+      },
+      {
+        "heading": "Cases e experiência",
+        "text": "Os projetos descritos foram entregues pela liderança técnica da empresa, diretamente ou em parceria com consultorias. Os nomes de clientes são omitidos por confidencialidade."
+      },
+      {
+        "heading": "Sem garantias",
+        "text": "O conteúdo é fornecido para fins informativos. Fazemos esforços razoáveis para mantê-lo correto e atualizado."
+      },
+      {
+        "heading": "Contato",
+        "text": "contato@campanellianalytics.com"
+      }
     ]
   },
   "footer": {
