@@ -1,0 +1,119 @@
+---
+// Paid-ads landing page for the free 30-minute "Mapa de oportunidades" call.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { BOOKING, whatsappHref, type Lang } from "../i18n";
+export interface Props { lang: Lang; }
+const { lang } = Astro.props;
+
+const c = lang === "pt" ? {
+  eyebrow: "Chamada gratuita de 30 minutos",
+  title: "Mapa de oportunidades em dados e automação",
+  subtitle: "Escolha um processo da sua prefeitura ou empresa. Em 30 minutos, mostramos até 3 oportunidades concretas para ganhar tempo, reduzir retrabalho e decidir com números confiáveis.",
+  book: "Agendar minha chamada",
+  wa: "Prefiro falar no WhatsApp",
+  forTitle: "Para quem é",
+  forItems: [
+    "Prefeitos, secretários e controladoria que precisam de indicadores de saúde, educação e finanças sem depender de planilhas soltas",
+    "Diretores e gestores da indústria, mineração, agro e cooperativas que fecham relatórios na mão todo mês",
+    "Equipes que já têm sistemas (ERP, sistemas municipais, Excel) mas não confiam nos números que saem deles",
+  ],
+  howTitle: "Como funciona",
+  how: [
+    ["1. Você escolhe um processo", "Por exemplo, o relatório mensal da saúde, o fechamento de custos ou o acompanhamento de metas."],
+    ["2. Conversamos por 30 minutos", "Por vídeo, sem acesso aos seus sistemas e sem compromisso."],
+    ["3. Você recebe o mapa", "Até 3 oportunidades priorizadas, com o que muda, o esforço estimado e o primeiro passo."],
+  ],
+  getTitle: "O que você leva",
+  get: [
+    "Onde o processo perde tempo hoje e por quê",
+    "Quais indicadores ou automações dariam retorno mais rápido",
+    "Um caminho possível em etapas, do diagnóstico ao painel em uso",
+  ],
+  notTitle: "O que a chamada não é",
+  not: "Não é uma venda disfarçada nem um diagnóstico completo. Se fizer sentido seguir, apresentamos uma proposta separada. Se não fizer, você fica com o mapa.",
+  final: "Pronto para ver onde estão as oportunidades?",
+} : {
+  eyebrow: "Free 30-minute call",
+  title: "Data and automation opportunity map",
+  subtitle: "Pick one process in your organisation. In 30 minutes we show you up to 3 concrete opportunities to save time, cut rework and decide with reliable numbers.",
+  book: "Book my call",
+  wa: "I'd rather use WhatsApp",
+  forTitle: "Who it is for",
+  forItems: [
+    "Public-sector leaders who need health, education and finance indicators without scattered spreadsheets",
+    "Directors and managers in industry, mining, agribusiness and cooperatives who still build monthly reports by hand",
+    "Teams that already have systems (ERP, Excel) but don't trust the numbers coming out of them",
+  ],
+  howTitle: "How it works",
+  how: [
+    ["1. You pick one process", "For example a monthly report, cost closing or target tracking."],
+    ["2. We talk for 30 minutes", "By video, with no access to your systems and no commitment."],
+    ["3. You get the map", "Up to 3 prioritised opportunities, what changes, estimated effort and the first step."],
+  ],
+  getTitle: "What you take away",
+  get: [
+    "Where the process loses time today and why",
+    "Which indicators or automations would pay back fastest",
+    "A step-by-step path from diagnosis to a dashboard in use",
+  ],
+  notTitle: "What the call is not",
+  not: "It is not a disguised sales pitch nor a full assessment. If it makes sense to continue, we send a separate proposal. If not, you keep the map.",
+  final: "Ready to see where the opportunities are?",
+};
+---
+<BaseLayout lang={lang} page="offer">
+  <PageHero eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle}>
+    <div class="btn-row">
+      <a class="btn btn--primary btn--lg" href={BOOKING} target="_blank" rel="noopener">{c.book}</a>
+      <a class="btn btn--ghost btn--lg" href={whatsappHref(lang)} target="_blank" rel="noopener">{c.wa}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div><h2>{c.forTitle}</h2></div>
+      <ul class="xlist">{c.forItems.map((i) => <li>{i}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head"><h2>{c.howTitle}</h2></div>
+      <div class="grid grid--3">
+        {c.how.map(([h, p]) => (
+          <div class="offer-step"><h3>{h}</h3><p>{p}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div><h2>{c.getTitle}</h2></div>
+      <ul class="xlist">{c.get.map((i) => <li>{i}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container narrow text-center">
+      <h2>{c.notTitle}</h2>
+      <p class="lead-sm">{c.not}</p>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container narrow text-center">
+      <h2>{c.final}</h2>
+      <div class="btn-row btn-row--center">
+        <a class="btn btn--primary btn--lg" href={BOOKING} target="_blank" rel="noopener">{c.book}</a>
+        <a class="btn btn--ghost btn--lg" href={whatsappHref(lang)} target="_blank" rel="noopener">{c.wa}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .offer-step { background: #fff; border: 1px solid var(--gray-200); border-radius: 14px; padding: 24px; }
+  .offer-step h3 { margin-top: 0; }
+</style>

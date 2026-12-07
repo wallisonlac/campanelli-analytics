@@ -1,0 +1,120 @@
+---
+// Cookie consent (LGPD/GDPR) + Meta Pixel + Google tag (GA4/Google Ads).
+// Nothing is loaded until the visitor clicks "Aceitar". Conversion events are
+// sent from clicks on booking, WhatsApp, e-mail links and form submits.
+import { href, type Lang } from "../i18n";
+import { META_PIXEL_ID, GA4_ID, GOOGLE_ADS_ID, ADS_LABEL_LEAD, ADS_LABEL_CONTACT } from "../i18n/tracking";
+export interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const txt = lang === "pt"
+  ? {
+      msg: "Usamos cookies de medição e publicidade (Meta e Google) para entender o uso do site e mostrar anúncios relevantes. Você pode aceitar ou recusar.",
+      accept: "Aceitar",
+      reject: "Recusar",
+      policy: "Política de Privacidade",
+    }
+  : {
+      msg: "We use measurement and advertising cookies (Meta and Google) to understand site usage and show relevant ads. You can accept or decline.",
+      accept: "Accept",
+      reject: "Decline",
+      policy: "Privacy Policy",
+    };
+const cfg = { META_PIXEL_ID, GA4_ID, GOOGLE_ADS_ID, ADS_LABEL_LEAD, ADS_LABEL_CONTACT };
+---
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+  <p>{txt.msg} <a href={href("privacy", lang)}>{txt.policy}</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn--outline btn--sm" data-consent="denied">{txt.reject}</button>
+    <button type="button" class="btn btn--primary btn--sm" data-consent="granted">{txt.accept}</button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ cfg }}>
+(function () {
+  var KEY = "ca_consent_v1";
+  var banner = document.getElementById("cookie-banner");
+  var loaded = false;
+
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  // Keep UTM/click IDs for the session so conversions can be attributed.
+  try {
+    var q = new URLSearchParams(location.search);
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","gclid","fbclid"].forEach(function (k) {
+      if (q.get(k)) sessionStorage.setItem("ca_" + k, q.get(k));
+    });
+  } catch (e) {}
+
+  function load() {
+    if (loaded) return; loaded = true;
+    if (cfg.GA4_ID || cfg.GOOGLE_ADS_ID) {
+      var s = document.createElement("script"); s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + (cfg.GA4_ID || cfg.GOOGLE_ADS_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("consent", "default", { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
+      gtag("js", new Date());
+      if (cfg.GA4_ID) gtag("config", cfg.GA4_ID);
+      if (cfg.GOOGLE_ADS_ID) gtag("config", cfg.GOOGLE_ADS_ID);
+    }
+    if (cfg.META_PIXEL_ID) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+      fbq("init", cfg.META_PIXEL_ID);
+      fbq("track", "PageView");
+    }
+  }
+
+  // kind: "lead" (booking/form) or "contact" (WhatsApp/e-mail)
+  function track(kind, detail) {
+    if (get() !== "granted") return;
+    if (window.fbq) {
+      if (kind === "lead") fbq("track", detail === "booking" ? "Schedule" : "Lead");
+      else fbq("track", "Contact", { method: detail });
+    }
+    if (window.gtag) {
+      if (cfg.GA4_ID) gtag("event", kind === "lead" ? "generate_lead" : "contact", { method: detail, page_path: location.pathname });
+      var label = kind === "lead" ? cfg.ADS_LABEL_LEAD : cfg.ADS_LABEL_CONTACT;
+      if (cfg.GOOGLE_ADS_ID && label) gtag("event", "conversion", { send_to: cfg.GOOGLE_ADS_ID + "/" + label });
+    }
+  }
+  window.caTrack = track;
+
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href]");
+    if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (h.indexOf("calendar.app.google") > -1 || h.indexOf("calendar.google.com") > -1) track("lead", "booking");
+    else if (h.indexOf("wa.me/") > -1) track("contact", "whatsapp");
+    else if (h.indexOf("mailto:") === 0) track("contact", "email");
+  }, true);
+  document.addEventListener("submit", function (ev) {
+    if (ev.target && ev.target.classList && ev.target.classList.contains("contact-form")) track("lead", "form");
+  }, true);
+
+  banner.addEventListener("click", function (ev) {
+    var v = ev.target.getAttribute && ev.target.getAttribute("data-consent");
+    if (!v) return;
+    set(v); banner.hidden = true;
+    if (v === "granted") load();
+  });
+  // Any element with data-cookie-prefs reopens the banner.
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest && ev.target.closest("[data-cookie-prefs]")) { ev.preventDefault(); banner.hidden = false; }
+  });
+
+  var c = get();
+  if (c === "granted") load();
+  else if (c !== "denied") banner.hidden = false;
+})();
+</script>
+
+<style>
+  .cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; max-width: 760px; margin: 0 auto;
+    background: #fff; color: var(--navy); border: 1px solid var(--gray-200); border-radius: 14px; box-shadow: 0 12px 40px rgba(10,30,60,.18);
+    padding: 16px 18px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; font-size: .92rem; }
+  .cookie-banner[hidden] { display: none; }
+  .cookie-banner p { margin: 0; flex: 1 1 320px; }
+  .cookie-actions { display: flex; gap: 8px; }
+</style>

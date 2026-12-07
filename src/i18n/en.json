@@ -3,18 +3,58 @@
   "htmlLang": "en",
   "ogLocale": "en_GB",
   "meta": {
-    "home": { "title": "Campanelli Analytics | Process Automation, Data Engineering & BI", "description": "We automate processes, integrate systems and build databases and dashboards that cut operating cost, for companies and public bodies in Europe and Brazil." },
-    "services": { "title": "Services | Automation, Data Engineering & BI | Campanelli Analytics", "description": "Process automation, databases and data engineering, BI dashboards, cloud data platforms (Microsoft Fabric, Azure) and applied AI." },
-    "publicSector": { "title": "Public Sector | Campanelli Analytics", "description": "Data and automation for ministries, health services and municipalities: automated reporting, modern data platforms and performance dashboards without growing headcount." },
-    "cases": { "title": "Case Studies | Government, Health, Energy & Industry | Campanelli Analytics", "description": "Data, automation and BI projects delivered for government, public health, energy, oil & gas, water utilities, semiconductors and industry across Europe and Brazil." },
-    "about": { "title": "About | Campanelli Analytics", "description": "A Brazilian data engineering, automation and BI company operating from Minas Gerais and Lisbon. Meet the company and its founder." },
-    "contact": { "title": "Contact | Book a free discovery call | Campanelli Analytics", "description": "Tell us about your data or automation challenge. Book a 30-minute call or message us on WhatsApp." },
-    "privacy": { "title": "Privacy Policy | Campanelli Analytics", "description": "How Campanelli Analytics handles data submitted through this website." },
-    "terms": { "title": "Terms of Use | Campanelli Analytics", "description": "Terms of use for the Campanelli Analytics website." },
-    "thanks": { "title": "Message received | Campanelli Analytics", "description": "Thank you for getting in touch." },
-    "svcPowerBI": { "title": "Excel to Power BI Migration | Power BI Consultant | Campanelli Analytics", "description": "We migrate complex spreadsheets and manual reports to Power BI: star-schema model, DAX, automatic refresh and line-by-line validation. Remote delivery across Europe and Brazil." },
-    "svcAutomation": { "title": "Report and Process Automation | Campanelli Analytics", "description": "We automate reports, reconciliations and month-end closing with Python, SQL, Power Automate and Power BI. Fewer manual hours and fewer errors, without replacing your systems." },
-    "svcFabric": { "title": "Microsoft Fabric & Azure Data Engineering Consultant | Campanelli Analytics", "description": "Data pipelines, lakehouses and data warehouses on Microsoft Fabric and Azure, SSIS-to-cloud migration and Power BI-ready models." }
+    "home": {
+      "title": "Campanelli Analytics | Process Automation, Data Engineering & BI",
+      "description": "We automate processes, integrate systems and build databases and dashboards that cut operating cost, for companies and public bodies in Europe and Brazil."
+    },
+    "services": {
+      "title": "Services | Automation, Data Engineering & BI | Campanelli Analytics",
+      "description": "Process automation, databases and data engineering, BI dashboards, cloud data platforms (Microsoft Fabric, Azure) and applied AI."
+    },
+    "publicSector": {
+      "title": "Public Sector | Campanelli Analytics",
+      "description": "Data and automation for ministries, health services and municipalities: automated reporting, modern data platforms and performance dashboards without growing headcount."
+    },
+    "cases": {
+      "title": "Case Studies | Government, Health, Energy & Industry | Campanelli Analytics",
+      "description": "Data, automation and BI projects delivered for government, public health, energy, oil & gas, water utilities, semiconductors and industry across Europe and Brazil."
+    },
+    "about": {
+      "title": "About | Campanelli Analytics",
+      "description": "A Brazilian data engineering, automation and BI company operating from Minas Gerais and Lisbon. Meet the company and its founder."
+    },
+    "contact": {
+      "title": "Contact | Book a free discovery call | Campanelli Analytics",
+      "description": "Tell us about your data or automation challenge. Book a 30-minute call or message us on WhatsApp."
+    },
+    "privacy": {
+      "title": "Privacy Policy | Campanelli Analytics",
+      "description": "How Campanelli Analytics handles data submitted through this website."
+    },
+    "terms": {
+      "title": "Terms of Use | Campanelli Analytics",
+      "description": "Terms of use for the Campanelli Analytics website."
+    },
+    "thanks": {
+      "title": "Message received | Campanelli Analytics",
+      "description": "Thank you for getting in touch."
+    },
+    "svcPowerBI": {
+      "title": "Excel to Power BI Migration | Power BI Consultant | Campanelli Analytics",
+      "description": "We migrate complex spreadsheets and manual reports to Power BI: star-schema model, DAX, automatic refresh and line-by-line validation. Remote delivery across Europe and Brazil."
+    },
+    "svcAutomation": {
+      "title": "Report and Process Automation | Campanelli Analytics",
+      "description": "We automate reports, reconciliations and month-end closing with Python, SQL, Power Automate and Power BI. Fewer manual hours and fewer errors, without replacing your systems."
+    },
+    "svcFabric": {
+      "title": "Microsoft Fabric & Azure Data Engineering Consultant | Campanelli Analytics",
+      "description": "Data pipelines, lakehouses and data warehouses on Microsoft Fabric and Azure, SSIS-to-cloud migration and Power BI-ready models."
+    },
+    "offer": {
+      "title": "Data and automation opportunity map | Campanelli Analytics",
+      "description": "Free 30-minute call to map up to 3 data, BI and automation opportunities in one of your processes."
+    }
   },
   "nav": {
     "home": "Home",
@@ -48,22 +88,55 @@
       "title": "Less manual work. Better decisions with data.",
       "subtitle": "We automate processes, integrate systems and build databases and dashboards that cut operating cost, for companies and public bodies across Europe and Brazil.",
       "trustLabel": "Experience delivering for",
-      "trust": ["Government", "Public health", "Energy", "Oil & gas", "Water utilities", "Semiconductors", "Automotive", "Manufacturing"]
+      "trust": [
+        "Government",
+        "Public health",
+        "Energy",
+        "Oil & gas",
+        "Water utilities",
+        "Semiconductors",
+        "Automotive",
+        "Manufacturing"
+      ]
     },
     "stats": [
-      { "value": "9", "label": "industries served" },
-      { "value": "4+", "label": "countries with delivered projects" },
-      { "value": "2 continents", "label": "Europe and Brazil" },
-      { "value": "EN · PT · ES", "label": "delivery in three languages" }
+      {
+        "value": "9",
+        "label": "industries served"
+      },
+      {
+        "value": "4+",
+        "label": "countries with delivered projects"
+      },
+      {
+        "value": "2 continents",
+        "label": "Europe and Brazil"
+      },
+      {
+        "value": "EN · PT · ES",
+        "label": "delivery in three languages"
+      }
     ],
     "pains": {
       "eyebrow": "Where we help",
       "title": "If your operation looks like this, it can be automated.",
       "items": [
-        { "title": "Spreadsheets and rework", "text": "Teams spending hours copying data between spreadsheets, emails and systems." },
-        { "title": "Systems that don't talk", "text": "Every department has its own data, and the numbers never match in the meeting." },
-        { "title": "Reports that take days", "text": "Month-end close, KPIs and compliance reports assembled by hand." },
-        { "title": "Rising operating cost", "text": "Overtime and extra hires just to keep the routine running." }
+        {
+          "title": "Spreadsheets and rework",
+          "text": "Teams spending hours copying data between spreadsheets, emails and systems."
+        },
+        {
+          "title": "Systems that don't talk",
+          "text": "Every department has its own data, and the numbers never match in the meeting."
+        },
+        {
+          "title": "Reports that take days",
+          "text": "Month-end close, KPIs and compliance reports assembled by hand."
+        },
+        {
+          "title": "Rising operating cost",
+          "text": "Overtime and extra hires just to keep the routine running."
+        }
       ]
     },
     "services": {
@@ -75,9 +148,21 @@
       "eyebrow": "Who we work with",
       "title": "Three types of client.",
       "items": [
-        { "title": "Companies in Europe and Brazil", "text": "Energy, utilities, health, manufacturing and services. Lower operating cost, trusted data and platforms that scale.", "page": "services" },
-        { "title": "Public bodies", "text": "Ministries, health services and municipalities: automated reporting and modern data platforms without growing headcount.", "page": "publicSector" },
-        { "title": "Consultancies and integrators", "text": "Senior capacity on demand in Microsoft Fabric, Azure, Power BI and data engineering, per project or as a subcontractor.", "page": "contact" }
+        {
+          "title": "Companies in Europe and Brazil",
+          "text": "Energy, utilities, health, manufacturing and services. Lower operating cost, trusted data and platforms that scale.",
+          "page": "services"
+        },
+        {
+          "title": "Public bodies",
+          "text": "Ministries, health services and municipalities: automated reporting and modern data platforms without growing headcount.",
+          "page": "publicSector"
+        },
+        {
+          "title": "Consultancies and integrators",
+          "text": "Senior capacity on demand in Microsoft Fabric, Azure, Power BI and data engineering, per project or as a subcontractor.",
+          "page": "contact"
+        }
       ]
     },
     "casesPreview": {
@@ -89,20 +174,44 @@
       "eyebrow": "How we work",
       "title": "We start simple. We deliver results. Then we scale.",
       "steps": [
-        { "title": "Discovery", "text": "A free 30-minute call and a map of the processes that cost you the most time and money." },
-        { "title": "Pilot", "text": "One high-return workstream, delivered in weeks, with results measured before scaling." },
-        { "title": "Scale", "text": "Roll out to other areas, reusing the data foundation and models already built." },
-        { "title": "Support", "text": "Ongoing support, continuous improvement and knowledge transfer to your team." }
+        {
+          "title": "Discovery",
+          "text": "A free 30-minute call and a map of the processes that cost you the most time and money."
+        },
+        {
+          "title": "Pilot",
+          "text": "One high-return workstream, delivered in weeks, with results measured before scaling."
+        },
+        {
+          "title": "Scale",
+          "text": "Roll out to other areas, reusing the data foundation and models already built."
+        },
+        {
+          "title": "Support",
+          "text": "Ongoing support, continuous improvement and knowledge transfer to your team."
+        }
       ]
     },
     "models": {
       "eyebrow": "Engagement models",
       "title": "Flexible to fit your budget.",
       "items": [
-        { "title": "Fixed-scope project", "text": "Defined scope, timeline and price." },
-        { "title": "Time & materials", "text": "Hourly or daily rate for ongoing needs." },
-        { "title": "Dedicated specialist", "text": "A senior engineer embedded in your team." },
-        { "title": "Subcontracting", "text": "For consultancies and integrators." }
+        {
+          "title": "Fixed-scope project",
+          "text": "Defined scope, timeline and price."
+        },
+        {
+          "title": "Time & materials",
+          "text": "Hourly or daily rate for ongoing needs."
+        },
+        {
+          "title": "Dedicated specialist",
+          "text": "A senior engineer embedded in your team."
+        },
+        {
+          "title": "Subcontracting",
+          "text": "For consultancies and integrators."
+        }
       ]
     },
     "founder": {
@@ -128,35 +237,65 @@
         "id": "automation",
         "title": "Process automation",
         "summary": "Manual routines become automated workflows: extraction, checks, reconciliation, reports and alerts.",
-        "bullets": ["Automated routines, reports and month-end close", "Integration between systems, APIs and spreadsheets", "Automated reconciliation and data validation", "Alerts and notifications by email or Teams", "Power Automate, Python, SQL, VBA"],
+        "bullets": [
+          "Automated routines, reports and month-end close",
+          "Integration between systems, APIs and spreadsheets",
+          "Automated reconciliation and data validation",
+          "Alerts and notifications by email or Teams",
+          "Power Automate, Python, SQL, VBA"
+        ],
         "outcome": "Fewer operational hours, fewer human errors and a team free to focus on what matters."
       },
       {
         "id": "data",
         "title": "Databases and data engineering",
         "summary": "A single, trusted data foundation, fed automatically from all your systems.",
-        "bullets": ["Database design and build", "ETL/ELT pipelines and source integration", "Legacy migration (Excel, Access, SSIS)", "Data quality, documentation and governance", "SQL Server, Oracle, PostgreSQL"],
+        "bullets": [
+          "Database design and build",
+          "ETL/ELT pipelines and source integration",
+          "Legacy migration (Excel, Access, SSIS)",
+          "Data quality, documentation and governance",
+          "SQL Server, Oracle, PostgreSQL"
+        ],
         "outcome": "One number per KPI, with no shadow spreadsheets."
       },
       {
         "id": "bi",
         "title": "BI and management dashboards",
         "summary": "Executive and operational dashboards that refresh themselves and answer management's questions.",
-        "bullets": ["Power BI, DAX and star-schema modelling", "KPI and target definition", "Executive and operational dashboards", "Excel reporting migrated to Power BI", "Costing and allocation models"],
+        "bullets": [
+          "Power BI, DAX and star-schema modelling",
+          "KPI and target definition",
+          "Executive and operational dashboards",
+          "Excel reporting migrated to Power BI",
+          "Costing and allocation models"
+        ],
         "outcome": "Decisions in minutes, not after days of month-end work."
       },
       {
         "id": "cloud",
         "title": "Cloud data platforms",
         "summary": "Modern architecture for organisations that need to scale data securely and with governance.",
-        "bullets": ["Microsoft Fabric and Azure", "Databricks, Snowflake, Spark / PySpark", "Lakehouse and data warehouse architecture", "Orchestration, monitoring and cost control", "On-premises to cloud migration"],
+        "bullets": [
+          "Microsoft Fabric and Azure",
+          "Databricks, Snowflake, Spark / PySpark",
+          "Lakehouse and data warehouse architecture",
+          "Orchestration, monitoring and cost control",
+          "On-premises to cloud migration"
+        ],
         "outcome": "A platform that grows with the business, without rework for every new area."
       },
       {
         "id": "ai",
         "title": "Applied AI",
         "summary": "AI where it delivers concrete returns, built on trusted data.",
-        "bullets": ["Document classification and extraction", "Demand, revenue and cost forecasting", "Anomaly and fraud detection", "AI assistants connected to your data", "Python, Azure AI, language models"],
+        "bullets": [
+          "Document classification and extraction",
+          "Demand, revenue and cost forecasting",
+          "Anomaly and fraud detection",
+          "AI assistants connected to your data",
+          "Python, Azure AI, language models"
+        ],
         "outcome": "Repetitive analysis done at scale, with human review where it matters."
       }
     ],
@@ -188,18 +327,42 @@
       "eyebrow": "What we deliver",
       "title": "Automation and data for public administration.",
       "items": [
-        { "title": "Reporting and compliance automation", "text": "Statutory, audit and transparency reports generated automatically from source systems." },
-        { "title": "Modern data platforms", "text": "Microsoft Fabric and Azure platforms that consolidate data across departments, with governance and security." },
-        { "title": "Health and social care analytics", "text": "Prescriptions, waiting lists, primary care and service indicators in trusted dashboards." },
-        { "title": "Performance dashboards", "text": "Targets for every department on one screen, refreshed automatically." },
-        { "title": "Revenue and collections", "text": "Cross-checking registers, collection workflows and arrears dashboards." },
-        { "title": "Legacy migration", "text": "Excel, Access and SSIS processes moved to maintainable, documented pipelines." }
+        {
+          "title": "Reporting and compliance automation",
+          "text": "Statutory, audit and transparency reports generated automatically from source systems."
+        },
+        {
+          "title": "Modern data platforms",
+          "text": "Microsoft Fabric and Azure platforms that consolidate data across departments, with governance and security."
+        },
+        {
+          "title": "Health and social care analytics",
+          "text": "Prescriptions, waiting lists, primary care and service indicators in trusted dashboards."
+        },
+        {
+          "title": "Performance dashboards",
+          "text": "Targets for every department on one screen, refreshed automatically."
+        },
+        {
+          "title": "Revenue and collections",
+          "text": "Cross-checking registers, collection workflows and arrears dashboards."
+        },
+        {
+          "title": "Legacy migration",
+          "text": "Excel, Access and SSIS processes moved to maintainable, documented pipelines."
+        }
       ]
     },
     "results": {
       "eyebrow": "What changes",
       "title": "Results for managers and citizens.",
-      "items": ["Less overtime and rework", "Faster, auditable reporting", "Lower compliance risk", "Staff focused on service, not spreadsheets", "Data-driven decisions"]
+      "items": [
+        "Less overtime and rework",
+        "Faster, auditable reporting",
+        "Lower compliance risk",
+        "Staff focused on service, not spreadsheets",
+        "Data-driven decisions"
+      ]
     },
     "experience": {
       "title": "Experience in government and public health",
@@ -209,13 +372,30 @@
       "eyebrow": "How to engage",
       "title": "A simple, low-risk path.",
       "steps": [
-        { "title": "Free discovery", "text": "We map the processes of one or more departments and estimate the hours and costs saved." },
-        { "title": "Pilot", "text": "One high-return workstream, scoped to fit your procurement rules." },
-        { "title": "Scale", "text": "Extend to other departments through the appropriate procurement route." },
-        { "title": "Support", "text": "Monthly support, dashboard evolution and staff training." }
+        {
+          "title": "Free discovery",
+          "text": "We map the processes of one or more departments and estimate the hours and costs saved."
+        },
+        {
+          "title": "Pilot",
+          "text": "One high-return workstream, scoped to fit your procurement rules."
+        },
+        {
+          "title": "Scale",
+          "text": "Extend to other departments through the appropriate procurement route."
+        },
+        {
+          "title": "Support",
+          "text": "Monthly support, dashboard evolution and staff training."
+        }
       ]
     },
-    "compliance": ["Registered Brazilian company (CNPJ)", "GDPR / LGPD compliant", "Knowledge transfer to your staff", "Works with the systems you already use"],
+    "compliance": [
+      "Registered Brazilian company (CNPJ)",
+      "GDPR / LGPD compliant",
+      "Knowledge transfer to your staff",
+      "Works with the systems you already use"
+    ],
     "finalCta": {
       "title": "Shall we map where your organisation can save?",
       "text": "Free discovery, with a savings estimate per department."
@@ -228,15 +408,118 @@
       "subtitle": "Projects delivered by our technical leadership, directly or in partnership with consultancies. Client names are withheld for confidentiality; further detail can be shared in a meeting, subject to confidentiality agreements."
     },
     "items": [
-      { "sector": "Government", "region": "Portugal", "title": "Data and reporting for a European government ministry", "challenge": "Information scattered across systems and management reports assembled manually.", "delivered": "Data engineering and analytics to consolidate sources and deliver reliable management reporting.", "stack": ["SQL", "Data engineering", "Power BI"], "featured": true },
-      { "sector": "Public health", "region": "Portugal", "title": "Prescription analytics for a national health service", "challenge": "A complex analytical model that was hard to maintain and slow to answer management questions.", "delivered": "Model refactored into a star schema on Oracle, with Power BI dashboards.", "stack": ["Oracle", "Power BI", "DAX", "Dimensional modelling"], "featured": true },
-      { "sector": "Health and social care", "region": "Portugal", "title": "Data for a network of health and social care institutions", "challenge": "Decentralised information across units and little consolidated visibility.", "delivered": "Data consolidation and management dashboards to monitor the network.", "stack": ["Data engineering", "Power BI"] },
-      { "sector": "Energy", "region": "Portugal", "title": "Costing models moved from Excel to Power BI for a European energy group", "challenge": "Critical costing models relying on large spreadsheets and manual steps.", "delivered": "Models migrated to Power BI, plus data platform work on Microsoft Fabric.", "stack": ["Power BI", "DAX", "Microsoft Fabric"], "featured": true },
-      { "sector": "Oil & gas", "region": "Switzerland", "title": "Data platform for offshore oil & gas groups", "challenge": "Operational data locked in legacy ETL and disconnected sources.", "delivered": "Microsoft Fabric/Azure data platform with PySpark pipelines and SSIS modernisation.", "stack": ["Microsoft Fabric", "Azure", "PySpark", "SSIS"] },
-      { "sector": "Water utilities", "region": "United Kingdom", "title": "Data platform for a water and wastewater company", "challenge": "Operational and commercial data needed consolidating on a modern platform.", "delivered": "Microsoft Fabric/Azure data platform with pipelines and an analytics layer.", "stack": ["Microsoft Fabric", "Azure", "PySpark"] },
-      { "sector": "Semiconductors", "region": "International", "title": "Data engineering for a global semiconductor manufacturer", "challenge": "Large volumes of production and business data to integrate.", "delivered": "Pipelines and data models for analytics.", "stack": ["Data engineering", "SQL", "Python"] },
-      { "sector": "Automotive", "region": "Portugal", "title": "Data for a multinational automotive group", "challenge": "Operations spread across several countries and business units.", "delivered": "Data engineering and analytics for group operations.", "stack": ["Data engineering", "Power BI"], "ongoing": true },
-      { "sector": "Manufacturing", "region": "Brazil", "title": "Analytics for a multinational manufacturer", "challenge": "Operational and commercial reporting relying on manual work.", "delivered": "Report automation and KPI dashboards.", "stack": ["Power BI", "VBA", "SQL"] }
+      {
+        "sector": "Government",
+        "region": "Portugal",
+        "title": "Data and reporting for a European government ministry",
+        "challenge": "Information scattered across systems and management reports assembled manually.",
+        "delivered": "Data engineering and analytics to consolidate sources and deliver reliable management reporting.",
+        "stack": [
+          "SQL",
+          "Data engineering",
+          "Power BI"
+        ],
+        "featured": true
+      },
+      {
+        "sector": "Public health",
+        "region": "Portugal",
+        "title": "Prescription analytics for a national health service",
+        "challenge": "A complex analytical model that was hard to maintain and slow to answer management questions.",
+        "delivered": "Model refactored into a star schema on Oracle, with Power BI dashboards.",
+        "stack": [
+          "Oracle",
+          "Power BI",
+          "DAX",
+          "Dimensional modelling"
+        ],
+        "featured": true
+      },
+      {
+        "sector": "Health and social care",
+        "region": "Portugal",
+        "title": "Data for a network of health and social care institutions",
+        "challenge": "Decentralised information across units and little consolidated visibility.",
+        "delivered": "Data consolidation and management dashboards to monitor the network.",
+        "stack": [
+          "Data engineering",
+          "Power BI"
+        ]
+      },
+      {
+        "sector": "Energy",
+        "region": "Portugal",
+        "title": "Costing models moved from Excel to Power BI for a European energy group",
+        "challenge": "Critical costing models relying on large spreadsheets and manual steps.",
+        "delivered": "Models migrated to Power BI, plus data platform work on Microsoft Fabric.",
+        "stack": [
+          "Power BI",
+          "DAX",
+          "Microsoft Fabric"
+        ],
+        "featured": true
+      },
+      {
+        "sector": "Oil & gas",
+        "region": "Switzerland",
+        "title": "Data platform for offshore oil & gas groups",
+        "challenge": "Operational data locked in legacy ETL and disconnected sources.",
+        "delivered": "Microsoft Fabric/Azure data platform with PySpark pipelines and SSIS modernisation.",
+        "stack": [
+          "Microsoft Fabric",
+          "Azure",
+          "PySpark",
+          "SSIS"
+        ]
+      },
+      {
+        "sector": "Water utilities",
+        "region": "United Kingdom",
+        "title": "Data platform for a water and wastewater company",
+        "challenge": "Operational and commercial data needed consolidating on a modern platform.",
+        "delivered": "Microsoft Fabric/Azure data platform with pipelines and an analytics layer.",
+        "stack": [
+          "Microsoft Fabric",
+          "Azure",
+          "PySpark"
+        ]
+      },
+      {
+        "sector": "Semiconductors",
+        "region": "International",
+        "title": "Data engineering for a global semiconductor manufacturer",
+        "challenge": "Large volumes of production and business data to integrate.",
+        "delivered": "Pipelines and data models for analytics.",
+        "stack": [
+          "Data engineering",
+          "SQL",
+          "Python"
+        ]
+      },
+      {
+        "sector": "Automotive",
+        "region": "Portugal",
+        "title": "Data for a multinational automotive group",
+        "challenge": "Operations spread across several countries and business units.",
+        "delivered": "Data engineering and analytics for group operations.",
+        "stack": [
+          "Data engineering",
+          "Power BI"
+        ],
+        "ongoing": true
+      },
+      {
+        "sector": "Manufacturing",
+        "region": "Brazil",
+        "title": "Analytics for a multinational manufacturer",
+        "challenge": "Operational and commercial reporting relying on manual work.",
+        "delivered": "Report automation and KPI dashboards.",
+        "stack": [
+          "Power BI",
+          "VBA",
+          "SQL"
+        ]
+      }
     ],
     "finalCta": {
       "title": "Want a similar result in your operation?",
@@ -256,10 +539,22 @@
     "values": {
       "title": "How we work",
       "items": [
-        { "title": "Measurable outcomes", "text": "Every project starts with a clear target in hours, cost or revenue." },
-        { "title": "Senior delivery", "text": "No layers: whoever designs the solution builds it." },
-        { "title": "Confidentiality", "text": "Client data and projects handled discreetly and under GDPR/LGPD." },
-        { "title": "Client autonomy", "text": "Documentation and knowledge transfer to your team." }
+        {
+          "title": "Measurable outcomes",
+          "text": "Every project starts with a clear target in hours, cost or revenue."
+        },
+        {
+          "title": "Senior delivery",
+          "text": "No layers: whoever designs the solution builds it."
+        },
+        {
+          "title": "Confidentiality",
+          "text": "Client data and projects handled discreetly and under GDPR/LGPD."
+        },
+        {
+          "title": "Client autonomy",
+          "text": "Documentation and knowledge transfer to your team."
+        }
       ]
     },
     "founder": {
@@ -274,11 +569,26 @@
     "company": {
       "title": "Company details",
       "rows": [
-        { "label": "Legal name", "value": "Campanelli Analytics LTDA" },
-        { "label": "Tax ID (CNPJ)", "value": "62.856.593/0001-40" },
-        { "label": "Headquarters", "value": "Muzambinho, MG, Brazil" },
-        { "label": "Operations", "value": "Brazil and Portugal, with projects across Europe" },
-        { "label": "Languages", "value": "English, Portuguese and Spanish" }
+        {
+          "label": "Legal name",
+          "value": "Campanelli Analytics LTDA"
+        },
+        {
+          "label": "Tax ID (CNPJ)",
+          "value": "62.856.593/0001-40"
+        },
+        {
+          "label": "Headquarters",
+          "value": "Muzambinho, MG, Brazil"
+        },
+        {
+          "label": "Operations",
+          "value": "Brazil and Portugal, with projects across Europe"
+        },
+        {
+          "label": "Languages",
+          "value": "English, Portuguese and Spanish"
+        }
       ]
     }
   },
@@ -289,9 +599,19 @@
       "subtitle": "Pick whichever channel suits you. We reply within 2 business days with a proposed next step."
     },
     "channels": {
-      "call": { "title": "Book a 30-minute call", "text": "Free discovery over video.", "cta": "Pick a time" },
-      "whatsapp": { "title": "WhatsApp", "text": "Quick answers and scheduling." },
-      "email": { "title": "Email", "text": "For proposals and documents." }
+      "call": {
+        "title": "Book a 30-minute call",
+        "text": "Free discovery over video.",
+        "cta": "Pick a time"
+      },
+      "whatsapp": {
+        "title": "WhatsApp",
+        "text": "Quick answers and scheduling."
+      },
+      "email": {
+        "title": "Email",
+        "text": "For proposals and documents."
+      }
     },
     "form": {
       "title": "Or send us a message",
@@ -306,7 +626,16 @@
       "consent": "I agree to be contacted about this request, as described in the Privacy Policy.",
       "submit": "Send message",
       "subject": "New website enquiry (EN)",
-      "interestOptions": ["Process automation", "Database / data engineering", "BI and dashboards", "Cloud platform (Fabric / Azure)", "Applied AI", "Public sector", "Partnership or subcontracting", "Other"]
+      "interestOptions": [
+        "Process automation",
+        "Database / data engineering",
+        "BI and dashboards",
+        "Cloud platform (Fabric / Azure)",
+        "Applied AI",
+        "Public sector",
+        "Partnership or subcontracting",
+        "Other"
+      ]
     }
   },
   "thanks": {
@@ -317,21 +646,59 @@
   "privacy": {
     "title": "Privacy Policy",
     "sections": [
-      { "heading": "Overview", "text": "This policy explains how Campanelli Analytics LTDA (Brazilian CNPJ 62.856.593/0001-40) handles information submitted voluntarily through this website, in line with the GDPR and Brazil's LGPD (Law 13.709/2018)." },
-      { "heading": "What we collect", "text": "Name, email, phone, organisation, location and the message sent through the contact form, used solely to respond to your request." },
-      { "heading": "How data is sent", "text": "The form is processed by the FormSubmit service, which forwards the message to our email. The website does not store submissions in its own database, and we do not sell or share them for marketing." },
-      { "heading": "Your rights", "text": "You may request access to, correction of or deletion of your data at any time." },
-      { "heading": "Privacy contact", "text": "contato@campanellianalytics.com" }
+      {
+        "heading": "Overview",
+        "text": "This policy explains how Campanelli Analytics LTDA (Brazilian CNPJ 62.856.593/0001-40) handles information submitted voluntarily through this website, in line with the GDPR and Brazil's LGPD (Law 13.709/2018)."
+      },
+      {
+        "heading": "What we collect",
+        "text": "Name, email, phone, organisation, location and the message sent through the contact form, used solely to respond to your request."
+      },
+      {
+        "heading": "How data is sent",
+        "text": "The form is processed by the FormSubmit service, which forwards the message to our email. The website does not store submissions in its own database, and we do not sell or share them for marketing."
+      },
+      {
+        "heading": "Your rights",
+        "text": "You may request access to, correction of or deletion of your data at any time."
+      },
+      {
+        "heading": "Cookies, Meta Pixel and Google",
+        "text": "With your consent in the cookie notice, this site uses the Meta Pixel (Meta Platforms) and Google tags (Google Analytics and Google Ads) to measure visits and clicks on booking, WhatsApp and e-mail, and to show ads to past visitors. Without consent these scripts are not loaded. You can change your choice at any time through the Cookies link in the footer."
+      },
+      {
+        "heading": "Legal basis and retention",
+        "text": "Measurement and advertising processing is based on consent (LGPD art. 7, I; GDPR art. 6(1)(a)). Browsing data is processed by Meta and Google under their own policies and may be transferred outside Brazil/the EU. We do not sell personal data."
+      },
+      {
+        "heading": "Privacy contact",
+        "text": "contato@campanellianalytics.com"
+      }
     ]
   },
   "terms": {
     "title": "Terms of Use",
     "sections": [
-      { "heading": "Acceptance", "text": "By accessing this website, you agree to these terms of use." },
-      { "heading": "Purpose of the site", "text": "This website presents institutional and commercial information about Campanelli Analytics LTDA. It is not a binding offer; engagement terms are set out in specific proposals and contracts." },
-      { "heading": "Case studies and experience", "text": "The projects described were delivered by the company's technical leadership, directly or in partnership with consultancies. Client names are omitted for confidentiality." },
-      { "heading": "No warranties", "text": "Content is provided for information purposes. We make reasonable efforts to keep it accurate and up to date." },
-      { "heading": "Contact", "text": "contato@campanellianalytics.com" }
+      {
+        "heading": "Acceptance",
+        "text": "By accessing this website, you agree to these terms of use."
+      },
+      {
+        "heading": "Purpose of the site",
+        "text": "This website presents institutional and commercial information about Campanelli Analytics LTDA. It is not a binding offer; engagement terms are set out in specific proposals and contracts."
+      },
+      {
+        "heading": "Case studies and experience",
+        "text": "The projects described were delivered by the company's technical leadership, directly or in partnership with consultancies. Client names are omitted for confidentiality."
+      },
+      {
+        "heading": "No warranties",
+        "text": "Content is provided for information purposes. We make reasonable efforts to keep it accurate and up to date."
+      },
+      {
+        "heading": "Contact",
+        "text": "contato@campanellianalytics.com"
+      }
     ]
   },
   "footer": {

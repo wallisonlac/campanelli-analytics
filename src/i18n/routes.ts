@@ -14,6 +14,7 @@ export const routes = {
   thanks:       { pt: "/pt/obrigado/",      en: "/en/thank-you/" },
   svcPowerBI:   { pt: "/pt/servicos/excel-para-power-bi/",        en: "/en/services/excel-to-power-bi/" },
   svcAutomation:{ pt: "/pt/servicos/automacao-de-relatorios/",    en: "/en/services/report-automation/" },
+  offer:      { pt: "/pt/mapa-de-oportunidades/", en: "/en/opportunity-map/" },
   svcFabric:    { pt: "/pt/servicos/engenharia-de-dados-fabric/", en: "/en/services/data-engineering-fabric/" },
 } as const;
 
