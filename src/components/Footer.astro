@@ -4,6 +4,9 @@ export interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const c = t(lang);
 const year = new Date().getFullYear();
+const tools = lang === "pt"
+  ? [["municipios", "Raio-X do Município"], ["toolRadar", "Radar de licitações"], ["toolExcel", "Excel para dashboard"], ["toolLicenses", "Calculadora de licenças Power BI"], ["toolRoi", "Calculadora de ROI"], ["toolMaturity", "Maturidade de dados"]]
+  : [["toolExcel", "Excel to dashboard"], ["toolLicenses", "Power BI licence calculator"], ["toolRoi", "Automation ROI calculator"], ["toolMaturity", "Data maturity assessment"]];
 ---
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -21,6 +24,10 @@ const year = new Date().getFullYear();
       <ul>
         {navKeys.map((k) => <li><a href={href(k, lang)}>{c.nav[k]}</a></li>)}
       </ul>
+    </nav>
+    <nav aria-label={lang === "pt" ? "Ferramentas grátis" : "Free tools"}>
+      <h2 class="footer-title">{lang === "pt" ? "Ferramentas grátis" : "Free tools"}</h2>
+      <ul>{tools.map(([k, l]) => <li><a href={href(k as any, lang)}>{l}</a></li>)}</ul>
     </nav>
     <div>
       <h2 class="footer-title">{c.footer.contactTitle}</h2>

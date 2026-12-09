@@ -1,10 +1,12 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PageHero from "../../../components/PageHero.astro";
-import { todos, ufs, porUF, urlUF, UF_NOMES } from "../../../lib/municipios";
+import { todos, ufs, porUF, urlUF, urlMun, UF_NOMES } from "../../../lib/municipios";
+import { toolSchema } from "../../../lib/schema";
+const maiores = [...todos].filter((m) => m.ano).sort((a, b) => b.pop - a.pop).slice(0, 40);
 const comDados = todos.filter((m) => m.ano).length;
 ---
-<BaseLayout lang="pt" page="municipios">
+<BaseLayout lang="pt" page="municipios" schema={[toolSchema("Raio-X do Município", "Indicadores fiscais dos 5.570 municípios brasileiros com dados oficiais do Tesouro Nacional.", "/pt/municipios/", "pt")]}>
   <PageHero eyebrow="Ferramenta gratuita" title="Raio-X do Município"
     subtitle={`Receitas, gastos com saúde e educação, despesa com pessoal e comparação com os vizinhos para ${todos.length.toLocaleString("pt-BR")} municípios brasileiros, com dados oficiais do Tesouro Nacional.`}>
     <div class="search-box" style="margin-top:28px;max-width:560px;position:relative">
@@ -16,6 +18,8 @@ const comDados = todos.filter((m) => m.ano).length;
     <div class="container">
       <h2>Escolha o estado</h2>
       <ul class="pill-links">{ufs.map((uf) => <li><a href={urlUF(uf)}>{UF_NOMES[uf]} ({porUF[uf].length})</a></li>)}</ul>
+      <h2 style="margin-top:48px">Maiores municípios</h2>
+      <ul class="pill-links">{maiores.map((m) => <li><a href={urlMun(m)}>{m.nome} ({m.uf})</a></li>)}</ul>
       <p class="note" style="margin-top:24px">{comDados.toLocaleString("pt-BR")} municípios com relatórios fiscais publicados no SICONFI. Atualização mensal automática.</p>
     </div>
   </section>

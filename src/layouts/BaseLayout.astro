@@ -17,6 +17,7 @@ export interface Props {
   title?: string;
   description?: string;
   path?: string;
+  schema?: object[];
 }
 const { lang, page, noindex = false, path } = Astro.props;
 const c = t(lang);
@@ -30,7 +31,7 @@ const meta = { title: Astro.props.title ?? c.meta[page].title, description: Astr
     <meta name="facebook-domain-verification" content="a8qt90ad01tp8xqj6lg53iobtotlmp" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <SEO lang={lang} page={page} title={meta.title} description={meta.description} ogLocale={c.ogLocale} noindex={noindex} path={path} />
+    <SEO lang={lang} page={page} title={meta.title} description={meta.description} ogLocale={c.ogLocale} noindex={noindex} path={path} schema={Astro.props.schema} />
   </head>
   <body>
     <a class="skip-link" href="#main-content">{c.ui.skip}</a>

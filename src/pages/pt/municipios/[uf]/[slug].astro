@@ -3,6 +3,7 @@
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import PageHero from "../../../../components/PageHero.astro";
 import ToolLeadForm from "../../../../components/ToolLeadForm.astro";
+import { breadcrumb } from "../../../../lib/schema";
 import { todos, ind, rank, vizinhos, mesmaFaixa, mediana, faixa, brl, mi, pct, num, urlMun, urlUF, UF_NOMES, type Mun } from "../../../../lib/municipios";
 
 export function getStaticPaths() {
@@ -50,6 +51,29 @@ const kpis = temDados ? [
   { l: "Gasto com tecnologia da informação", v: brl(i.tiPc, 2), n: "por habitante, na subfunção TI" },
 ] : [];
 
+// Texto próprio de cada página (resumo em linguagem natural, gerado a partir dos números).
+const medUF = (k: "recPc" | "saudePc" | "educPc" | "autonomia" | "pessoal") => mediana(k, todos.filter((t) => t.uf === m.uf));
+const compara = (v: number | null, ref: number | null, alto = "acima", baixo = "abaixo") => v == null || ref == null ? "" : Math.abs(v - ref) / ref < 0.05 ? "em linha com" : v > ref ? alto + " da" : baixo + " da";
+const resumo = temDados ? [
+  `Em ${m.ano}, a prefeitura de ${m.nome} registrou ${mi(r!.correntes)} em receitas correntes, o equivalente a ${brl(i.recPc)} por habitante, ${compara(i.recPc, medUF("recPc"))} mediana dos municípios de ${ufNome} (${brl(medUF("recPc"))}).`,
+  `A saúde recebeu ${mi(m.desp?.saude)} (${brl(i.saudePc)} por habitante) e a educação ${mi(m.desp?.educacao)} (${brl(i.educPc)} por habitante). Juntas, as duas áreas somam ${pct((i.saudePct ?? 0) + (i.educPct ?? 0))} da despesa liquidada.`,
+  `A arrecadação própria (IPTU, ISS, ITBI e outros tributos) representa ${pct(i.autonomia)} das receitas correntes; o restante vem principalmente de transferências da União e do Estado.`,
+  i.pessoal != null ? `A despesa com pessoal do Poder Executivo ficou em ${pct(i.pessoal)} da receita corrente líquida ajustada, ${st![1]}.` : "",
+].filter(Boolean) : [];
+const schema = [
+  breadcrumb([["Raio-X do Município", "/pt/municipios/"], [ufNome, urlUF(m.uf)], [m.nome, path]]),
+  ...(temDados ? [{
+    "@context": "https://schema.org", "@type": "Dataset",
+    name: `Indicadores fiscais de ${m.nome} (${m.uf}) — ${m.ano}`,
+    description, url: `https://campanellianalytics.com${path}`, inLanguage: "pt-BR", isAccessibleForFree: true,
+    temporalCoverage: String(m.ano), spatialCoverage: { "@type": "Place", name: `${m.nome}, ${ufNome}, Brasil` },
+    creator: { "@id": "https://campanellianalytics.com/#organization" },
+    isBasedOn: "https://siconfi.tesouro.gov.br/",
+    license: "https://www.gov.br/tesouronacional/pt-br/acesso-a-informacao/dados-abertos",
+    variableMeasured: ["Receitas correntes", "Gasto com saúde por habitante", "Gasto com educação por habitante", "Arrecadação própria", "Despesa com pessoal"],
+  }] : []),
+];
+
 const comp = [
   { l: "Receita por habitante", k: "recPc" as const, f: (v: number | null) => brl(v) },
   { l: "Saúde por habitante", k: "saudePc" as const, f: (v: number | null) => brl(v) },
@@ -58,7 +82,7 @@ const comp = [
   { l: "Despesa com pessoal", k: "pessoal" as const, f: (v: number | null) => pct(v) },
 ];
 ---
-<BaseLayout lang="pt" page="municipios" title={title} description={description} path={path} noindex={!temDados}>
+<BaseLayout lang="pt" page="municipios" title={title} description={description} path={path} noindex={!temDados} schema={schema}>
   <PageHero eyebrow={`Raio-X do Município · ${ufNome}`} title={`${m.nome} (${m.uf})`}
     subtitle={`${num(m.pop)} habitantes${m.micro ? ` · Microrregião de ${m.micro}` : ""}${m.capital ? " · Capital" : ""}. Contas públicas de ${m.ano ?? "–"} com dados oficiais do Tesouro Nacional.`}>
     <nav class="jump" aria-label="Navegação"><a class="btn btn--ghost btn--sm" href="/pt/municipios/">Todos os municípios</a><a class="btn btn--ghost btn--sm" href={urlUF(m.uf)}>Municípios de {ufNome}</a></nav>
@@ -68,6 +92,7 @@ const comp = [
     <>
       <section class="section">
         <div class="container">
+          <div class="narrow" style="margin-bottom:28px">{resumo.map((t) => <p class="lead-sm">{t}</p>)}</div>
           <div class="kpis">
             {kpis.map((k) => <div class={`kpi${k.a ? " kpi--accent" : ""}`}><div class="kpi__label">{k.l}</div><div class="kpi__value">{k.v}</div><div class="kpi__note">{k.n}</div></div>)}
           </div>

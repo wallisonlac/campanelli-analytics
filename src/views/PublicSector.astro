@@ -60,6 +60,17 @@ const p = c.publicSector;
     </div>
   </section>
 
+  {lang === "pt" && <section class="section section--alt">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Grátis</p><h2>{lang === "pt" ? "Veja os números do seu município agora" : "Free public-sector tools"}</h2></div>
+      <div class="tool-grid">
+        <a class="tool-card" href="/pt/municipios/"><h3>Raio-X do Município</h3><p>Receitas, gasto com saúde e educação, despesa com pessoal e comparação com os vizinhos, para os 5.570 municípios.</p><span class="link-arrow">Abrir →</span></a>
+        <a class="tool-card" href="/pt/ferramentas/radar-licitacoes-dados-ti/"><h3>Radar de licitações de dados e TI</h3><p>Editais abertos no PNCP de BI, Power BI, dados, IA e licenças Microsoft, atualizados todos os dias.</p><span class="link-arrow">Abrir →</span></a>
+        <a class="tool-card" href={href("toolMaturity", lang)}><h3>{lang === "pt" ? "Diagnóstico de maturidade de dados" : "Data maturity assessment"}</h3><p>{lang === "pt" ? "10 perguntas para saber o nível da sua organização e por onde começar." : "10 questions to see where your organisation stands."}</p><span class="link-arrow">{lang === "pt" ? "Abrir" : "Open"} →</span></a>
+      </div>
+    </div>
+  </section>}
+
   <section class="section section--dark">
     <div class="container">
       <div class="section-head">

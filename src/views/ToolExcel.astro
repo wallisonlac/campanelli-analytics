@@ -4,7 +4,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import ToolLeadForm from "../components/ToolLeadForm.astro";
-import { type Lang } from "../i18n";
+import { type Lang, t, href } from "../i18n";
+import { toolSchema, breadcrumb } from "../lib/schema";
 export interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const pt = lang === "pt";
@@ -26,7 +27,7 @@ const c = pt ? {
   leadTitle: "Want this dashboard in Power BI, refreshing by itself?", leadText: "We connect Power BI straight to your sources, with the KPIs that matter to your business and automatic refresh.", leadBtn: "Get my dashboard",
 };
 ---
-<BaseLayout lang={lang} page="toolExcel">
+<BaseLayout lang={lang} page="toolExcel" schema={[toolSchema(c.title, t(lang).meta.toolExcel.description, href("toolExcel", lang), lang), breadcrumb([[lang === "pt" ? "Ferramentas" : "Tools", href("tools", lang)], [c.title, href("toolExcel", lang)]])]}>
   <PageHero eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
   <section class="section">
     <div class="container">

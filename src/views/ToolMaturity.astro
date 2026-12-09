@@ -3,7 +3,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import ToolLeadForm from "../components/ToolLeadForm.astro";
-import { type Lang } from "../i18n";
+import { type Lang, t, href } from "../i18n";
+import { toolSchema, breadcrumb } from "../lib/schema";
 export interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const pt = lang === "pt";
@@ -63,7 +64,7 @@ const c = pt ? {
   leadTitle: "Get the full assessment and a 90-day plan", leadText: "We review your answers and send a prioritised plan for your situation, with no commitment.", leadBtn: "Send me the plan",
 };
 ---
-<BaseLayout lang={lang} page="toolMaturity">
+<BaseLayout lang={lang} page="toolMaturity" schema={[toolSchema(c.title, t(lang).meta.toolMaturity.description, href("toolMaturity", lang), lang), breadcrumb([[lang === "pt" ? "Ferramentas" : "Tools", href("tools", lang)], [c.title, href("toolMaturity", lang)]])]}>
   <PageHero eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
   <section class="section">
     <div class="container tool-layout">
