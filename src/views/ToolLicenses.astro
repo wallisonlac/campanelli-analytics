@@ -5,7 +5,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import ToolLeadForm from "../components/ToolLeadForm.astro";
 import precos from "../data/precos-microsoft.json";
-import { type Lang } from "../i18n";
+import { type Lang, t, href } from "../i18n";
+import { toolSchema, breadcrumb } from "../lib/schema";
 export interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const pt = lang === "pt";
@@ -60,7 +61,7 @@ const c = pt ? {
 const textos = { optPro: c.optPro, optPpu: c.optPpu, optF64: c.optF64, dPro: c.dPro, dPpu: c.dPpu, dCap: c.dCap, dF64: c.dF64, na: c.na, best: c.best, year: c.year, perMonth: c.perMonth, optCapTpl: c.optCap("{sku}"), breakevenTpl: c.breakeven(999).replace("999", "{n}") };
 const regioes = Object.entries(precos.regioes);
 ---
-<BaseLayout lang={lang} page="toolLicenses">
+<BaseLayout lang={lang} page="toolLicenses" schema={[toolSchema(c.title, t(lang).meta.toolLicenses.description, href("toolLicenses", lang), lang), breadcrumb([[lang === "pt" ? "Ferramentas" : "Tools", href("tools", lang)], [c.title, href("toolLicenses", lang)]])]}>
   <PageHero eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
   <section class="section">
     <div class="container tool-layout">

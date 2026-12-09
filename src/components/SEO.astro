@@ -10,8 +10,10 @@ export interface Props {
   noindex?: boolean;
   /** Canonical path for pages generated from data (e.g. one page per municipality). */
   path?: string;
+  /** Extra JSON-LD blocks (WebApplication, Dataset, BreadcrumbList...). */
+  schema?: object[];
 }
-const { lang, page, title, description, ogLocale, noindex = false, path } = Astro.props;
+const { lang, page, title, description, ogLocale, noindex = false, path, schema = [] } = Astro.props;
 const ptOnly = (ptOnlyPages as readonly string[]).includes(page);
 const canonical = `${SITE}${path ?? routes[page][lang]}`;
 const ptUrl = `${SITE}${routes[page].pt}`;
@@ -81,5 +83,6 @@ const orgSchema = {
 <meta name="theme-color" content="#0B1D3A" />
 
 <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+{schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 
 <!-- Analytics: add a Plausible or GA4 snippet here once an account/ID exists. -->

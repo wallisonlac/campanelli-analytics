@@ -288,7 +288,7 @@ p { margin: 0 0 1em; color: var(--gray-700); }
 
 /* Footer */
 .site-footer { background: var(--gray-50); border-top: 1px solid var(--gray-100); padding: 64px 0 0; }
-.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
+.footer-grid { display: grid; grid-template-columns: 1.3fr .9fr 1.1fr 1.3fr; gap: 36px; padding-bottom: 40px; }
 .footer-logo { height: 40px; width: auto; margin-bottom: 14px; }
 .footer-brand p { font-size: .94rem; }
 .footer-legal { font-size: .85rem !important; color: var(--gray-500); }
@@ -398,3 +398,4 @@ p { margin: 0 0 1em; color: var(--gray-700); }
 .status--warn { background: #FFF4E0; color: #8A5300; }
 .status--bad { background: #FDECEC; color: #A32020; }
 [hidden] { display: none !important; }
+@media (max-width: 1000px) and (min-width: 761px) { .footer-grid { grid-template-columns: 1fr 1fr; } }

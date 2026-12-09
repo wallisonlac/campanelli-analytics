@@ -2,6 +2,7 @@
 // Lista dos municípios de um estado, com tabela ordenável.
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import PageHero from "../../../../components/PageHero.astro";
+import { breadcrumb } from "../../../../lib/schema";
 import { porUF, ufs, ind, brl, pct, num, urlMun, urlUF, UF_NOMES } from "../../../../lib/municipios";
 
 export function getStaticPaths() {
@@ -12,7 +13,7 @@ const lista = porUF[uf];
 const nome = UF_NOMES[uf] ?? uf;
 const ano = Math.max(...lista.map((m) => m.ano ?? 0));
 ---
-<BaseLayout lang="pt" page="municipios" path={urlUF(uf)}
+<BaseLayout lang="pt" page="municipios" path={urlUF(uf)} schema={[breadcrumb([["Raio-X do Município", "/pt/municipios/"], [nome, urlUF(uf)]])]}
   title={`Municípios de ${nome}: receitas, saúde, educação e pessoal ${ano} | Raio-X do Município`}
   description={`Compare os ${lista.length} municípios de ${nome}: receita por habitante, gasto com saúde e educação e despesa com pessoal, com dados oficiais do Tesouro Nacional.`}>
   <PageHero eyebrow="Raio-X do Município" title={`Municípios de ${nome}`} subtitle={`${lista.length} municípios. Clique nos títulos das colunas para ordenar e no nome para ver o raio-x completo. Dados de ${ano}, SICONFI.`}>

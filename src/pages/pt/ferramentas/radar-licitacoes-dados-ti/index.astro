@@ -4,6 +4,7 @@ import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import PageHero from "../../../../components/PageHero.astro";
 import ToolLeadForm from "../../../../components/ToolLeadForm.astro";
 import radar from "../../../../data/radar.json";
+import { toolSchema, breadcrumb } from "../../../../lib/schema";
 
 type Item = { id: string; objeto: string; orgao: string; unidade: string; municipio: string; uf: string; modalidade: string; publicado: string; fimPropostas: string | null; valor: number | null; url: string; categoria: string };
 const itens = radar.itens as Item[];
@@ -14,7 +15,7 @@ const prazo = (s: string | null) => (s ? new Date(s).toLocaleString("pt-BR", { d
 const titleCase = (s: string) => s.toLowerCase().replace(/(^|\s)\S/g, (m) => m.toUpperCase());
 const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 ---
-<BaseLayout lang="pt" page="toolRadar">
+<BaseLayout lang="pt" page="toolRadar" schema={[toolSchema("Radar de licitações de BI, dados, IA e Microsoft", "Editais abertos no PNCP para Business Intelligence, Power BI, dados, inteligência artificial e licenças Microsoft, atualizados todos os dias.", "/pt/ferramentas/radar-licitacoes-dados-ti/", "pt"), breadcrumb([["Ferramentas", "/pt/ferramentas/"], ["Radar de licitações", "/pt/ferramentas/radar-licitacoes-dados-ti/"]])]}>
   <PageHero eyebrow="Atualizado todos os dias" title="Radar de licitações de BI, dados, IA e Microsoft"
     subtitle="Editais abertos no Portal Nacional de Contratações Públicas (PNCP) que mencionam Business Intelligence, Power BI, dados, inteligência artificial e licenças Microsoft. Filtre por estado e tema e vá direto ao edital." />
   <section class="section">

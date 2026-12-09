@@ -43,6 +43,26 @@ const featured = c.cases.items.filter((i: any) => i.featured);
     </div>
   </section>
 
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">{lang === "pt" ? "Ferramentas grátis" : "Free tools"}</p>
+          <h2>{lang === "pt" ? "Experimente antes de falar com a gente" : "Try them before talking to us"}</h2>
+        </div>
+        <a class="link-arrow" href={href("tools", lang)}>{lang === "pt" ? "Ver todas as ferramentas" : "See all tools"} →</a>
+      </div>
+      <div class="tool-grid">
+        {(lang === "pt"
+          ? [["municipios", "Raio-X do Município", "Receitas, saúde, educação e pessoal de qualquer município do Brasil, com dados do Tesouro Nacional."], ["toolExcel", "Excel para dashboard", "Arraste uma planilha e veja indicadores e gráficos na hora, sem enviar os dados."], ["toolLicenses", "Calculadora de licenças Power BI e Fabric", "Descubra a forma mais barata de licenciar Power BI e Fabric para a sua equipe."]]
+          : [["toolExcel", "Excel to dashboard", "Drop a spreadsheet and get KPIs and charts instantly, without uploading the data."], ["toolLicenses", "Power BI and Fabric licence calculator", "Find the cheapest way to license Power BI and Fabric for your team."], ["toolMaturity", "Data maturity assessment", "10 questions to see where your organisation stands and where to start."]]
+        ).map(([k, t, d]) => (
+          <a class="tool-card" href={href(k as any, lang)}><h3>{t}</h3><p>{d}</p><span class="link-arrow">{lang === "pt" ? "Abrir" : "Open"} →</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
       <div class="section-head">
