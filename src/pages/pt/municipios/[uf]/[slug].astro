@@ -1,0 +1,143 @@
+---
+// Página de um município (uma por município, gerada no build a partir de src/data/municipios).
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import PageHero from "../../../../components/PageHero.astro";
+import ToolLeadForm from "../../../../components/ToolLeadForm.astro";
+import { todos, ind, rank, vizinhos, mesmaFaixa, mediana, faixa, brl, mi, pct, num, urlMun, urlUF, UF_NOMES, type Mun } from "../../../../lib/municipios";
+
+export function getStaticPaths() {
+  return todos.map((m) => ({ params: { uf: m.uf.toLowerCase(), slug: m.slug }, props: { m } }));
+}
+const { m } = Astro.props as { m: Mun };
+const i = ind.get(m.id)!;
+const ufNome = UF_NOMES[m.uf] ?? m.uf;
+const temDados = Boolean(m.ano && m.rec);
+const path = urlMun(m);
+const viz = vizinhos(m);
+const pares = mesmaFaixa(m);
+const fx = faixa(m.pop)[2];
+
+const title = `${m.nome} (${m.uf}): receitas, gastos e indicadores fiscais${m.ano ? ` ${m.ano}` : ""} | Raio-X do Município`;
+const description = temDados
+  ? `${m.nome} (${m.uf}) arrecadou ${mi(m.rec!.correntes)} em receitas correntes em ${m.ano} (${brl(i.recPc)} por habitante). Veja gastos com saúde e educação, despesa com pessoal e a comparação com os vizinhos.`
+  : `Indicadores fiscais de ${m.nome} (${m.uf}) com dados oficiais do Tesouro Nacional (SICONFI).`;
+
+const status = (p: number | null) => p == null ? null : p > 54 ? ["status--bad", "acima do limite máximo de 54%"] : p > 51.3 ? ["status--warn", "acima do limite prudencial de 51,3%"] : p > 48.6 ? ["status--warn", "acima do limite de alerta de 48,6%"] : ["status--ok", "dentro dos limites da LRF"];
+const st = status(i.pessoal);
+const rk = (r: { pos: number; de: number } | null) => (r ? `${r.pos}º de ${r.de} em ${m.uf}` : "");
+
+const r = m.rec;
+const outrasTransf = r ? Math.max(0, (r.transferencias ?? 0) - (r.fpm ?? 0) - (r.icms ?? 0) - (r.fundeb ?? 0)) : 0;
+const outrasProprias = r ? Math.max(0, (r.correntes ?? 0) - (r.tributaria ?? 0) - (r.transferencias ?? 0)) : 0;
+const fontes = r ? [
+  ["IPTU", r.iptu], ["ISS", r.iss], ["ITBI", r.itbi],
+  ["Outros tributos próprios", Math.max(0, (r.tributaria ?? 0) - (r.iptu ?? 0) - (r.iss ?? 0) - (r.itbi ?? 0))],
+  ["FPM (União)", r.fpm], ["Cota do ICMS (Estado)", r.icms], ["FUNDEB", r.fundeb], ["Outras transferências", outrasTransf],
+  ["Serviços, patrimônio e outras", outrasProprias],
+].filter(([, v]) => (v as number) > 0) as [string, number][] : [];
+const maxF = Math.max(1, ...fontes.map((f) => f[1]));
+
+const NOMES: Record<string, string> = { saude: "Saúde", educacao: "Educação", administracao: "Administração", urbanismo: "Urbanismo", assistencia: "Assistência social", saneamento: "Saneamento", previdencia: "Previdência", encargos: "Encargos especiais", legislativa: "Câmara municipal", seguranca: "Segurança pública", transporte: "Transporte", cultura: "Cultura", desporto: "Esporte e lazer", agricultura: "Agricultura", ambiental: "Meio ambiente", habitacao: "Habitação" };
+const gastos = m.desp ? Object.entries(m.desp).filter(([k, v]) => NOMES[k] && v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10) as [string, number][] : [];
+const maxG = Math.max(1, ...gastos.map((g) => g[1]));
+
+const kpis = temDados ? [
+  { l: "Receitas correntes", v: mi(r!.correntes), n: `${brl(i.recPc)} por habitante · ${rk(rank(m, "recPc"))}`, a: true },
+  { l: "Gasto com saúde por habitante", v: brl(i.saudePc), n: `${pct(i.saudePct)} da despesa · ${rk(rank(m, "saudePc"))}` },
+  { l: "Gasto com educação por habitante", v: brl(i.educPc), n: `${pct(i.educPct)} da despesa · ${rk(rank(m, "educPc"))}` },
+  { l: "Arrecadação própria", v: pct(i.autonomia), n: `das receitas correntes · ${rk(rank(m, "autonomia"))}` },
+  { l: "Despesa com pessoal (Executivo)", v: pct(i.pessoal), n: st ? st[1] : "RGF não publicado" },
+  { l: "Gasto com tecnologia da informação", v: brl(i.tiPc, 2), n: "por habitante, na subfunção TI" },
+] : [];
+
+const comp = [
+  { l: "Receita por habitante", k: "recPc" as const, f: (v: number | null) => brl(v) },
+  { l: "Saúde por habitante", k: "saudePc" as const, f: (v: number | null) => brl(v) },
+  { l: "Educação por habitante", k: "educPc" as const, f: (v: number | null) => brl(v) },
+  { l: "Arrecadação própria", k: "autonomia" as const, f: (v: number | null) => pct(v) },
+  { l: "Despesa com pessoal", k: "pessoal" as const, f: (v: number | null) => pct(v) },
+];
+---
+<BaseLayout lang="pt" page="municipios" title={title} description={description} path={path} noindex={!temDados}>
+  <PageHero eyebrow={`Raio-X do Município · ${ufNome}`} title={`${m.nome} (${m.uf})`}
+    subtitle={`${num(m.pop)} habitantes${m.micro ? ` · Microrregião de ${m.micro}` : ""}${m.capital ? " · Capital" : ""}. Contas públicas de ${m.ano ?? "–"} com dados oficiais do Tesouro Nacional.`}>
+    <nav class="jump" aria-label="Navegação"><a class="btn btn--ghost btn--sm" href="/pt/municipios/">Todos os municípios</a><a class="btn btn--ghost btn--sm" href={urlUF(m.uf)}>Municípios de {ufNome}</a></nav>
+  </PageHero>
+
+  {temDados ? (
+    <>
+      <section class="section">
+        <div class="container">
+          <div class="kpis">
+            {kpis.map((k) => <div class={`kpi${k.a ? " kpi--accent" : ""}`}><div class="kpi__label">{k.l}</div><div class="kpi__value">{k.v}</div><div class="kpi__note">{k.n}</div></div>)}
+          </div>
+          {st && <p><span class={`status ${st[0]}`}>Despesa com pessoal {st[1]}</span></p>}
+          <div class="tool-layout tool-layout--even" style="margin-top:28px">
+            <div class="panel">
+              <h2>De onde vem o dinheiro</h2>
+              <div class="bar-list">
+                {fontes.map(([n, v]) => <div class="bar-row"><span>{n}</span><div class="bar-row__track"><div class="bar-row__fill" style={`width:${(v / maxF) * 100}%`}></div></div><span class="bar-row__val">{mi(v)}</span></div>)}
+              </div>
+              <p class="note">Transferências da União e do Estado são {pct(i.dependencia)} das receitas correntes.</p>
+            </div>
+            <div class="panel">
+              <h2>Para onde vai o dinheiro</h2>
+              <div class="bar-list">
+                {gastos.map(([k, v]) => <div class="bar-row"><span>{NOMES[k]}</span><div class="bar-row__track"><div class="bar-row__fill" style={`width:${(v / maxG) * 100}%`}></div></div><span class="bar-row__val">{mi(v)}</span></div>)}
+              </div>
+              <p class="note">Despesas liquidadas por função de governo, total de {mi(m.desp?.total)}.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="container">
+          <h2>Como {m.nome} se compara</h2>
+          <div class="table-wrap panel">
+            <table class="data-table">
+              <thead><tr><th>Indicador</th><th class="num">{m.nome}</th><th class="num">Mediana de {m.uf}</th><th class="num">Mediana Brasil ({fx} hab.)</th></tr></thead>
+              <tbody>
+                {comp.map((x) => <tr><td>{x.l}</td><td class="num"><strong>{x.f(i[x.k])}</strong></td><td class="num">{x.f(mediana(x.k, todos.filter((t) => t.uf === m.uf)))}</td><td class="num">{x.f(mediana(x.k, pares))}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+          {viz.length > 1 && (
+            <>
+              <h3 style="margin-top:36px">Vizinhos na microrregião de {m.micro}</h3>
+              <div class="table-wrap panel">
+                <table class="data-table">
+                  <thead><tr><th>Município</th><th class="num">Habitantes</th><th class="num">Receita/hab.</th><th class="num">Saúde/hab.</th><th class="num">Educação/hab.</th><th class="num">Pessoal</th></tr></thead>
+                  <tbody>
+                    {viz.slice(0, 15).map((v) => { const j = ind.get(v.id)!; return (
+                      <tr style={v.id === m.id ? "background:var(--teal-50)" : undefined}>
+                        <td>{v.id === m.id ? <strong>{v.nome}</strong> : <a href={urlMun(v)}>{v.nome}</a>}</td>
+                        <td class="num">{num(v.pop)}</td><td class="num">{brl(j.recPc)}</td><td class="num">{brl(j.saudePc)}</td><td class="num">{brl(j.educPc)}</td><td class="num">{pct(j.pessoal)}</td>
+                      </tr>); })}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+    </>
+  ) : (
+    <section class="section"><div class="container narrow"><p class="lead">A prefeitura de {m.nome} não tem o Relatório Resumido de Execução Orçamentária (RREO) do último bimestre dos dois últimos anos publicado no SICONFI, por isso os indicadores não estão disponíveis aqui.</p></div></section>
+  )}
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Sobre os dados</h2>
+      <p>Fonte: Tesouro Nacional, SICONFI. Receitas do RREO Anexo 3 (últimos 12 meses), despesas liquidadas do RREO Anexo 2 (6º bimestre de {m.ano ?? "–"}) e despesa com pessoal do Poder Executivo do RGF Anexo 1. População informada pelo próprio relatório. Os valores são os declarados pela prefeitura e podem ser retificados depois. Rankings e medianas consideram apenas municípios com dados publicados.</p>
+      <p class="note">Atualização mensal automática. Página gerada pela Campanelli Analytics a partir de dados públicos; não é um documento oficial.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container narrow">
+      <ToolLeadForm lang="pt" tool={`Raio-X do Município: ${m.nome} (${m.uf})`} title={`Trabalha na prefeitura de ${m.nome}?`}
+        text="Montamos o painel completo da sua prefeitura no Power BI: saúde, educação, finanças e metas, atualizado sozinho com os seus sistemas e os dados públicos. Peça uma demonstração com os dados do seu município." button="Quero a demonstração" />
+    </div>
+  </section>
+</BaseLayout>

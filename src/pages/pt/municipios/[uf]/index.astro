@@ -1,0 +1,59 @@
+---
+// Lista dos municípios de um estado, com tabela ordenável.
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import PageHero from "../../../../components/PageHero.astro";
+import { porUF, ufs, ind, brl, pct, num, urlMun, urlUF, UF_NOMES } from "../../../../lib/municipios";
+
+export function getStaticPaths() {
+  return ufs.map((uf) => ({ params: { uf: uf.toLowerCase() }, props: { uf } }));
+}
+const { uf } = Astro.props as { uf: string };
+const lista = porUF[uf];
+const nome = UF_NOMES[uf] ?? uf;
+const ano = Math.max(...lista.map((m) => m.ano ?? 0));
+---
+<BaseLayout lang="pt" page="municipios" path={urlUF(uf)}
+  title={`Municípios de ${nome}: receitas, saúde, educação e pessoal ${ano} | Raio-X do Município`}
+  description={`Compare os ${lista.length} municípios de ${nome}: receita por habitante, gasto com saúde e educação e despesa com pessoal, com dados oficiais do Tesouro Nacional.`}>
+  <PageHero eyebrow="Raio-X do Município" title={`Municípios de ${nome}`} subtitle={`${lista.length} municípios. Clique nos títulos das colunas para ordenar e no nome para ver o raio-x completo. Dados de ${ano}, SICONFI.`}>
+    <nav class="jump"><a class="btn btn--ghost btn--sm" href="/pt/municipios/">Outros estados</a></nav>
+  </PageHero>
+  <section class="section">
+    <div class="container">
+      <div class="search-box" style="margin-bottom:16px"><input type="search" id="uf-q" placeholder={`Filtrar municípios de ${nome}`} aria-label="Filtrar" /></div>
+      <div class="table-wrap panel">
+        <table class="data-table" id="uf-table">
+          <thead><tr>
+            <th data-k="0">Município</th><th class="num" data-k="1">Habitantes</th><th class="num" data-k="2">Receita/hab.</th>
+            <th class="num" data-k="3">Saúde/hab.</th><th class="num" data-k="4">Educação/hab.</th><th class="num" data-k="5">Arrecadação própria</th><th class="num" data-k="6">Pessoal</th>
+          </tr></thead>
+          <tbody>
+            {lista.map((m) => { const i = ind.get(m.id)!; return (
+              <tr data-v={JSON.stringify([m.nome, m.pop, i.recPc, i.saudePc, i.educPc, i.autonomia, i.pessoal])}>
+                <td><a href={urlMun(m)}>{m.nome}</a></td><td class="num">{num(m.pop)}</td><td class="num">{brl(i.recPc)}</td>
+                <td class="num">{brl(i.saudePc)}</td><td class="num">{brl(i.educPc)}</td><td class="num">{pct(i.autonomia)}</td><td class="num">{pct(i.pessoal)}</td>
+              </tr>); })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  const tb = document.querySelector("#uf-table tbody")!;
+  const rows = [...tb.querySelectorAll("tr")] as HTMLTableRowElement[];
+  const data = new Map(rows.map((r) => [r, JSON.parse(r.dataset.v!)]));
+  let last = -1, dir = 1;
+  document.querySelectorAll<HTMLTableCellElement>("#uf-table th").forEach((th) => {
+    th.style.cursor = "pointer";
+    th.addEventListener("click", () => {
+      const k = Number(th.dataset.k); dir = k === last ? -dir : k === 0 ? 1 : -1; last = k;
+      rows.sort((a, b) => { const x = data.get(a)[k], y = data.get(b)[k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === "string" ? x.localeCompare(y, "pt-BR") : x - y) * dir; });
+      tb.append(...rows);
+    });
+  });
+  document.getElementById("uf-q")!.addEventListener("input", (e) => {
+    const t = (e.target as HTMLInputElement).value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    for (const r of rows) r.hidden = !!t && !String(data.get(r)[0]).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(t);
+  });
+</script>

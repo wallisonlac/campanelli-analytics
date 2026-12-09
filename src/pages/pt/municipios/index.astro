@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHero from "../../../components/PageHero.astro";
+import { todos, ufs, porUF, urlUF, UF_NOMES } from "../../../lib/municipios";
+const comDados = todos.filter((m) => m.ano).length;
+---
+<BaseLayout lang="pt" page="municipios">
+  <PageHero eyebrow="Ferramenta gratuita" title="Raio-X do Município"
+    subtitle={`Receitas, gastos com saúde e educação, despesa com pessoal e comparação com os vizinhos para ${todos.length.toLocaleString("pt-BR")} municípios brasileiros, com dados oficiais do Tesouro Nacional.`}>
+    <div class="search-box" style="margin-top:28px;max-width:560px;position:relative">
+      <input type="search" id="mun-q" placeholder="Digite o nome do município" aria-label="Buscar município" autocomplete="off" style="color:var(--ink)" />
+    </div>
+    <ul class="result-list" id="mun-sug" style="max-width:560px;margin-top:8px"></ul>
+  </PageHero>
+  <section class="section">
+    <div class="container">
+      <h2>Escolha o estado</h2>
+      <ul class="pill-links">{ufs.map((uf) => <li><a href={urlUF(uf)}>{UF_NOMES[uf]} ({porUF[uf].length})</a></li>)}</ul>
+      <p class="note" style="margin-top:24px">{comDados.toLocaleString("pt-BR")} municípios com relatórios fiscais publicados no SICONFI. Atualização mensal automática.</p>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  const q = document.getElementById("mun-q") as HTMLInputElement;
+  const sug = document.getElementById("mun-sug")!;
+  let idx: [string, string, string][] | null = null;
+  const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  q.addEventListener("focus", async () => { idx ??= await (await fetch("/pt/municipios/busca.json")).json(); }, { once: true });
+  q.addEventListener("input", async () => {
+    idx ??= await (await fetch("/pt/municipios/busca.json")).json();
+    const t = norm(q.value.trim()); sug.innerHTML = "";
+    if (t.length < 2) return;
+    const hits = idx!.filter((x) => norm(x[0]).startsWith(t)).concat(idx!.filter((x) => !norm(x[0]).startsWith(t) && norm(x[0]).includes(t))).slice(0, 8);
+    for (const [nome, uf, url] of hits) { const li = document.createElement("li"); li.className = "result-item"; li.style.padding = "10px 16px"; const a = document.createElement("a"); a.href = url; a.textContent = `${nome} (${uf})`; li.appendChild(a); sug.appendChild(li); }
+  });
+</script>

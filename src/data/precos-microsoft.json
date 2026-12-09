@@ -1,0 +1,74 @@
+{
+ "atualizadoEm": "2026-12-09T20:35:58.453Z",
+ "regioes": {
+  "brazilsouth": "Brasil (Sul)",
+  "westeurope": "Europa Ocidental",
+  "northeurope": "Europa do Norte",
+  "eastus": "EUA (Leste)"
+ },
+ "powerBiUSD": {
+  "pro": 14,
+  "ppu": 24
+ },
+ "cambio": {
+  "USD": 1,
+  "BRL": 5.87,
+  "EUR": 0.9116666666666666
+ },
+ "fabric": {
+  "USD": {
+   "brazilsouth": {
+    "cuHora": 0.28,
+    "cuAnoReserva": 1458
+   },
+   "westeurope": {
+    "cuHora": 0.22,
+    "cuAnoReserva": 1146
+   },
+   "northeurope": {
+    "cuHora": 0.19,
+    "cuAnoReserva": 990
+   },
+   "eastus": {
+    "cuHora": 0.18,
+    "cuAnoReserva": 938
+   }
+  },
+  "BRL": {
+   "brazilsouth": {
+    "cuHora": 1.6436,
+    "cuAnoReserva": 8558.3871
+   },
+   "westeurope": {
+    "cuHora": 1.2914,
+    "cuAnoReserva": 6726.9627
+   },
+   "northeurope": {
+    "cuHora": 1.1153,
+    "cuAnoReserva": 5811.2505
+   },
+   "eastus": {
+    "cuHora": 1.0566,
+    "cuAnoReserva": 5506.0131
+   }
+  },
+  "EUR": {
+   "brazilsouth": {
+    "cuHora": 0.2552,
+    "cuAnoReserva": 1329.0187
+   },
+   "westeurope": {
+    "cuHora": 0.2005,
+    "cuAnoReserva": 1044.6197
+   },
+   "northeurope": {
+    "cuHora": 0.1732,
+    "cuAnoReserva": 902.4201
+   },
+   "eastus": {
+    "cuHora": 0.1641,
+    "cuAnoReserva": 855.0203
+   }
+  }
+ }
+}

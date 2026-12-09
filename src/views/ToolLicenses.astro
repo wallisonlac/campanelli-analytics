@@ -1,0 +1,156 @@
+---
+// Calculadora de licenças Power BI e Microsoft Fabric.
+// Preços: src/data/precos-microsoft.json (atualizado no build por scripts/fetch-precos.mjs).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ToolLeadForm from "../components/ToolLeadForm.astro";
+import precos from "../data/precos-microsoft.json";
+import { type Lang } from "../i18n";
+export interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const pt = lang === "pt";
+const atualizado = new Date(precos.atualizadoEm).toLocaleDateString(pt ? "pt-BR" : "en-GB");
+const c = pt ? {
+  eyebrow: "Ferramenta gratuita",
+  title: "Calculadora de licenças Power BI e Microsoft Fabric",
+  subtitle: "Informe quantas pessoas criam e quantas só visualizam relatórios. A calculadora compara Power BI Pro, Premium por Usuário (PPU) e capacidades Fabric e mostra a opção mais barata para o seu caso.",
+  inputs: "Seu cenário", creators: "Pessoas que criam ou publicam relatórios", viewers: "Pessoas que só visualizam relatórios",
+  region: "Região do Azure", currency: "Moeda", billing: "Forma de contratação do Fabric",
+  payg: "Por uso (pode pausar)", reserved: "Reserva de 1 ano (~40% menor)",
+  sku: "Tamanho da capacidade Fabric", skuHint: "F2 atende cargas leves. Sem certeza? Deixe F2 e peça uma avaliação.",
+  premium: "Preciso de modelos acima de 1 GB, mais de 8 atualizações por dia ou relatórios paginados",
+  fabric: "Vou usar engenharia de dados no Fabric (lakehouse, pipelines, notebooks, warehouse)",
+  results: "Custo mensal estimado", best: "Mais barata",
+  optPro: "Power BI Pro para todos", optPpu: "Premium por Usuário (PPU) para todos",
+  optCap: (s: string) => `Fabric ${s} + Pro para todos`, optF64: "Fabric F64 + Pro só para quem cria",
+  dPro: "Licença por pessoa. Modelos até 1 GB e 8 atualizações por dia.",
+  dPpu: "Recursos Premium por pessoa. Não roda itens de engenharia de dados do Fabric.",
+  dCap: "Capacidade compartilhada para dados e relatórios. Abaixo de F64 quem visualiza também precisa de Pro.",
+  dF64: "A partir de F64 quem só visualiza não precisa de licença.",
+  na: "Não atende aos requisitos marcados", year: "por ano", perMonth: "/mês",
+  breakeven: (n: number) => `Com estes preços, a F64 passa a compensar a partir de cerca de ${n} usuários com licença Pro.`,
+  notes: `Preços de lista da Microsoft, sem impostos. Fabric: API oficial de preços do Azure, atualizada em ${atualizado}. Power BI Pro (US$ 14) e PPU (US$ 24) por usuário/mês com pagamento anual, convertidos pela taxa de câmbio que a Microsoft usa no Azure. Contratos via revenda (CSP) ou Enterprise Agreement podem ter valores diferentes. Microsoft 365 E5 já inclui Power BI Pro.`,
+  leadTitle: "Quer uma cotação e o plano de implementação?",
+  leadText: "Enviamos uma recomendação de licenciamento para o seu caso e um plano de implantação de Power BI ou Fabric, sem compromisso.",
+  leadBtn: "Quero a cotação",
+} : {
+  eyebrow: "Free tool",
+  title: "Power BI and Microsoft Fabric licence cost calculator",
+  subtitle: "Enter how many people build reports and how many only view them. The calculator compares Power BI Pro, Premium Per User (PPU) and Fabric capacities and shows the cheapest option for your case.",
+  inputs: "Your scenario", creators: "People who build or publish reports", viewers: "People who only view reports",
+  region: "Azure region", currency: "Currency", billing: "Fabric billing",
+  payg: "Pay-as-you-go (pausable)", reserved: "1-year reservation (~40% less)",
+  sku: "Fabric capacity size", skuHint: "F2 suits light workloads. Not sure? Keep F2 and ask for an assessment.",
+  premium: "I need models above 1 GB, more than 8 refreshes a day or paginated reports",
+  fabric: "I will run data engineering in Fabric (lakehouse, pipelines, notebooks, warehouse)",
+  results: "Estimated monthly cost", best: "Cheapest",
+  optPro: "Power BI Pro for everyone", optPpu: "Premium Per User (PPU) for everyone",
+  optCap: (s: string) => `Fabric ${s} + Pro for everyone`, optF64: "Fabric F64 + Pro for builders only",
+  dPro: "Per-user licence. Models up to 1 GB and 8 refreshes a day.",
+  dPpu: "Premium features per user. Does not run Fabric data engineering items.",
+  dCap: "Shared capacity for data and reports. Below F64, viewers also need Pro.",
+  dF64: "From F64 upwards, viewers need no licence.",
+  na: "Does not meet the selected requirements", year: "per year", perMonth: "/month",
+  breakeven: (n: number) => `At these prices, F64 pays off from about ${n} Pro-licensed users.`,
+  notes: `Microsoft list prices, excluding tax. Fabric: official Azure retail prices API, updated ${atualizado}. Power BI Pro (US$14) and PPU (US$24) per user/month paid yearly, converted at the exchange rate Microsoft uses for Azure. Prices through a reseller (CSP) or Enterprise Agreement may differ. Microsoft 365 E5 already includes Power BI Pro.`,
+  leadTitle: "Want a quote and an implementation plan?",
+  leadText: "We send a licensing recommendation for your case and a Power BI or Fabric rollout plan, with no commitment.",
+  leadBtn: "Get my quote",
+};
+const textos = { optPro: c.optPro, optPpu: c.optPpu, optF64: c.optF64, dPro: c.dPro, dPpu: c.dPpu, dCap: c.dCap, dF64: c.dF64, na: c.na, best: c.best, year: c.year, perMonth: c.perMonth, optCapTpl: c.optCap("{sku}"), breakevenTpl: c.breakeven(999).replace("999", "{n}") };
+const regioes = Object.entries(precos.regioes);
+---
+<BaseLayout lang={lang} page="toolLicenses">
+  <PageHero eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
+  <section class="section">
+    <div class="container tool-layout">
+      <form class="panel fields" id="lic-form" onsubmit="return false">
+        <h2>{c.inputs}</h2>
+        <div class="fields fields--2">
+          <label class="field">{c.creators}<input type="number" name="creators" min="0" value="5" inputmode="numeric" /></label>
+          <label class="field">{c.viewers}<input type="number" name="viewers" min="0" value="40" inputmode="numeric" /></label>
+          <label class="field">{c.region}
+            <select name="region">{regioes.map(([k, v]) => <option value={k} selected={k === (pt ? "brazilsouth" : "westeurope")}>{v}</option>)}</select>
+          </label>
+          <label class="field">{c.currency}
+            <select name="currency">{["BRL", "EUR", "USD"].map((m) => <option selected={m === (pt ? "BRL" : "EUR")}>{m}</option>)}</select>
+          </label>
+          <label class="field">{c.billing}
+            <select name="billing"><option value="payg">{c.payg}</option><option value="reserved">{c.reserved}</option></select>
+          </label>
+          <label class="field">{c.sku}
+            <select name="sku">{[2, 4, 8, 16, 32].map((n) => <option value={n}>F{n}</option>)}</select>
+            <small>{c.skuHint}</small>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" name="premium" /> <span>{c.premium}</span></label>
+        <label class="check"><input type="checkbox" name="fabric" /> <span>{c.fabric}</span></label>
+      </form>
+      <div class="panel">
+        <h2>{c.results}</h2>
+        <div class="options" id="lic-options" aria-live="polite"></div>
+        <p class="note" id="lic-breakeven"></p>
+        <p class="note">{c.notes}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container narrow">
+      <ToolLeadForm lang={lang} tool="Calculadora de licenças Power BI e Fabric" title={c.leadTitle} text={c.leadText} button={c.leadBtn} />
+    </div>
+  </section>
+  <script type="application/json" id="lic-data" set:html={JSON.stringify({ precos, textos, lang })} />
+</BaseLayout>
+
+<script>
+  const { precos, textos: T, lang } = JSON.parse(document.getElementById("lic-data")!.textContent!);
+  const form = document.getElementById("lic-form") as HTMLFormElement;
+  const out = document.getElementById("lic-options")!;
+  const be = document.getElementById("lic-breakeven")!;
+  const lead = document.querySelector<HTMLInputElement>("[data-lead-result]");
+  const loc = lang === "pt" ? "pt-BR" : "en-GB";
+
+  function calc() {
+    const f = new FormData(form);
+    const creators = Math.max(0, Number(f.get("creators")) || 0);
+    const viewers = Math.max(0, Number(f.get("viewers")) || 0);
+    const users = creators + viewers;
+    const cur = String(f.get("currency"));
+    const region = String(f.get("region"));
+    const reserved = f.get("billing") === "reserved";
+    const sku = Number(f.get("sku"));
+    const premium = f.has("premium");
+    const fabric = f.has("fabric");
+    const fx = precos.cambio[cur] ?? 1;
+    const pro = precos.powerBiUSD.pro * fx;
+    const ppu = precos.powerBiUSD.ppu * fx;
+    const p = precos.fabric[cur]?.[region] ?? precos.fabric.USD[region];
+    const cap = (cu: number) => (reserved ? (p.cuAnoReserva * cu) / 12 : p.cuHora * cu * 730);
+    const money = (v: number) => new Intl.NumberFormat(loc, { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(v);
+
+    const opts = [
+      { name: T.optPro, detail: T.dPro, cost: users * pro, ok: !premium && !fabric },
+      { name: T.optPpu, detail: T.dPpu, cost: users * ppu, ok: !fabric },
+      { name: T.optCapTpl.replace("{sku}", "F" + sku), detail: T.dCap, cost: cap(sku) + users * pro, ok: true },
+      { name: T.optF64, detail: T.dF64, cost: cap(64) + creators * pro, ok: true },
+    ];
+    const valid = opts.filter((o) => o.ok);
+    const best = valid.reduce((a, b) => (b.cost < a.cost ? b : a), valid[0]);
+    out.innerHTML = "";
+    for (const o of opts) {
+      const el = document.createElement("div");
+      el.className = "option" + (o === best ? " option--best" : "") + (o.ok ? "" : " option--na");
+      el.innerHTML = `<div class="option__name"></div><div class="option__detail"></div><div class="option__price"></div>`;
+      el.querySelector(".option__name")!.textContent = o.name;
+      if (o === best) el.querySelector(".option__name")!.insertAdjacentHTML("beforeend", `<span class="badge">${T.best}</span>`);
+      el.querySelector(".option__detail")!.textContent = o.ok ? `${o.detail} ${money(o.cost * 12)} ${T.year}.` : T.na;
+      el.querySelector(".option__price")!.textContent = money(o.cost) + T.perMonth;
+      out.appendChild(el);
+    }
+    const n = Math.ceil(cap(64) / pro);
+    be.textContent = T.breakevenTpl.replace("{n}", n.toLocaleString(loc));
+    if (lead) lead.value = `criadores=${creators}; visualizadores=${viewers}; regiao=${region}; ${reserved ? "reserva" : "payg"}; F${sku}; premium=${premium}; fabric=${fabric}; recomendado=${best.name} (${money(best.cost)}/mes)`;
+  }
+  form.addEventListener("input", calc);
+  calc();
+</script>

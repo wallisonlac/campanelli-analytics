@@ -1,0 +1,229 @@
+---
+// Excel para dashboard: lê XLSX/XLS/CSV no navegador (SheetJS) e gera indicadores e gráficos (Chart.js).
+// Nada é enviado para servidor.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ToolLeadForm from "../components/ToolLeadForm.astro";
+import { type Lang } from "../i18n";
+export interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const pt = lang === "pt";
+const c = pt ? {
+  eyebrow: "Ferramenta gratuita", title: "Transforme sua planilha em dashboard em segundos",
+  subtitle: "Arraste um arquivo Excel ou CSV. O dashboard aparece na hora, com indicadores, evolução no tempo e ranking. Os dados não saem do seu computador.",
+  drop: "Arraste a planilha aqui ou clique para escolher", dropHint: "XLSX, XLS ou CSV. Primeira linha com os nomes das colunas.", privacy: "Processado só no seu navegador. Nenhum dado é enviado.",
+  sheet: "Aba", measure: "Valor (o que somar)", agg: "Cálculo", sum: "Soma", avg: "Média", count: "Contagem", dim: "Agrupar por", date: "Data",
+  none: "(nenhuma)", rows: "Linhas", total: "Total", average: "Média por linha", groups: "Grupos",
+  trend: "Evolução mensal", ranking: "Top 10", preview: "Prévia dos dados", png: "Baixar imagem", reading: "Lendo o arquivo...", error: "Não consegui ler este arquivo. Confira se é um Excel ou CSV válido.",
+  leadTitle: "Quer este dashboard no Power BI, atualizado sozinho?", leadText: "Conectamos o Power BI direto às suas fontes, com os indicadores que importam para o seu negócio e atualização automática.", leadBtn: "Quero meu dashboard",
+} : {
+  eyebrow: "Free tool", title: "Turn your spreadsheet into a dashboard in seconds",
+  subtitle: "Drop an Excel or CSV file. The dashboard appears instantly, with KPIs, trend over time and a ranking. Your data never leaves your computer.",
+  drop: "Drop your spreadsheet here or click to choose", dropHint: "XLSX, XLS or CSV. First row with column names.", privacy: "Processed only in your browser. No data is uploaded.",
+  sheet: "Sheet", measure: "Value (what to add up)", agg: "Calculation", sum: "Sum", avg: "Average", count: "Count", dim: "Group by", date: "Date",
+  none: "(none)", rows: "Rows", total: "Total", average: "Average per row", groups: "Groups",
+  trend: "Monthly trend", ranking: "Top 10", preview: "Data preview", png: "Download image", reading: "Reading file...", error: "Could not read this file. Check it is a valid Excel or CSV.",
+  leadTitle: "Want this dashboard in Power BI, refreshing by itself?", leadText: "We connect Power BI straight to your sources, with the KPIs that matter to your business and automatic refresh.", leadBtn: "Get my dashboard",
+};
+---
+<BaseLayout lang={lang} page="toolExcel">
+  <PageHero eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
+  <section class="section">
+    <div class="container">
+      <label class="dropzone" id="xl-drop">
+        <input type="file" id="xl-file" accept=".xlsx,.xls,.xlsm,.csv" class="visually-hidden" />
+        <strong style="font-size:1.1rem;color:var(--navy)">{c.drop}</strong>
+        <span class="note">{c.dropHint}</span>
+        <span class="tag tag--sector">{c.privacy}</span>
+      </label>
+      <p class="note" id="xl-status" aria-live="polite"></p>
+
+      <div id="xl-dash" hidden>
+        <div class="panel panel--soft fields" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:24px 0">
+          <label class="field">{c.sheet}<select id="xl-sheet"></select></label>
+          <label class="field">{c.measure}<select id="xl-measure"></select></label>
+          <label class="field">{c.agg}<select id="xl-agg"><option value="sum">{c.sum}</option><option value="avg">{c.avg}</option><option value="count">{c.count}</option></select></label>
+          <label class="field">{c.dim}<select id="xl-dim"></select></label>
+          <label class="field">{c.date}<select id="xl-date"></select></label>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="kpi__label">{c.rows}</div><div class="kpi__value" id="k-rows"></div></div>
+          <div class="kpi kpi--accent"><div class="kpi__label">{c.total}</div><div class="kpi__value" id="k-total"></div></div>
+          <div class="kpi"><div class="kpi__label">{c.average}</div><div class="kpi__value" id="k-avg"></div></div>
+          <div class="kpi"><div class="kpi__label">{c.groups}</div><div class="kpi__value" id="k-groups"></div></div>
+        </div>
+        <div class="tool-layout tool-layout--even">
+          <div class="panel" id="p-trend"><h3>{c.trend}</h3><div class="chart-box"><canvas id="ch-trend"></canvas></div><button class="btn btn--outline btn--sm" type="button" data-png="ch-trend" style="margin-top:12px">{c.png}</button></div>
+          <div class="panel"><h3>{c.ranking}</h3><div class="chart-box"><canvas id="ch-rank"></canvas></div><button class="btn btn--outline btn--sm" type="button" data-png="ch-rank" style="margin-top:12px">{c.png}</button></div>
+        </div>
+        <div class="panel" style="margin-top:24px"><h3>{c.preview}</h3><div class="table-wrap"><table class="data-table" id="xl-preview"></table></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container narrow">
+      <ToolLeadForm lang={lang} tool="Excel para dashboard" title={c.leadTitle} text={c.leadText} button={c.leadBtn} />
+    </div>
+  </section>
+  <script type="application/json" id="xl-data" set:html={JSON.stringify({ lang, none: c.none, reading: c.reading, error: c.error })} />
+</BaseLayout>
+
+<script>
+  type Row = Record<string, unknown>;
+  const T = JSON.parse(document.getElementById("xl-data")!.textContent!);
+  const loc = T.lang === "pt" ? "pt-BR" : "en-GB";
+  const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E;
+  const status = $("xl-status");
+  const lead = document.querySelector<HTMLInputElement>("[data-lead-result]");
+  let XLSX: typeof import("xlsx");
+  let Chart: typeof import("chart.js").Chart;
+  let wb: import("xlsx").WorkBook;
+  let rows: Row[] = [];
+  let cols: { name: string; type: "num" | "date" | "cat"; distinct: number }[] = [];
+  const charts: Record<string, InstanceType<typeof Chart>> = {};
+  const MAX = 200000;
+
+  const toNum = (v: unknown): number | null => {
+    if (typeof v === "number") return isFinite(v) ? v : null;
+    if (typeof v !== "string") return null;
+    let s = v.trim().replace(/[R$€£\s%]/g, "");
+    if (!s) return null;
+    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s) || /^-?\d+,\d+$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+    else s = s.replace(/,/g, "");
+    const n = Number(s);
+    return isFinite(n) ? n : null;
+  };
+  const toDate = (v: unknown): Date | null => {
+    if (v instanceof Date && !isNaN(+v)) return v;
+    if (typeof v !== "string") return null;
+    const s = v.trim();
+    let m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);
+    if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+    m = s.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/);
+    if (m) return new Date(+m[1], +m[2] - 1, +(m[3] || 1));
+    return null;
+  };
+
+  function profile() {
+    const names = Object.keys(rows[0] ?? {});
+    const sample = rows.slice(0, 2000);
+    cols = names.map((name) => {
+      const vals = sample.map((r) => r[name]).filter((v) => v !== null && v !== undefined && v !== "");
+      const nNum = vals.filter((v) => toNum(v) !== null).length;
+      const nDate = vals.filter((v) => toDate(v) !== null).length;
+      const distinct = new Set(vals.map(String)).size;
+      const type = vals.length && nDate / vals.length > 0.8 ? "date" : vals.length && nNum / vals.length > 0.8 && !/^(id|c[oó]d|cpf|cnpj|cep|ano|year|telefone|phone)/i.test(name) ? "num" : "cat";
+      return { name, type, distinct };
+    });
+  }
+
+  function fill(sel: HTMLSelectElement, list: string[], pick?: string, allowNone = false) {
+    sel.innerHTML = "";
+    if (allowNone) sel.add(new Option(T.none, ""));
+    for (const n of list) sel.add(new Option(n, n));
+    if (pick !== undefined) sel.value = pick;
+  }
+
+  function loadSheet(name: string) {
+    const ws = wb.Sheets[name];
+    rows = (XLSX.utils.sheet_to_json(ws, { defval: null, raw: true }) as Row[]).slice(0, MAX);
+    profile();
+    const nums = cols.filter((c) => c.type === "num").map((c) => c.name);
+    const cats = cols.filter((c) => c.type === "cat").map((c) => c.name);
+    const dates = cols.filter((c) => c.type === "date").map((c) => c.name);
+    fill($("xl-measure"), nums, nums[0], true);
+    const goodCat = cols.find((c) => c.type === "cat" && c.distinct > 1 && c.distinct <= 60)?.name ?? cats[0] ?? "";
+    fill($("xl-dim"), cats, goodCat, true);
+    fill($("xl-date"), dates, dates[0] ?? "", true);
+    ($("xl-agg") as HTMLSelectElement).value = nums.length ? "sum" : "count";
+    render();
+  }
+
+  function aggregate(groups: Map<string, number[]>, agg: string) {
+    const out: [string, number][] = [];
+    for (const [k, v] of groups) {
+      const s = v.reduce((a, b) => a + b, 0);
+      out.push([k, agg === "count" ? v.length : agg === "avg" ? s / (v.length || 1) : s]);
+    }
+    return out;
+  }
+
+  function chart(id: string, type: "line" | "bar", labels: string[], data: number[]) {
+    charts[id]?.destroy();
+    charts[id] = new Chart($<HTMLCanvasElement>(id), {
+      type,
+      data: { labels, datasets: [{ data, borderColor: "#007C82", backgroundColor: type === "bar" ? "#007C82" : "rgba(0,124,130,.12)", fill: type === "line", tension: .25, pointRadius: 2, borderRadius: 4 }] },
+      options: { maintainAspectRatio: false, indexAxis: type === "bar" ? "y" : "x", plugins: { legend: { display: false } },
+        scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true } }, y: { grid: { color: "#E8EDF3" } } } },
+    });
+  }
+
+  function render() {
+    const measure = ($("xl-measure") as HTMLSelectElement).value;
+    const agg = measure ? ($("xl-agg") as HTMLSelectElement).value : "count";
+    const dim = ($("xl-dim") as HTMLSelectElement).value;
+    const date = ($("xl-date") as HTMLSelectElement).value;
+    const val = (r: Row) => (measure ? toNum(r[measure]) ?? 0 : 1);
+    const values = rows.map(val);
+    const total = values.reduce((a, b) => a + b, 0);
+    const fmt = (v: number) => v.toLocaleString(loc, { maximumFractionDigits: Math.abs(v) < 100 ? 2 : 0 });
+    $("k-rows").textContent = rows.length.toLocaleString(loc);
+    $("k-total").textContent = fmt(agg === "count" ? rows.length : agg === "avg" ? total / (rows.length || 1) : total);
+    $("k-avg").textContent = fmt(total / (rows.length || 1));
+
+    const byDim = new Map<string, number[]>();
+    if (dim) for (const r of rows) { const k = String(r[dim] ?? "—"); (byDim.get(k) ?? byDim.set(k, []).get(k)!).push(val(r)); }
+    $("k-groups").textContent = dim ? byDim.size.toLocaleString(loc) : "–";
+    const top = aggregate(byDim, agg).sort((a, b) => b[1] - a[1]).slice(0, 10);
+    chart("ch-rank", "bar", top.map((t) => t[0].slice(0, 28)), top.map((t) => t[1]));
+
+    $("p-trend").hidden = !date;
+    if (date) {
+      const byMonth = new Map<string, number[]>();
+      for (const r of rows) { const d = toDate(r[date]); if (!d) continue; const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; (byMonth.get(k) ?? byMonth.set(k, []).get(k)!).push(val(r)); }
+      const series = aggregate(byMonth, agg).sort((a, b) => a[0].localeCompare(b[0]));
+      chart("ch-trend", "line", series.map((s) => s[0]), series.map((s) => s[1]));
+    }
+
+    const head = cols.slice(0, 8).map((c) => c.name);
+    const tbl = $("xl-preview"); tbl.innerHTML = "";
+    const tr = tbl.insertRow(); for (const h of head) { const th = document.createElement("th"); th.textContent = h; tr.appendChild(th); }
+    for (const r of rows.slice(0, 10)) { const row = tbl.insertRow(); for (const h of head) { const v = r[h]; row.insertCell().textContent = v instanceof Date ? v.toLocaleDateString(loc) : String(v ?? ""); } }
+    if (lead) lead.value = `linhas=${rows.length}; colunas=${cols.map((c) => `${c.name}:${c.type}`).join(", ").slice(0, 400)}; medida=${measure || "contagem"}; grupo=${dim}; data=${date}`;
+  }
+
+  async function open(file: File) {
+    status.textContent = T.reading;
+    try {
+      [XLSX, { Chart }] = await Promise.all([import("xlsx"), import("chart.js/auto")]) as any;
+      Chart.defaults.locale = loc;
+      Chart.defaults.font.family = "Inter Variable, Inter, system-ui, sans-serif";
+      const buf = await file.arrayBuffer();
+      if (/\.csv$/i.test(file.name)) {
+        // CSV: decodifica o texto (UTF-8, senão Latin-1) e mantém os valores como texto,
+        // para entender vírgula decimal e datas dd/mm/aaaa.
+        let text = new TextDecoder("utf-8").decode(buf);
+        if (text.includes("\uFFFD")) text = new TextDecoder("windows-1252").decode(buf);
+        const sep = (text.split("\n")[0].match(/;/g)?.length ?? 0) > (text.split("\n")[0].match(/,/g)?.length ?? 0) ? ";" : ",";
+        wb = XLSX.read(text, { type: "string", raw: true, dense: true, FS: sep } as any);
+      } else {
+        wb = XLSX.read(buf, { cellDates: true, dense: true });
+      }
+      fill($("xl-sheet"), wb.SheetNames, wb.SheetNames[0]);
+      loadSheet(wb.SheetNames[0]);
+      $("xl-dash").hidden = false;
+      status.textContent = `${file.name}`;
+    } catch (e) { console.error(e); status.textContent = T.error; }
+  }
+
+  const drop = $("xl-drop");
+  $<HTMLInputElement>("xl-file").addEventListener("change", (e) => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) open(f); });
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("is-over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("is-over"));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("is-over"); const f = e.dataTransfer?.files?.[0]; if (f) open(f); });
+  $("xl-sheet").addEventListener("change", (e) => loadSheet((e.target as HTMLSelectElement).value));
+  for (const id of ["xl-measure", "xl-agg", "xl-dim", "xl-date"]) $(id).addEventListener("change", render);
+  document.querySelectorAll<HTMLButtonElement>("[data-png]").forEach((b) => b.addEventListener("click", () => {
+    const a = document.createElement("a"); a.download = `${b.dataset.png}.png`; a.href = $<HTMLCanvasElement>(b.dataset.png!).toDataURL("image/png"); a.click();
+  }));
+</script>

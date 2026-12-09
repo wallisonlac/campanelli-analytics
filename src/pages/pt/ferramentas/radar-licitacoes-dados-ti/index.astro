@@ -1,0 +1,72 @@
+---
+// Radar de licitações de dados e TI. Dados: src/data/radar.json (scripts/fetch-radar.mjs, atualizado no build diário).
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import PageHero from "../../../../components/PageHero.astro";
+import ToolLeadForm from "../../../../components/ToolLeadForm.astro";
+import radar from "../../../../data/radar.json";
+
+type Item = { id: string; objeto: string; orgao: string; unidade: string; municipio: string; uf: string; modalidade: string; publicado: string; fimPropostas: string | null; valor: number | null; url: string; categoria: string };
+const itens = radar.itens as Item[];
+const ufs = [...new Set(itens.map((i) => i.uf).filter(Boolean))].sort();
+const cats = [...new Set(itens.map((i) => i.categoria))].sort();
+const atualizado = radar.atualizadoEm ? new Date(radar.atualizadoEm).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }) : "–";
+const prazo = (s: string | null) => (s ? new Date(s).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "não informado");
+const titleCase = (s: string) => s.toLowerCase().replace(/(^|\s)\S/g, (m) => m.toUpperCase());
+const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+---
+<BaseLayout lang="pt" page="toolRadar">
+  <PageHero eyebrow="Atualizado todos os dias" title="Radar de licitações de BI, dados, IA e Microsoft"
+    subtitle="Editais abertos no Portal Nacional de Contratações Públicas (PNCP) que mencionam Business Intelligence, Power BI, dados, inteligência artificial e licenças Microsoft. Filtre por estado e tema e vá direto ao edital." />
+  <section class="section">
+    <div class="container">
+      <div class="search-box" style="margin-bottom:18px">
+        <input type="search" id="rd-q" placeholder="Buscar no objeto ou órgão (ex.: power bi, saúde, data lake)" aria-label="Buscar" />
+        <select id="rd-uf" aria-label="Estado"><option value="">Todos os estados</option>{ufs.map((u) => <option>{u}</option>)}</select>
+        <select id="rd-cat" aria-label="Tema"><option value="">Todos os temas</option>{cats.map((c) => <option>{c}</option>)}</select>
+      </div>
+      <p class="note"><strong id="rd-count">{itens.length}</strong> editais recebendo propostas. Última atualização: {atualizado} (horário de Brasília). Fonte: PNCP.</p>
+      <ul class="result-list" id="rd-list">
+        {itens.map((i) => (
+          <li class="result-item" data-uf={i.uf} data-cat={i.categoria} data-text={`${i.objeto} ${i.orgao} ${i.municipio}`.toLowerCase()}>
+            <div class="meta"><span class="tag tag--sector">{i.categoria}</span><span>{i.uf} · {i.municipio}</span><span>{i.modalidade}</span></div>
+            <h3>{i.objeto}</h3>
+            <div class="meta">
+              <span>{titleCase(i.orgao)}</span>
+              <span>Propostas até <strong>{prazo(i.fimPropostas)}</strong></span>
+              {i.valor ? <span>Valor estimado {brl(i.valor)}</span> : null}
+              <a href={i.url} target="_blank" rel="noopener">Ver edital no PNCP →</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="note" id="rd-empty" hidden>Nenhum edital com esses filtros agora. Volte amanhã: o radar é atualizado todos os dias.</p>
+      <p class="note" style="margin-top:24px">A busca usa palavras-chave e pode trazer editais fora do tema ou deixar algum de fora. Sempre confira o edital completo no PNCP antes de decidir participar.</p>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container narrow">
+      <ToolLeadForm lang="pt" tool="Radar de licitações" title="Vai disputar um destes editais?"
+        text="Somos uma consultoria de engenharia de dados e BI (Power BI, Microsoft Fabric, Azure). Podemos apoiar a sua empresa na parte técnica da proposta e na execução. Deixe o contato e diga qual edital." button="Falar sobre um edital" />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const q = document.getElementById("rd-q") as HTMLInputElement;
+  const uf = document.getElementById("rd-uf") as HTMLSelectElement;
+  const cat = document.getElementById("rd-cat") as HTMLSelectElement;
+  const items = [...document.querySelectorAll<HTMLLIElement>("#rd-list > li")];
+  const lead = document.querySelector<HTMLInputElement>("[data-lead-result]");
+  function apply() {
+    const t = q.value.trim().toLowerCase();
+    let n = 0;
+    for (const li of items) {
+      const ok = (!uf.value || li.dataset.uf === uf.value) && (!cat.value || li.dataset.cat === cat.value) && (!t || li.dataset.text!.includes(t));
+      li.hidden = !ok; if (ok) n++;
+    }
+    document.getElementById("rd-count")!.textContent = String(n);
+    document.getElementById("rd-empty")!.hidden = n > 0;
+    if (lead) lead.value = `filtros: uf=${uf.value || "todas"}; tema=${cat.value || "todos"}; busca=${t}`;
+  }
+  for (const el of [q, uf, cat]) el.addEventListener("input", apply);
+</script>

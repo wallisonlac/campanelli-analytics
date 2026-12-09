@@ -1,5 +1,5 @@
 ---
-import { SITE, routes, LINKEDIN, EMAIL, WHATSAPP_TEL, BOOKING, type Lang, type PageKey } from "../i18n/routes";
+import { SITE, routes, ptOnlyPages, LINKEDIN, EMAIL, WHATSAPP_TEL, BOOKING, type Lang, type PageKey } from "../i18n/routes";
 
 export interface Props {
   lang: Lang;
@@ -8,9 +8,12 @@ export interface Props {
   description: string;
   ogLocale: string;
   noindex?: boolean;
+  /** Canonical path for pages generated from data (e.g. one page per municipality). */
+  path?: string;
 }
-const { lang, page, title, description, ogLocale, noindex = false } = Astro.props;
-const canonical = `${SITE}${routes[page][lang]}`;
+const { lang, page, title, description, ogLocale, noindex = false, path } = Astro.props;
+const ptOnly = (ptOnlyPages as readonly string[]).includes(page);
+const canonical = `${SITE}${path ?? routes[page][lang]}`;
 const ptUrl = `${SITE}${routes[page].pt}`;
 const enUrl = `${SITE}${routes[page].en}`;
 // Pages with their own share image; the rest use the site default.
@@ -51,9 +54,15 @@ const orgSchema = {
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex, follow" />}
-<link rel="alternate" hreflang="pt-BR" href={ptUrl} />
-<link rel="alternate" hreflang="en" href={enUrl} />
-<link rel="alternate" hreflang="x-default" href={enUrl} />
+{ptOnly ? (
+  <link rel="alternate" hreflang="pt-BR" href={canonical} />
+) : (
+  <>
+    <link rel="alternate" hreflang="pt-BR" href={ptUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+  </>
+)}
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Campanelli Analytics" />
