@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { href, type Lang } from "../i18n";
+export interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const pt = lang === "pt";
+const cards = pt ? [
+  { k: "municipios", t: "Raio-X do Município", d: "Receitas, gastos com saúde e educação, despesa com pessoal e comparação com vizinhos para os 5.570 municípios, com dados oficiais do Tesouro Nacional." },
+  { k: "toolRadar", t: "Radar de licitações de dados e TI", d: "Editais abertos no PNCP para BI, Power BI, dados, inteligência artificial e licenças Microsoft, atualizados todo dia." },
+  { k: "toolExcel", t: "Excel para dashboard", d: "Arraste uma planilha e receba indicadores e gráficos na hora. Os dados não saem do seu computador." },
+  { k: "toolLicenses", t: "Calculadora de licenças Power BI e Fabric", d: "Compare Pro, PPU e capacidades Fabric com os preços oficiais e descubra a opção mais barata." },
+  { k: "toolRoi", t: "Calculadora de ROI de automação", d: "Quanto tempo e dinheiro sua equipe recupera por ano automatizando relatórios." },
+  { k: "toolMaturity", t: "Diagnóstico de maturidade de dados", d: "10 perguntas para saber o nível da sua organização e por onde começar." },
+] : [
+  { k: "toolExcel", t: "Excel to dashboard", d: "Drop a spreadsheet and get KPIs and charts instantly. Your data never leaves your computer." },
+  { k: "toolLicenses", t: "Power BI and Fabric licence calculator", d: "Compare Pro, PPU and Fabric capacities at official prices and find the cheapest option." },
+  { k: "toolRoi", t: "Automation ROI calculator", d: "How much time and money your team gets back each year by automating reports." },
+  { k: "toolMaturity", t: "Data maturity assessment", d: "10 questions to see where your organisation stands and where to start." },
+];
+const c = pt
+  ? { eyebrow: "Grátis", title: "Ferramentas de dados para prefeituras e empresas", subtitle: "Calculadoras, painéis e radares feitos pela Campanelli Analytics. Use à vontade, sem cadastro.", open: "Abrir" }
+  : { eyebrow: "Free", title: "Data tools for organisations", subtitle: "Calculators and dashboards built by Campanelli Analytics. Use them freely, no sign-up.", open: "Open" };
+---
+<BaseLayout lang={lang} page="tools">
+  <PageHero eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
+  <section class="section">
+    <div class="container tool-grid">
+      {cards.map((x) => (
+        <a class="tool-card" href={href(x.k as any, lang)}>
+          <h3>{x.t}</h3>
+          <p>{x.d}</p>
+          <span class="link-arrow">{c.open} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

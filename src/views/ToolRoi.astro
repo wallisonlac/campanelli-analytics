@@ -1,0 +1,99 @@
+---
+// Calculadora de ROI de automação de relatórios (100% no navegador).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ToolLeadForm from "../components/ToolLeadForm.astro";
+import { type Lang } from "../i18n";
+export interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const pt = lang === "pt";
+const c = pt ? {
+  eyebrow: "Ferramenta gratuita", title: "Calculadora de ROI de automação de relatórios",
+  subtitle: "Quanto tempo sua equipe gasta copiando planilhas, conferindo números e montando relatórios na mão? Coloque os números e veja quanto a automação devolve por ano.",
+  inputs: "Sua rotina hoje", people: "Pessoas envolvidas nos relatórios", hours: "Horas por pessoa por mês em tarefas manuais",
+  hoursHint: "Copiar e colar, conferir, consolidar, formatar, enviar.", cost: "Custo da hora de trabalho", costHint: "Salário mais encargos, dividido pelas horas trabalhadas no mês.",
+  share: "Quanto disso dá para automatizar", invest: "Investimento no projeto de automação (opcional)", errors: "Retrabalho por erros por mês (horas, opcional)",
+  currency: "Moeda", results: "Resultado estimado",
+  kHours: "Horas devolvidas por ano", kMoney: "Economia por ano", kPayback: "Retorno do investimento", kFte: "Equivale a",
+  months: "meses", fte: "pessoas em tempo integral", noInvest: "Informe o investimento para calcular",
+  disclaimer: "Estimativa simples para orientar a conversa. O ganho real depende do processo, da qualidade dos dados e da adoção pela equipe.",
+  leadTitle: "Quer validar esse número com o seu processo real?", leadText: "Em 30 minutos mapeamos o processo escolhido e devolvemos até 3 oportunidades de automação com esforço estimado.", leadBtn: "Quero o mapa de oportunidades",
+} : {
+  eyebrow: "Free tool", title: "Report automation ROI calculator",
+  subtitle: "How much time does your team spend copying spreadsheets, checking numbers and building reports by hand? Enter your numbers and see what automation gives back each year.",
+  inputs: "Your routine today", people: "People involved in reporting", hours: "Hours per person per month on manual tasks",
+  hoursHint: "Copy-paste, checking, consolidating, formatting, sending.", cost: "Cost of one working hour", costHint: "Salary plus employer costs, divided by monthly working hours.",
+  share: "How much of it can be automated", invest: "Automation project investment (optional)", errors: "Rework from errors per month (hours, optional)",
+  currency: "Currency", results: "Estimated result",
+  kHours: "Hours given back per year", kMoney: "Savings per year", kPayback: "Payback", kFte: "Equivalent to",
+  months: "months", fte: "full-time people", noInvest: "Enter the investment to calculate",
+  disclaimer: "A simple estimate to guide the conversation. Real gains depend on the process, data quality and team adoption.",
+  leadTitle: "Want to check this number against your real process?", leadText: "In 30 minutes we map the chosen process and send up to 3 automation opportunities with estimated effort.", leadBtn: "Get my opportunity map",
+};
+const T = { months: c.months, fte: c.fte, noInvest: c.noInvest, lang };
+---
+<BaseLayout lang={lang} page="toolRoi">
+  <PageHero eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
+  <section class="section">
+    <div class="container tool-layout">
+      <form class="panel fields" id="roi-form" onsubmit="return false">
+        <h2>{c.inputs}</h2>
+        <div class="fields fields--2">
+          <label class="field">{c.people}<input type="number" name="people" min="1" value="4" /></label>
+          <label class="field">{c.hours}<input type="number" name="hours" min="0" value="20" /><small>{c.hoursHint}</small></label>
+          <label class="field">{c.cost}<input type="number" name="cost" min="0" step="1" value={pt ? 60 : 30} /><small>{c.costHint}</small></label>
+          <label class="field">{c.currency}<select name="currency">{["BRL", "EUR", "USD"].map((m) => <option selected={m === (pt ? "BRL" : "EUR")}>{m}</option>)}</select></label>
+          <label class="field">{c.errors}<input type="number" name="errors" min="0" value="0" /></label>
+          <label class="field">{c.invest}<input type="number" name="invest" min="0" step="100" value="" placeholder={pt ? "ex.: 25000" : "e.g. 6000"} /></label>
+        </div>
+        <label class="field">{c.share}: <output id="share-out">70%</output><input type="range" name="share" min="10" max="95" step="5" value="70" /></label>
+      </form>
+      <div class="panel">
+        <h2>{c.results}</h2>
+        <div class="kpis">
+          <div class="kpi kpi--accent"><div class="kpi__label">{c.kMoney}</div><div class="kpi__value" id="r-money">–</div></div>
+          <div class="kpi"><div class="kpi__label">{c.kHours}</div><div class="kpi__value" id="r-hours">–</div></div>
+          <div class="kpi"><div class="kpi__label">{c.kFte}</div><div class="kpi__value" id="r-fte">–</div><div class="kpi__note">{c.fte}</div></div>
+          <div class="kpi"><div class="kpi__label">{c.kPayback}</div><div class="kpi__value" id="r-payback">–</div><div class="kpi__note" id="r-payback-note"></div></div>
+        </div>
+        <p class="note">{c.disclaimer}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container narrow">
+      <ToolLeadForm lang={lang} tool="Calculadora de ROI de automação" title={c.leadTitle} text={c.leadText} button={c.leadBtn} />
+    </div>
+  </section>
+  <script type="application/json" id="roi-data" set:html={JSON.stringify(T)} />
+</BaseLayout>
+
+<script>
+  const T = JSON.parse(document.getElementById("roi-data")!.textContent!);
+  const loc = T.lang === "pt" ? "pt-BR" : "en-GB";
+  const form = document.getElementById("roi-form") as HTMLFormElement;
+  const $ = (id: string) => document.getElementById(id)!;
+  const lead = document.querySelector<HTMLInputElement>("[data-lead-result]");
+  function calc() {
+    const f = new FormData(form);
+    const n = (k: string) => Math.max(0, Number(f.get(k)) || 0);
+    const share = n("share") / 100;
+    $("share-out").textContent = Math.round(share * 100) + "%";
+    const hoursYear = (n("people") * n("hours") * share + n("errors") * 0.8) * 12;
+    const money = hoursYear * n("cost");
+    const cur = String(f.get("currency"));
+    const fmt = (v: number) => new Intl.NumberFormat(loc, { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(v);
+    $("r-money").textContent = fmt(money);
+    $("r-hours").textContent = Math.round(hoursYear).toLocaleString(loc) + " h";
+    $("r-fte").textContent = (hoursYear / 1760).toLocaleString(loc, { maximumFractionDigits: 1 });
+    const inv = n("invest");
+    if (inv > 0 && money > 0) {
+      const m = inv / (money / 12);
+      $("r-payback").textContent = m.toLocaleString(loc, { maximumFractionDigits: 1 });
+      $("r-payback-note").textContent = T.months;
+    } else { $("r-payback").textContent = "–"; $("r-payback-note").textContent = T.noInvest; }
+    if (lead) lead.value = `pessoas=${n("people")}; horas/mes=${n("hours")}; custo/h=${n("cost")} ${cur}; automatizavel=${Math.round(share * 100)}%; economia/ano=${fmt(money)}; horas/ano=${Math.round(hoursYear)}; investimento=${inv}`;
+  }
+  form.addEventListener("input", calc);
+  calc();
+</script>

@@ -17,11 +17,22 @@ export const routes = {
   offer:      { pt: "/pt/mapa-de-oportunidades/", en: "/en/opportunity-map/" },
   svcFabric:    { pt: "/pt/servicos/engenharia-de-dados-fabric/", en: "/en/services/data-engineering-fabric/" },
   svcPremiumFabric: { pt: "/pt/migracao-power-bi-premium-fabric/", en: "/en/power-bi-premium-to-fabric/" },
+  tools:        { pt: "/pt/ferramentas/", en: "/en/tools/" },
+  toolLicenses: { pt: "/pt/ferramentas/calculadora-licencas-power-bi-fabric/", en: "/en/tools/power-bi-fabric-license-calculator/" },
+  toolRoi:      { pt: "/pt/ferramentas/calculadora-roi-automacao/", en: "/en/tools/automation-roi-calculator/" },
+  toolMaturity: { pt: "/pt/ferramentas/diagnostico-maturidade-dados/", en: "/en/tools/data-maturity-assessment/" },
+  toolExcel:    { pt: "/pt/ferramentas/excel-para-dashboard/", en: "/en/tools/excel-to-dashboard/" },
+  // Só em português (público brasileiro): o botão EN leva para /en/tools/.
+  toolRadar:    { pt: "/pt/ferramentas/radar-licitacoes-dados-ti/", en: "/en/tools/" },
+  municipios:   { pt: "/pt/municipios/", en: "/en/tools/" },
 } as const;
+
+/** Pages that exist only in Portuguese: no EN hreflang, EN switch goes to the tools hub. */
+export const ptOnlyPages = ["toolRadar", "municipios"] as const;
 
 export type PageKey = keyof typeof routes;
 
-export const navKeys: PageKey[] = ["services", "publicSector", "cases", "about", "contact"];
+export const navKeys: PageKey[] = ["services", "publicSector", "tools", "cases", "about", "contact"];
 
 export const SITE = "https://campanellianalytics.com";
 // Booking page for the 30-minute discovery call. Change it here and every

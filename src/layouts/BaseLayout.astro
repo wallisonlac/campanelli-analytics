@@ -13,10 +13,14 @@ export interface Props {
   lang: Lang;
   page: PageKey;
   noindex?: boolean;
+  /** Overrides for pages generated from data. */
+  title?: string;
+  description?: string;
+  path?: string;
 }
-const { lang, page, noindex = false } = Astro.props;
+const { lang, page, noindex = false, path } = Astro.props;
 const c = t(lang);
-const meta = c.meta[page];
+const meta = { title: Astro.props.title ?? c.meta[page].title, description: Astro.props.description ?? c.meta[page].description };
 ---
 <!doctype html>
 <html lang={c.htmlLang}>
@@ -26,11 +30,11 @@ const meta = c.meta[page];
     <meta name="facebook-domain-verification" content="a8qt90ad01tp8xqj6lg53iobtotlmp" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <SEO lang={lang} page={page} title={meta.title} description={meta.description} ogLocale={c.ogLocale} noindex={noindex} />
+    <SEO lang={lang} page={page} title={meta.title} description={meta.description} ogLocale={c.ogLocale} noindex={noindex} path={path} />
   </head>
   <body>
     <a class="skip-link" href="#main-content">{c.ui.skip}</a>
-    <Header lang={lang} page={page} />
+    <Header lang={lang} page={page} path={path} />
     <main id="main-content">
       <slot />
     </main>

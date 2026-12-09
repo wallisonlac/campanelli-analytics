@@ -4,6 +4,9 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  # Rebuild every day so the tenders radar and Microsoft prices stay current.
+  schedule:
+    - cron: "17 9 * * *"
 
 permissions:
   contents: read
@@ -24,10 +27,15 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install dependencies
         run: npm install
+
+      - name: Refresh public data (tenders radar, Microsoft prices)
+        run: |
+          node scripts/fetch-radar.mjs || true
+          node scripts/fetch-precos.mjs || true
 
       - name: Build
         run: npm run build

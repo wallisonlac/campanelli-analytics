@@ -1,0 +1,135 @@
+---
+// Diagnóstico de maturidade de dados: 10 perguntas, 5 dimensões, resultado na hora (no navegador).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ToolLeadForm from "../components/ToolLeadForm.astro";
+import { type Lang } from "../i18n";
+export interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const pt = lang === "pt";
+
+type Q = { dim: string; q: string; a: [string, string, string, string] };
+const dims = pt
+  ? { fontes: "Fontes e integração", qualidade: "Qualidade e confiança", governanca: "Governança e segurança", ferramentas: "Ferramentas e automação", uso: "Uso nas decisões" }
+  : { fontes: "Sources and integration", qualidade: "Quality and trust", governanca: "Governance and security", ferramentas: "Tools and automation", uso: "Use in decisions" };
+const qs: Q[] = pt ? [
+  { dim: "fontes", q: "Onde estão os dados que vocês usam para decidir?", a: ["Em planilhas soltas e e-mails", "Em sistemas, mas cada área extrai do seu jeito", "Parte centralizada em um banco ou data lake", "Em uma base central, integrada e documentada"] },
+  { dim: "fontes", q: "Como os dados de sistemas diferentes são cruzados?", a: ["Não são, ou é feito à mão", "Com PROCV e copiar e colar", "Com rotinas que alguém roda manualmente", "Automaticamente, com cargas agendadas"] },
+  { dim: "qualidade", q: "Quando dois relatórios mostram o mesmo indicador, os números batem?", a: ["Quase nunca", "Às vezes, depois de muita conferência", "Na maioria das vezes", "Sempre, existe uma definição única"] },
+  { dim: "qualidade", q: "Como erros nos dados são encontrados?", a: ["Quando alguém reclama", "Na conferência manual antes de enviar", "Com algumas checagens automáticas", "Com regras de qualidade monitoradas"] },
+  { dim: "governanca", q: "Está claro quem é responsável por cada base de dados?", a: ["Não", "Só informalmente", "Para as bases principais", "Sim, com responsáveis e regras definidos"] },
+  { dim: "governanca", q: "Como é controlado quem pode ver dados sensíveis (LGPD/RGPD)?", a: ["Não há controle", "Por senha de pasta ou arquivo", "Por perfil de acesso nos sistemas principais", "Por política única, com registro de acessos"] },
+  { dim: "ferramentas", q: "Quanto tempo leva para montar o relatório mensal principal?", a: ["Mais de uma semana", "De 2 a 5 dias", "Um dia ou menos", "Ele se atualiza sozinho"] },
+  { dim: "ferramentas", q: "Que ferramentas vocês usam para analisar dados?", a: ["Só Excel", "Excel e alguns painéis isolados", "Power BI ou similar em algumas áreas", "Plataforma corporativa (ex.: Power BI/Fabric) em toda a organização"] },
+  { dim: "uso", q: "Como as metas são acompanhadas?", a: ["Não são acompanhadas com números", "Em reuniões, com dados do mês anterior", "Em painéis atualizados com frequência", "Em painéis com alertas e responsáveis"] },
+  { dim: "uso", q: "As decisões importantes citam dados?", a: ["Raramente", "Às vezes, para justificar algo já decidido", "Frequentemente", "Sempre, e os resultados são medidos depois"] },
+] : [
+  { dim: "fontes", q: "Where does the data you use to decide live?", a: ["In scattered spreadsheets and emails", "In systems, but each team extracts it its own way", "Partly centralised in a database or data lake", "In a central, integrated and documented store"] },
+  { dim: "fontes", q: "How is data from different systems combined?", a: ["It isn't, or it's done by hand", "With VLOOKUP and copy-paste", "With routines someone runs manually", "Automatically, with scheduled loads"] },
+  { dim: "qualidade", q: "When two reports show the same KPI, do the numbers match?", a: ["Almost never", "Sometimes, after a lot of checking", "Most of the time", "Always, there is a single definition"] },
+  { dim: "qualidade", q: "How are data errors found?", a: ["When someone complains", "By manual checks before sending", "With a few automated checks", "With monitored data quality rules"] },
+  { dim: "governanca", q: "Is it clear who owns each dataset?", a: ["No", "Only informally", "For the main datasets", "Yes, with defined owners and rules"] },
+  { dim: "governanca", q: "How is access to sensitive data (GDPR) controlled?", a: ["There is no control", "By folder or file password", "By access roles in the main systems", "By a single policy, with access logs"] },
+  { dim: "ferramentas", q: "How long does the main monthly report take to build?", a: ["More than a week", "2 to 5 days", "A day or less", "It refreshes by itself"] },
+  { dim: "ferramentas", q: "Which tools do you use to analyse data?", a: ["Only Excel", "Excel and a few isolated dashboards", "Power BI or similar in some teams", "A company-wide platform (e.g. Power BI/Fabric)"] },
+  { dim: "uso", q: "How are targets tracked?", a: ["They are not tracked with numbers", "In meetings, with last month's data", "In frequently refreshed dashboards", "In dashboards with alerts and owners"] },
+  { dim: "uso", q: "Do important decisions cite data?", a: ["Rarely", "Sometimes, to justify something already decided", "Often", "Always, and results are measured afterwards"] },
+];
+const recs = pt ? {
+  fontes: "Centralizar as fontes principais em uma base única com cargas automáticas (ex.: lakehouse no Microsoft Fabric) acaba com o copiar e colar.",
+  qualidade: "Definir cada indicador uma única vez e criar checagens automáticas de qualidade faz os números baterem em todos os relatórios.",
+  governanca: "Nomear responsáveis por base de dados e controlar acessos por perfil reduz risco de LGPD e dá confiança para compartilhar.",
+  ferramentas: "Automatizar o relatório mensal com Power BI ligado direto às fontes devolve dias de trabalho por mês.",
+  uso: "Painéis de metas com responsáveis e alertas fazem os dados entrarem nas reuniões de decisão.",
+} : {
+  fontes: "Centralising the main sources in a single store with automated loads (e.g. a Microsoft Fabric lakehouse) ends copy-paste.",
+  qualidade: "Defining each KPI once and adding automated quality checks makes numbers match across reports.",
+  governanca: "Naming dataset owners and role-based access reduces GDPR risk and builds trust to share.",
+  ferramentas: "Automating the monthly report with Power BI connected straight to the sources gives back days every month.",
+  uso: "Target dashboards with owners and alerts bring data into decision meetings.",
+};
+const levels = pt
+  ? [["Inicial", "Os dados dependem de pessoas e planilhas. O maior ganho vem de organizar as fontes e automatizar o relatório mais trabalhoso."], ["Em estruturação", "Já existem sistemas e alguns painéis, mas a confiança nos números ainda depende de conferência manual."], ["Gerenciado", "Boa base. O próximo passo é governança, qualidade automática e indicadores únicos para toda a organização."], ["Orientado a dados", "Os dados já guiam as decisões. Os ganhos agora vêm de análises avançadas, previsão e IA sobre uma base confiável."]]
+  : [["Initial", "Data depends on people and spreadsheets. The biggest gain comes from organising sources and automating the most painful report."], ["Building up", "Systems and a few dashboards exist, but trust in the numbers still depends on manual checks."], ["Managed", "A good base. Next come governance, automated quality and single KPIs across the organisation."], ["Data-driven", "Data already guides decisions. Gains now come from advanced analytics, forecasting and AI on a trusted base."]];
+const c = pt ? {
+  eyebrow: "Diagnóstico gratuito", title: "Qual é a maturidade de dados da sua organização?",
+  subtitle: "10 perguntas, 3 minutos. Você vê na hora o seu nível, os pontos mais fracos e por onde começar.",
+  see: "Ver meu resultado", missing: "Responda todas as perguntas para ver o resultado.", score: "Sua pontuação", byDim: "Por dimensão", start: "Por onde começar",
+  leadTitle: "Receba o diagnóstico completo e um plano de 90 dias", leadText: "Analisamos as suas respostas e enviamos um plano priorizado para a sua realidade, sem compromisso.", leadBtn: "Quero o plano",
+} : {
+  eyebrow: "Free assessment", title: "How mature is your organisation's data?",
+  subtitle: "10 questions, 3 minutes. See your level, weakest points and where to start, instantly.",
+  see: "See my result", missing: "Answer every question to see the result.", score: "Your score", byDim: "By dimension", start: "Where to start",
+  leadTitle: "Get the full assessment and a 90-day plan", leadText: "We review your answers and send a prioritised plan for your situation, with no commitment.", leadBtn: "Send me the plan",
+};
+---
+<BaseLayout lang={lang} page="toolMaturity">
+  <PageHero eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
+  <section class="section">
+    <div class="container tool-layout">
+      <form class="panel" id="mq-form" onsubmit="return false">
+        {qs.map((q, i) => (
+          <fieldset class="quiz-q" style="border:0;margin:0;padding-left:0;padding-right:0">
+            <legend><h3>{i + 1}. {q.q}</h3></legend>
+            <div class="options">
+              {q.a.map((a, v) => <label class="quiz-opt"><input type="radio" name={`q${i}`} value={v} data-dim={q.dim} required /> <span>{a}</span></label>)}
+            </div>
+          </fieldset>
+        ))}
+        <p class="note" id="mq-missing" hidden>{c.missing}</p>
+        <button class="btn btn--primary btn--lg" type="button" id="mq-go" style="margin-top:20px">{c.see}</button>
+      </form>
+      <div class="panel" id="mq-result" style="position:sticky;top:96px" hidden>
+        <p class="eyebrow">{c.score}</p>
+        <div class="kpi__value" style="font-size:3rem" id="mq-score">0</div>
+        <h2 id="mq-level" style="margin:6px 0"></h2>
+        <p id="mq-level-text"></p>
+        <h3>{c.byDim}</h3>
+        <div class="bar-list" id="mq-dims"></div>
+        <h3 style="margin-top:24px">{c.start}</h3>
+        <ul class="checklist" id="mq-recs"></ul>
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container narrow">
+      <ToolLeadForm lang={lang} tool="Diagnóstico de maturidade de dados" title={c.leadTitle} text={c.leadText} button={c.leadBtn} />
+    </div>
+  </section>
+  <script type="application/json" id="mq-data" set:html={JSON.stringify({ dims, recs, levels })} />
+</BaseLayout>
+
+<script>
+  const { dims, recs, levels } = JSON.parse(document.getElementById("mq-data")!.textContent!);
+  const form = document.getElementById("mq-form") as HTMLFormElement;
+  const $ = (id: string) => document.getElementById(id)!;
+  const lead = document.querySelector<HTMLInputElement>("[data-lead-result]");
+  $("mq-go").addEventListener("click", () => {
+    const checked = [...form.querySelectorAll<HTMLInputElement>("input[type=radio]:checked")];
+    if (checked.length < 10) { $("mq-missing").hidden = false; return; }
+    $("mq-missing").hidden = true;
+    const per: Record<string, number> = {};
+    for (const k of Object.keys(dims)) per[k] = 0;
+    let total = 0;
+    for (const i of checked) { per[i.dataset.dim!] += Number(i.value); total += Number(i.value); }
+    const score = Math.round((total / 30) * 100);
+    const lv = levels[Math.min(3, Math.floor(score / 25.01))];
+    $("mq-score").textContent = String(score);
+    $("mq-level").textContent = lv[0];
+    $("mq-level-text").textContent = lv[1];
+    const dimsEl = $("mq-dims"); dimsEl.innerHTML = "";
+    for (const [k, label] of Object.entries(dims)) {
+      const pct = Math.round((per[k] / 6) * 100);
+      const row = document.createElement("div"); row.className = "bar-row";
+      row.innerHTML = `<span></span><div class="bar-row__track"><div class="bar-row__fill" style="width:${pct}%"></div></div><span class="bar-row__val">${pct}%</span>`;
+      row.firstElementChild!.textContent = label as string;
+      dimsEl.appendChild(row);
+    }
+    const worst = Object.keys(dims).sort((a, b) => per[a] - per[b]).slice(0, 3);
+    const recEl = $("mq-recs"); recEl.innerHTML = "";
+    for (const k of worst) { const li = document.createElement("li"); li.textContent = recs[k]; recEl.appendChild(li); }
+    const res = $("mq-result"); res.hidden = false;
+    if (window.matchMedia("(max-width: 900px)").matches) res.scrollIntoView({ behavior: "smooth" });
+    if (lead) lead.value = `pontuacao=${score} (${lv[0]}); ` + Object.keys(dims).map((k) => `${k}=${per[k]}/6`).join("; ") + "; respostas=" + checked.map((i) => i.value).join(",");
+  });
+</script>

@@ -58,12 +58,41 @@
     "svcPremiumFabric": {
       "title": "Migração Power BI Premium para Microsoft Fabric | Campanelli Analytics",
       "description": "A Microsoft não vende mais Power BI Premium (P SKU). Planejamos e executamos a migração para capacidade Fabric (F SKU) sem interromper os seus relatórios."
+    },
+    "tools": {
+      "title": "Ferramentas gratuitas de dados, BI e Power BI | Campanelli Analytics",
+      "description": "Calculadoras e ferramentas gratuitas: licenças Power BI e Fabric, ROI de automação, maturidade de dados, Excel para dashboard, radar de licitações e Raio-X dos municípios."
+    },
+    "toolLicenses": {
+      "title": "Calculadora de licenças Power BI e Microsoft Fabric (Pro, PPU, F-SKU) | Campanelli Analytics",
+      "description": "Compare em segundos o custo mensal de Power BI Pro, Premium por Usuário e capacidades Fabric F2 a F64, com preços de lista oficiais da Microsoft atualizados."
+    },
+    "toolRoi": {
+      "title": "Calculadora de ROI de automação de relatórios | Campanelli Analytics",
+      "description": "Quanto sua equipe gasta montando relatórios na mão? Calcule horas e dinheiro economizados por ano com automação e o prazo de retorno do investimento."
+    },
+    "toolMaturity": {
+      "title": "Diagnóstico gratuito de maturidade de dados | Campanelli Analytics",
+      "description": "Responda 10 perguntas e veja o nível de maturidade de dados da sua prefeitura ou empresa, os principais gargalos e os próximos passos recomendados."
+    },
+    "toolExcel": {
+      "title": "Excel para dashboard grátis e online | Campanelli Analytics",
+      "description": "Envie uma planilha Excel ou CSV e receba um dashboard com indicadores e gráficos na hora. Os dados não saem do seu computador."
+    },
+    "toolRadar": {
+      "title": "Radar de licitações de BI, dados, IA e Microsoft (PNCP) | Campanelli Analytics",
+      "description": "Editais abertos no PNCP para Business Intelligence, Power BI, dados, inteligência artificial e licenças Microsoft, atualizados todos os dias."
+    },
+    "municipios": {
+      "title": "Raio-X do Município: receitas, despesas e indicadores fiscais | Campanelli Analytics",
+      "description": "Indicadores fiscais dos 5.570 municípios brasileiros com dados oficiais do Tesouro Nacional (SICONFI): receita, gasto com saúde e educação, pessoal e comparação com vizinhos."
     }
   },
   "nav": {
     "home": "Início",
     "services": "Serviços",
     "publicSector": "Setor Público",
+    "tools": "Ferramentas",
     "cases": "Cases",
     "about": "Sobre",
     "contact": "Contato",

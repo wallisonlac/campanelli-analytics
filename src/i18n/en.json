@@ -58,12 +58,41 @@
     "svcPremiumFabric": {
       "title": "Power BI Premium to Microsoft Fabric Migration | Campanelli Analytics",
       "description": "Microsoft no longer sells Power BI Premium P SKUs. We plan and run your move to Fabric capacity (F SKU) without disrupting your reports."
+    },
+    "tools": {
+      "title": "Free data, BI and Power BI tools | Campanelli Analytics",
+      "description": "Free calculators and tools: Power BI and Fabric licence costs, automation ROI, data maturity assessment and Excel to dashboard."
+    },
+    "toolLicenses": {
+      "title": "Power BI and Microsoft Fabric licence cost calculator (Pro, PPU, F SKUs) | Campanelli Analytics",
+      "description": "Compare the monthly cost of Power BI Pro, Premium Per User and Fabric F2 to F64 capacities in seconds, using Microsoft's official list prices."
+    },
+    "toolRoi": {
+      "title": "Report automation ROI calculator | Campanelli Analytics",
+      "description": "How much time does your team spend building reports by hand? Estimate yearly hours and money saved with automation and the payback period."
+    },
+    "toolMaturity": {
+      "title": "Free data maturity assessment | Campanelli Analytics",
+      "description": "Answer 10 questions to see your organisation's data maturity level, its main bottlenecks and the recommended next steps."
+    },
+    "toolExcel": {
+      "title": "Free online Excel to dashboard | Campanelli Analytics",
+      "description": "Upload an Excel or CSV file and get a dashboard with KPIs and charts instantly. Your data never leaves your computer."
+    },
+    "toolRadar": {
+      "title": "Free data, BI and Power BI tools | Campanelli Analytics",
+      "description": "Free calculators and tools."
+    },
+    "municipios": {
+      "title": "Free data, BI and Power BI tools | Campanelli Analytics",
+      "description": "Free calculators and tools."
     }
   },
   "nav": {
     "home": "Home",
     "services": "Services",
     "publicSector": "Public Sector",
+    "tools": "Tools",
     "cases": "Case Studies",
     "about": "About",
     "contact": "Contact",
