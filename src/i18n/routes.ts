@@ -60,4 +60,6 @@ export const WHATSAPP = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 export const EMAIL = "contato@campanellianalytics.com";
 export const LINKEDIN = "https://www.linkedin.com/in/wallison-campanelli-eng/";
+export const INSTAGRAM = "https://www.instagram.com/campanellianalytics/";
+export const FACEBOOK = "https://www.facebook.com/profile.php?id=61597218455059";
 export const GITHUB = "https://github.com/wallisonlac";

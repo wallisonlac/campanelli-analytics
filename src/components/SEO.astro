@@ -1,5 +1,5 @@
 ---
-import { SITE, routes, ptOnlyPages, LINKEDIN, EMAIL, WHATSAPP_TEL, BOOKING, type Lang, type PageKey } from "../i18n/routes";
+import { SITE, routes, ptOnlyPages, LINKEDIN, INSTAGRAM, FACEBOOK, EMAIL, WHATSAPP_TEL, BOOKING, type Lang, type PageKey } from "../i18n/routes";
 
 export interface Props {
   lang: Lang;
@@ -48,7 +48,7 @@ const orgSchema = {
   address: { "@type": "PostalAddress", addressLocality: "Muzambinho", addressRegion: "MG", addressCountry: "BR" },
   areaServed: ["BR", "PT", "EU", "GB", "CH"],
   knowsLanguage: ["pt-BR", "en", "es"],
-  sameAs: [LINKEDIN],
+  sameAs: [LINKEDIN, INSTAGRAM, FACEBOOK],
   knowsAbout: ["Data engineering", "Process automation", "Business intelligence", "Power BI", "Microsoft Fabric", "Azure", "Public sector analytics"],
 };
 ---

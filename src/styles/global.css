@@ -41,7 +41,7 @@ p { margin: 0 0 1em; color: var(--gray-700); }
 .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .narrow { max-width: 780px; }
 .text-center { text-align: center; }
-.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; min-width: 0 !important; padding: 0 !important; margin: -1px !important; border: 0 !important; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: absolute; left: -9999px; top: 8px; background: var(--teal); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 200; }
 .skip-link:focus { left: 12px; }
 
