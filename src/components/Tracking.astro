@@ -1,7 +1,10 @@
 ---
 // Cookie consent (LGPD/GDPR) + Meta Pixel + Google tag (GA4/Google Ads).
-// Nothing is loaded until the visitor clicks "Aceitar". Conversion events are
-// sent from clicks on booking, WhatsApp, e-mail links and form submits.
+// Google tag loads on every page with Consent Mode v2 set to "denied" by default,
+// so Google Ads can detect the tag and model conversions without cookies; it is
+// updated to "granted" only when the visitor clicks "Aceitar". The Meta Pixel
+// still loads only after consent. Conversion events are sent from clicks on
+// booking, WhatsApp, e-mail links and form submits.
 import { href, type Lang } from "../i18n";
 import { META_PIXEL_ID, GA4_ID, GOOGLE_ADS_ID, ADS_LABEL_LEAD, ADS_LABEL_CONTACT } from "../i18n/tracking";
 export interface Props { lang: Lang; }
@@ -46,19 +49,26 @@ const cfg = { META_PIXEL_ID, GA4_ID, GOOGLE_ADS_ID, ADS_LABEL_LEAD, ADS_LABEL_CO
     });
   } catch (e) {}
 
+  // Google tag with Consent Mode v2: always present, cookies only after consent.
+  var gLoaded = false;
+  function loadGoogle() {
+    if (gLoaded || !(cfg.GA4_ID || cfg.GOOGLE_ADS_ID)) return; gLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("consent", "default", { ad_storage: "denied", analytics_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", wait_for_update: 500 });
+    if (get() === "granted") gtag("consent", "update", { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
+    var s = document.createElement("script"); s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + (cfg.GA4_ID || cfg.GOOGLE_ADS_ID);
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    if (cfg.GA4_ID) gtag("config", cfg.GA4_ID);
+    if (cfg.GOOGLE_ADS_ID) gtag("config", cfg.GOOGLE_ADS_ID);
+  }
+  loadGoogle();
+
   function load() {
     if (loaded) return; loaded = true;
-    if (cfg.GA4_ID || cfg.GOOGLE_ADS_ID) {
-      var s = document.createElement("script"); s.async = true;
-      s.src = "https://www.googletagmanager.com/gtag/js?id=" + (cfg.GA4_ID || cfg.GOOGLE_ADS_ID);
-      document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { dataLayer.push(arguments); };
-      gtag("consent", "default", { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
-      gtag("js", new Date());
-      if (cfg.GA4_ID) gtag("config", cfg.GA4_ID);
-      if (cfg.GOOGLE_ADS_ID) gtag("config", cfg.GOOGLE_ADS_ID);
-    }
+    if (window.gtag) gtag("consent", "update", { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
     if (cfg.META_PIXEL_ID) {
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
       fbq("init", cfg.META_PIXEL_ID);
@@ -68,8 +78,9 @@ const cfg = { META_PIXEL_ID, GA4_ID, GOOGLE_ADS_ID, ADS_LABEL_LEAD, ADS_LABEL_CO
 
   // kind: "lead" (booking/form) or "contact" (WhatsApp/e-mail)
   function track(kind, detail) {
-    if (get() !== "granted") return;
-    if (window.fbq) {
+    // Google events go out in every case (cookieless pings when consent is denied);
+    // Meta only fires after consent, because the Pixel is loaded only then.
+    if (window.fbq && get() === "granted") {
       if (kind === "lead") fbq("track", detail === "booking" ? "Schedule" : "Lead");
       else fbq("track", "Contact", { method: detail });
     }
@@ -98,6 +109,7 @@ const cfg = { META_PIXEL_ID, GA4_ID, GOOGLE_ADS_ID, ADS_LABEL_LEAD, ADS_LABEL_CO
     if (!v) return;
     set(v); banner.hidden = true;
     if (v === "granted") load();
+    else if (window.gtag) gtag("consent", "update", { ad_storage: "denied", analytics_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
   });
   // Any element with data-cookie-prefs reopens the banner.
   document.addEventListener("click", function (ev) {
