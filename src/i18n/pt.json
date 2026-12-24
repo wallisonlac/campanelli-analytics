@@ -4,8 +4,8 @@
   "ogLocale": "pt_BR",
   "meta": {
     "home": {
-      "title": "Campanelli Analytics | Automação, Engenharia de Dados e BI",
-      "description": "Automatizamos processos, integramos sistemas e construímos bancos de dados e painéis que reduzem custo operacional. Empresas e governos no Brasil e na Europa."
+      "title": "Do Excel ao Power BI para empresas | Campanelli Analytics",
+      "description": "Transformamos a planilha crítica da sua empresa em um painel Power BI que se atualiza sozinho, conferido contra os números do Excel. Conversa gratuita de 30 minutos."
     },
     "services": {
       "title": "Serviços | Projetos de dados ponta a ponta, automação e BI | Campanelli Analytics",
@@ -24,8 +24,8 @@
       "description": "Empresa brasileira de engenharia de dados, automação e BI, com sede em Minas Gerais e operação em Lisboa. Conheça a empresa e o fundador."
     },
     "contact": {
-      "title": "Contato | Agende um diagnóstico gratuito | Campanelli Analytics",
-      "description": "Conte o seu desafio de dados ou automação. Agende uma conversa de 30 minutos ou fale pelo WhatsApp."
+      "title": "Contato | Conversa gratuita de 30 minutos | Campanelli Analytics",
+      "description": "Conte o problema da sua planilha ou relatório. Agende uma conversa gratuita de 30 minutos ou fale pelo WhatsApp."
     },
     "privacy": {
       "title": "Política de Privacidade | Campanelli Analytics",
@@ -53,7 +53,7 @@
     },
     "offer": {
       "title": "Mapa de oportunidades em dados e automação | Campanelli Analytics",
-      "description": "Chamada gratuita de 30 minutos para mapear até 3 oportunidades de dados, BI e automação em um processo da sua prefeitura ou empresa."
+      "description": "Conversa gratuita de 30 minutos para mapear até 3 oportunidades de dados, BI e automação em um processo da sua prefeitura ou empresa."
     },
     "svcPremiumFabric": {
       "title": "Migração Power BI Premium para Microsoft Fabric | Campanelli Analytics",
@@ -72,7 +72,7 @@
       "description": "Quanto sua equipe gasta montando relatórios na mão? Calcule horas e dinheiro economizados por ano com automação e o prazo de retorno do investimento."
     },
     "toolMaturity": {
-      "title": "Diagnóstico gratuito de maturidade de dados | Campanelli Analytics",
+      "title": "Teste de maturidade de dados | Campanelli Analytics",
       "description": "Responda 10 perguntas e veja o nível de maturidade de dados da sua prefeitura ou empresa, os principais gargalos e os próximos passos recomendados."
     },
     "toolExcel": {
@@ -101,7 +101,7 @@
   "ui": {
     "skip": "Pular para o conteúdo",
     "menu": "Menu",
-    "bookCall": "Agendar diagnóstico gratuito",
+    "bookCall": "Agendar conversa gratuita de 30 minutos",
     "whatsapp": "Falar no WhatsApp",
     "seeCases": "Ver cases",
     "seeServices": "Ver todos os serviços",
@@ -113,13 +113,14 @@
     "ongoing": "Em andamento",
     "langLabel": "Idioma",
     "faq": "Perguntas frequentes",
-    "backToServices": "Todos os serviços"
+    "backToServices": "Todos os serviços",
+    "seeOffer": "Ver a oferta completa"
   },
   "home": {
     "hero": {
-      "eyebrow": "Engenharia de dados · Automação · BI",
-      "title": "Menos trabalho manual. Mais decisões com dados.",
-      "subtitle": "Automatizamos processos, integramos sistemas e construímos bancos de dados e painéis que reduzem o custo operacional, para empresas e governos no Brasil e na Europa.",
+      "eyebrow": "Do Excel ao Power BI",
+      "title": "A planilha que sua empresa não pode perder vira um painel confiável.",
+      "subtitle": "Reconstruímos no Power BI a planilha crítica da sua empresa, com as mesmas regras de negócio, atualização automática e conferência contra os números do Excel antes da entrega.",
       "trustLabel": "Experiência em projetos para",
       "trust": [
         "Governo",
@@ -152,7 +153,7 @@
     ],
     "pains": {
       "eyebrow": "Onde atuamos",
-      "title": "Se a sua operação vive assim, dá para automatizar.",
+      "title": "Se o seu fechamento é assim, vale conversar.",
       "items": [
         {
           "title": "Planilhas e retrabalho",
@@ -173,9 +174,9 @@
       ]
     },
     "services": {
-      "eyebrow": "O que fazemos",
-      "title": "Do processo manual ao painel de decisão.",
-      "intro": "Cinco frentes que se combinam conforme o problema, sempre com resultado mensurável."
+      "eyebrow": "Outros serviços",
+      "title": "O que mais fazemos.",
+      "intro": "Serviços que complementam a oferta principal ou atendem outras necessidades de dados."
     },
     "audiences": {
       "eyebrow": "Para quem",
@@ -201,15 +202,15 @@
     "casesPreview": {
       "eyebrow": "Prova de entrega",
       "title": "Projetos em ambientes onde erro custa caro.",
-      "intro": "Governo, saúde pública, energia e indústria pesada. Por confidencialidade, não citamos nomes de clientes."
+      "intro": "Projetos executados pela nossa liderança técnica, a maior parte por meio de consultorias parceiras. Por confidencialidade, não citamos nomes de clientes."
     },
     "process": {
       "eyebrow": "Como trabalhamos",
       "title": "Partimos do básico. Entregamos resultados. Depois escalamos.",
       "steps": [
         {
-          "title": "Diagnóstico",
-          "text": "Conversa gratuita de 30 minutos e mapeamento dos processos que mais consomem tempo e dinheiro."
+          "title": "Conversa",
+          "text": "Conversa gratuita de 30 minutos para entender o processo que mais consome tempo e dinheiro."
         },
         {
           "title": "Piloto",
@@ -256,7 +257,42 @@
     },
     "finalCta": {
       "title": "Quanto tempo a sua equipe perde com trabalho manual?",
-      "text": "Em 30 minutos mapeamos as oportunidades e estimamos o ganho. Sem custo e sem compromisso."
+      "text": "Em uma conversa gratuita de 30 minutos, você mostra a planilha e dizemos se faz sentido migrar. Sem compromisso."
+    },
+    "offer": {
+      "eyebrow": "Oferta principal para empresas",
+      "title": "Do Excel ao Power BI, com escopo, prazo e preço fechados.",
+      "intro": "Começamos por uma planilha ou um relatório. Você vê funcionando antes de decidir o próximo passo.",
+      "cols": [
+        {
+          "title": "O que você recebe",
+          "items": [
+            "Regras de cálculo da planilha documentadas",
+            "Modelo de dados e medidas em Power BI",
+            "Painel publicado, com atualização automática",
+            "Conferência contra os números do Excel",
+            "Treinamento da equipe"
+          ]
+        },
+        {
+          "title": "O que não entra",
+          "items": [
+            "Licenças Microsoft, contratadas pela sua empresa",
+            "Troca ou correção do ERP e de outros sistemas",
+            "Digitação ou limpeza manual de dados antigos",
+            "Novas planilhas e painéis fora do escopo aprovado"
+          ]
+        },
+        {
+          "title": "O que precisamos de você",
+          "items": [
+            "A planilha atual e um mês já fechado para conferir",
+            "Uma pessoa que conheça as regras de cálculo",
+            "Acesso de leitura às fontes de dados",
+            "Alguém para aprovar os números"
+          ]
+        }
+      ]
     }
   },
   "services": {
@@ -420,8 +456,8 @@
       "title": "Um caminho simples e dentro da lei.",
       "steps": [
         {
-          "title": "Diagnóstico sem custo",
-          "text": "Mapeamos os processos de uma ou mais secretarias e estimamos as horas e os reais economizados."
+          "title": "Conversa gratuita de 30 minutos",
+          "text": "Entendemos um processo da secretaria e apontamos por onde começar. O levantamento detalhado é proposto à parte."
         },
         {
           "title": "Piloto por contratação direta",
@@ -445,7 +481,7 @@
     ],
     "finalCta": {
       "title": "Vamos mapear onde a sua prefeitura pode economizar?",
-      "text": "Diagnóstico gratuito, com estimativa de economia por secretaria."
+      "text": "Conversa gratuita de 30 minutos, sem compromisso."
     }
   },
   "cases": {
@@ -648,7 +684,7 @@
     "channels": {
       "call": {
         "title": "Agendar conversa de 30 min",
-        "text": "Diagnóstico gratuito por videochamada.",
+        "text": "Conversa gratuita de 30 minutos por vídeo.",
         "cta": "Escolher horário"
       },
       "whatsapp": {
@@ -663,26 +699,14 @@
     "form": {
       "title": "Ou envie uma mensagem",
       "name": "Nome",
+      "organization": "Empresa",
       "email": "E-mail",
-      "phone": "Telefone / WhatsApp",
-      "organization": "Empresa ou órgão",
-      "location": "Cidade / país",
-      "interest": "Assunto",
-      "message": "Conte o desafio",
+      "message": "Qual problema você quer resolver?",
       "messagePlaceholder": "Ex.: nossa equipe gasta 3 dias por mês montando o relatório X a partir de 4 planilhas...",
-      "consent": "Concordo em ser contatado(a) sobre esta solicitação, conforme a Política de Privacidade.",
+      "privacy": "Usamos estes dados só para responder ao seu contato. O envio passa pelo serviço FormSubmit até o nosso e-mail. Leia a",
+      "privacyLink": "Política de Privacidade",
       "submit": "Enviar mensagem",
-      "subject": "Novo contato pelo site (PT)",
-      "interestOptions": [
-        "Automação de processos",
-        "Banco de dados / engenharia de dados",
-        "BI e painéis de gestão",
-        "Plataforma em nuvem (Fabric / Azure)",
-        "IA aplicada",
-        "Prefeitura / setor público",
-        "Parceria ou subcontratação",
-        "Outro"
-      ]
+      "subject": "Novo contato pelo site (PT)"
     }
   },
   "thanks": {
@@ -699,7 +723,7 @@
       },
       {
         "heading": "O que coletamos",
-        "text": "Nome, e-mail, telefone, organização, localização e a mensagem enviada pelo formulário de contato, exclusivamente para responder à sua solicitação."
+        "text": "No formulário de contato, nome, empresa, e-mail e o problema descrito. Nos formulários das ferramentas, também o telefone, se você informar, e o resumo do resultado calculado. Usamos esses dados somente para responder à sua solicitação."
       },
       {
         "heading": "Como os dados são enviados",
@@ -711,7 +735,7 @@
       },
       {
         "heading": "Cookies, Meta Pixel e Google",
-        "text": "Com o seu consentimento no aviso de cookies, o site usa o Meta Pixel (Meta Platforms) e as tags do Google (Google Analytics e Google Ads) para medir visitas e cliques em agendamento, WhatsApp e e-mail e para exibir anúncios a quem já visitou o site. Sem consentimento, esses scripts não são carregados. Você pode mudar sua escolha a qualquer momento pelo link Cookies no rodapé."
+        "text": "Com o seu consentimento no aviso de cookies, o site usa o Meta Pixel (Meta Platforms) e as tags do Google (Google Analytics e Google Ads) para medir visitas e cliques em agendamento, WhatsApp e e-mail e para exibir anúncios a quem já visitou o site. Sem consentimento, esses scripts não são carregados. Você pode mudar sua escolha a qualquer momento pelo link Cookies no rodapé. Ao recusar, apagamos os cookies de medição deste site e a página é recarregada sem esses scripts."
       },
       {
         "heading": "Base legal e retenção",

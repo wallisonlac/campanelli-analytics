@@ -50,7 +50,7 @@ export const landings: Record<LandingKey, Record<Lang, Landing>> = {
       steps: {
         title: "Como funciona o projeto",
         items: [
-          { title: "Diagnóstico", text: "Analisamos as planilhas e definimos o escopo, o prazo e o investimento." },
+          { title: "Escopo", text: "Vemos a planilha e fechamos por escrito o escopo, o prazo e o investimento." },
           { title: "Modelo", text: "Construímos o modelo de dados e as medidas, com as fontes ligadas." },
           { title: "Validação", text: "Comparamos os resultados com o Excel até bater, linha a linha." },
           { title: "Entrega", text: "Publicamos os painéis, documentamos e treinamos a equipe." },
@@ -58,12 +58,12 @@ export const landings: Record<LandingKey, Record<Lang, Landing>> = {
       },
       stack: ["Power BI", "DAX", "Power Query", "SQL", "Microsoft Fabric", "Excel / VBA"],
       faq: [
-        { q: "Quanto tempo leva uma migração?", a: "Depende do tamanho e da complexidade das planilhas. Depois do diagnóstico enviamos um prazo e um valor fechados." },
+        { q: "Quanto tempo leva uma migração?", a: "Depende do tamanho e da complexidade das planilhas. Depois de ver a planilha, enviamos um prazo e um valor fechados." },
         { q: "Precisamos de licenças do Power BI?", a: "Para publicar e compartilhar painéis, sim. Indicamos o licenciamento mais econômico para o seu caso." },
         { q: "E se as regras de negócio não estiverem documentadas?", a: "É o cenário mais comum. Parte do nosso trabalho é descobrir e documentar essas regras com a sua equipe." },
         { q: "Trabalham remotamente?", a: "Sim. Atendemos empresas e órgãos públicos no Brasil, em Portugal e no resto da Europa." },
       ],
-      cta: { title: "Quer tirar uma planilha crítica do Excel?", text: "Agende uma conversa de 30 minutos e nos mostre o seu caso." },
+      cta: { title: "Quer tirar uma planilha crítica do Excel?", text: "Agende uma conversa gratuita de 30 minutos e nos mostre o seu caso." },
       serviceName: "Migração de Excel para Power BI",
     },
     en: {
@@ -97,7 +97,7 @@ export const landings: Record<LandingKey, Record<Lang, Landing>> = {
       steps: {
         title: "How the project works",
         items: [
-          { title: "Assessment", text: "We review the spreadsheets and agree scope, timeline and budget." },
+          { title: "Scope", text: "We look at the spreadsheet and agree scope, timeline and budget in writing." },
           { title: "Model", text: "We build the data model and measures, connected to the sources." },
           { title: "Validation", text: "We compare results with Excel until they match, line by line." },
           { title: "Handover", text: "We publish the dashboards, document them and train your team." },
@@ -105,12 +105,12 @@ export const landings: Record<LandingKey, Record<Lang, Landing>> = {
       },
       stack: ["Power BI", "DAX", "Power Query", "SQL", "Microsoft Fabric", "Excel / VBA"],
       faq: [
-        { q: "How long does a migration take?", a: "It depends on the size and complexity of the spreadsheets. After the assessment we send a fixed timeline and price." },
+        { q: "How long does a migration take?", a: "It depends on the size and complexity of the spreadsheets. Once we have seen the spreadsheet, we send a fixed timeline and price." },
         { q: "Do we need Power BI licences?", a: "To publish and share dashboards, yes. We recommend the most cost-effective licensing for your case." },
         { q: "What if the business rules aren't documented?", a: "That's the most common scenario. Part of our work is uncovering and documenting those rules with your team." },
         { q: "Do you work remotely?", a: "Yes. We work with companies and public bodies in Brazil, Portugal and across Europe." },
       ],
-      cta: { title: "Want to move a critical spreadsheet out of Excel?", text: "Book a 30-minute call and walk us through your case." },
+      cta: { title: "Want to move a critical spreadsheet out of Excel?", text: "Book a free 30-minute call and walk us through your case." },
       serviceName: "Excel to Power BI migration",
     },
   },

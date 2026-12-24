@@ -66,6 +66,18 @@ const cfg = { META_PIXEL_ID, GA4_ID, GOOGLE_ADS_ID, ADS_LABEL_LEAD, ADS_LABEL_CO
     }
   }
 
+  // Remove the first-party cookies set by Google and Meta when consent is withdrawn.
+  function clearCookies() {
+    var host = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").forEach(function (c) {
+      var n = c.split("=")[0].trim();
+      if (!/^(_ga|_gid|_gat|_gcl|_fbp|_fbc)/.test(n)) return;
+      ["", "; domain=" + host, "; domain=." + host].forEach(function (d) {
+        document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+      });
+    });
+  }
+
   // kind: "lead" (booking/form) or "contact" (WhatsApp/e-mail)
   function track(kind, detail) {
     if (get() !== "granted") return;
@@ -98,10 +110,11 @@ const cfg = { META_PIXEL_ID, GA4_ID, GOOGLE_ADS_ID, ADS_LABEL_LEAD, ADS_LABEL_CO
     if (!v) return;
     set(v); banner.hidden = true;
     if (v === "granted") load();
+    else if (loaded) { clearCookies(); location.reload(); } // withdrawn: stop scripts already running
   });
   // Any element with data-cookie-prefs reopens the banner.
   document.addEventListener("click", function (ev) {
-    if (ev.target.closest && ev.target.closest("[data-cookie-prefs]")) { ev.preventDefault(); banner.hidden = false; }
+    if (ev.target.closest && ev.target.closest("[data-cookie-prefs]")) { ev.preventDefault(); banner.hidden = false; banner.querySelector("button").focus(); }
   });
 
   var c = get();

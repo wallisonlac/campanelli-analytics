@@ -16,17 +16,10 @@ const f = c.contact.form;
 
   <div class="form-grid">
     <label>{f.name} *<input name="name" type="text" autocomplete="name" required /></label>
-    <label>{f.email} *<input name="email" type="email" autocomplete="email" required /></label>
-    <label>{f.phone}<input name="phone" type="tel" autocomplete="tel" /></label>
-    <label>{f.organization}<input name="organization" type="text" autocomplete="organization" /></label>
-    <label>{f.location}<input name="location" type="text" /></label>
-    <label>{f.interest}
-      <select name="topic">
-        {f.interestOptions.map((o) => <option>{o}</option>)}
-      </select>
-    </label>
+    <label>{f.organization} *<input name="organization" type="text" autocomplete="organization" required /></label>
   </div>
+  <label>{f.email} *<input name="email" type="email" autocomplete="email" required /></label>
   <label>{f.message} *<textarea name="message" required placeholder={f.messagePlaceholder}></textarea></label>
-  <label class="consent"><input type="checkbox" name="consent" value="yes" required /> <span>{f.consent}</span></label>
+  <p class="form-note">{f.privacy} <a href={href("privacy", lang)}>{f.privacyLink}</a>.</p>
   <button class="btn btn--primary btn--lg" type="submit">{f.submit}</button>
 </form>

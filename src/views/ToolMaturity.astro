@@ -53,15 +53,15 @@ const levels = pt
   ? [["Inicial", "Os dados dependem de pessoas e planilhas. O maior ganho vem de organizar as fontes e automatizar o relatório mais trabalhoso."], ["Em estruturação", "Já existem sistemas e alguns painéis, mas a confiança nos números ainda depende de conferência manual."], ["Gerenciado", "Boa base. O próximo passo é governança, qualidade automática e indicadores únicos para toda a organização."], ["Orientado a dados", "Os dados já guiam as decisões. Os ganhos agora vêm de análises avançadas, previsão e IA sobre uma base confiável."]]
   : [["Initial", "Data depends on people and spreadsheets. The biggest gain comes from organising sources and automating the most painful report."], ["Building up", "Systems and a few dashboards exist, but trust in the numbers still depends on manual checks."], ["Managed", "A good base. Next come governance, automated quality and single KPIs across the organisation."], ["Data-driven", "Data already guides decisions. Gains now come from advanced analytics, forecasting and AI on a trusted base."]];
 const c = pt ? {
-  eyebrow: "Diagnóstico gratuito", title: "Qual é a maturidade de dados da sua organização?",
+  eyebrow: "Ferramenta gratuita", title: "Qual é a maturidade de dados da sua organização?",
   subtitle: "10 perguntas, 3 minutos. Você vê na hora o seu nível, os pontos mais fracos e por onde começar.",
   see: "Ver meu resultado", missing: "Responda todas as perguntas para ver o resultado.", score: "Sua pontuação", byDim: "Por dimensão", start: "Por onde começar",
-  leadTitle: "Receba o diagnóstico completo e um plano de 90 dias", leadText: "Analisamos as suas respostas e enviamos um plano priorizado para a sua realidade, sem compromisso.", leadBtn: "Quero o plano",
+  leadTitle: "Quer conversar sobre o resultado?", leadText: "Deixe o seu contato para uma conversa gratuita de 30 minutos sobre as suas respostas e por onde começar, sem compromisso.", leadBtn: "Quero conversar",
 } : {
-  eyebrow: "Free assessment", title: "How mature is your organisation's data?",
+  eyebrow: "Free tool", title: "How mature is your organisation's data?",
   subtitle: "10 questions, 3 minutes. See your level, weakest points and where to start, instantly.",
   see: "See my result", missing: "Answer every question to see the result.", score: "Your score", byDim: "By dimension", start: "Where to start",
-  leadTitle: "Get the full assessment and a 90-day plan", leadText: "We review your answers and send a prioritised plan for your situation, with no commitment.", leadBtn: "Send me the plan",
+  leadTitle: "Want to talk through the result?", leadText: "Leave your details for a free 30-minute call about your answers and where to start, with no commitment.", leadBtn: "I want to talk",
 };
 ---
 <BaseLayout lang={lang} page="toolMaturity" schema={[toolSchema(c.title, t(lang).meta.toolMaturity.description, href("toolMaturity", lang), lang), breadcrumb([[lang === "pt" ? "Ferramentas" : "Tools", href("tools", lang)], [c.title, href("toolMaturity", lang)]])]}>

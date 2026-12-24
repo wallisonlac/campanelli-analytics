@@ -4,8 +4,8 @@
   "ogLocale": "en_GB",
   "meta": {
     "home": {
-      "title": "Campanelli Analytics | Process Automation, Data Engineering & BI",
-      "description": "We automate processes, integrate systems and build databases and dashboards that cut operating cost, for companies and public bodies in Europe and Brazil."
+      "title": "From Excel to Power BI for companies | Campanelli Analytics",
+      "description": "We turn your company's critical spreadsheet into a Power BI dashboard that refreshes on its own, checked against the Excel figures. Free 30-minute call."
     },
     "services": {
       "title": "Services | End-to-end data projects, automation and BI | Campanelli Analytics",
@@ -24,8 +24,8 @@
       "description": "A Brazilian data engineering, automation and BI company operating from Minas Gerais and Lisbon. Meet the company and its founder."
     },
     "contact": {
-      "title": "Contact | Book a free discovery call | Campanelli Analytics",
-      "description": "Tell us about your data or automation challenge. Book a 30-minute call or message us on WhatsApp."
+      "title": "Contact | Free 30-minute call | Campanelli Analytics",
+      "description": "Tell us about the spreadsheet or report that is holding you back. Book a free 30-minute call or message us on WhatsApp."
     },
     "privacy": {
       "title": "Privacy Policy | Campanelli Analytics",
@@ -72,7 +72,7 @@
       "description": "How much time does your team spend building reports by hand? Estimate yearly hours and money saved with automation and the payback period."
     },
     "toolMaturity": {
-      "title": "Free data maturity assessment | Campanelli Analytics",
+      "title": "Data maturity test | Campanelli Analytics",
       "description": "Answer 10 questions to see your organisation's data maturity level, its main bottlenecks and the recommended next steps."
     },
     "toolExcel": {
@@ -101,7 +101,7 @@
   "ui": {
     "skip": "Skip to content",
     "menu": "Menu",
-    "bookCall": "Book a free discovery call",
+    "bookCall": "Book a free 30-minute call",
     "whatsapp": "Message on WhatsApp",
     "seeCases": "See case studies",
     "seeServices": "See all services",
@@ -113,13 +113,14 @@
     "ongoing": "Ongoing",
     "langLabel": "Language",
     "faq": "Frequently asked questions",
-    "backToServices": "All services"
+    "backToServices": "All services",
+    "seeOffer": "See the full offer"
   },
   "home": {
     "hero": {
-      "eyebrow": "Data engineering · Automation · BI",
-      "title": "Less manual work. Better decisions with data.",
-      "subtitle": "We automate processes, integrate systems and build databases and dashboards that cut operating cost, for companies and public bodies across Europe and Brazil.",
+      "eyebrow": "From Excel to Power BI",
+      "title": "The spreadsheet your company can't afford to lose, turned into a dashboard you can trust.",
+      "subtitle": "We rebuild your company's critical spreadsheet in Power BI, with the same business rules, automatic refresh and a check against the Excel figures before handover.",
       "trustLabel": "Experience delivering for",
       "trust": [
         "Government",
@@ -152,7 +153,7 @@
     ],
     "pains": {
       "eyebrow": "Where we help",
-      "title": "If your operation looks like this, it can be automated.",
+      "title": "If this is what your month-end looks like, let’s talk.",
       "items": [
         {
           "title": "Spreadsheets and rework",
@@ -173,9 +174,9 @@
       ]
     },
     "services": {
-      "eyebrow": "What we do",
-      "title": "From manual process to decision dashboard.",
-      "intro": "Five capabilities that combine to fit the problem, always with a measurable outcome."
+      "eyebrow": "Other services",
+      "title": "What else we do.",
+      "intro": "Services that complement the main offer or cover other data needs."
     },
     "audiences": {
       "eyebrow": "Who we work with",
@@ -201,15 +202,15 @@
     "casesPreview": {
       "eyebrow": "Track record",
       "title": "Delivered where mistakes are expensive.",
-      "intro": "Government, public health, energy and heavy industry. Client names are withheld for confidentiality."
+      "intro": "Projects carried out by our technical lead, mostly through partner consultancies. Client names are withheld for confidentiality."
     },
     "process": {
       "eyebrow": "How we work",
       "title": "We start simple. We deliver results. Then we scale.",
       "steps": [
         {
-          "title": "Discovery",
-          "text": "A free 30-minute call and a map of the processes that cost you the most time and money."
+          "title": "Call",
+          "text": "A free 30-minute call to understand the process that costs you the most time and money."
         },
         {
           "title": "Pilot",
@@ -256,7 +257,42 @@
     },
     "finalCta": {
       "title": "How much time does your team lose to manual work?",
-      "text": "In 30 minutes we map the opportunities and estimate the gain. Free, no commitment."
+      "text": "In a free 30-minute call you show us the spreadsheet and we tell you whether moving it makes sense. No commitment."
+    },
+    "offer": {
+      "eyebrow": "Our main offer for companies",
+      "title": "From Excel to Power BI, with fixed scope, timeline and price.",
+      "intro": "We start with one spreadsheet or one report. You see it working before deciding what comes next.",
+      "cols": [
+        {
+          "title": "What you get",
+          "items": [
+            "The spreadsheet’s calculation rules, documented",
+            "Data model and measures in Power BI",
+            "A published dashboard with automatic refresh",
+            "A check against the Excel figures",
+            "Training for your team"
+          ]
+        },
+        {
+          "title": "What is not included",
+          "items": [
+            "Microsoft licences, contracted by your company",
+            "Replacing or fixing your ERP and other systems",
+            "Manual entry or clean-up of old data",
+            "New spreadsheets and dashboards outside the agreed scope"
+          ]
+        },
+        {
+          "title": "What we need from you",
+          "items": [
+            "The current spreadsheet and one closed month to check against",
+            "Someone who knows the calculation rules",
+            "Read access to the data sources",
+            "Someone to sign off the figures"
+          ]
+        }
+      ]
     }
   },
   "services": {
@@ -420,8 +456,8 @@
       "title": "A simple, low-risk path.",
       "steps": [
         {
-          "title": "Free discovery",
-          "text": "We map the processes of one or more departments and estimate the hours and costs saved."
+          "title": "Free 30-minute call",
+          "text": "We look at one process and point out where to start. The detailed assessment is proposed separately."
         },
         {
           "title": "Pilot",
@@ -445,7 +481,7 @@
     ],
     "finalCta": {
       "title": "Shall we map where your organisation can save?",
-      "text": "Free discovery, with a savings estimate per department."
+      "text": "Free 30-minute call, no commitment."
     }
   },
   "cases": {
@@ -648,7 +684,7 @@
     "channels": {
       "call": {
         "title": "Book a 30-minute call",
-        "text": "Free discovery over video.",
+        "text": "Free 30-minute video call.",
         "cta": "Pick a time"
       },
       "whatsapp": {
@@ -663,26 +699,14 @@
     "form": {
       "title": "Or send us a message",
       "name": "Name",
+      "organization": "Company",
       "email": "Email",
-      "phone": "Phone / WhatsApp",
-      "organization": "Company or organisation",
-      "location": "City / country",
-      "interest": "Topic",
-      "message": "Tell us about the challenge",
+      "message": "What problem do you want to solve?",
       "messagePlaceholder": "E.g. our team spends 3 days a month building report X from 4 spreadsheets...",
-      "consent": "I agree to be contacted about this request, as described in the Privacy Policy.",
+      "privacy": "We use these details only to reply to you. The form is delivered to our inbox by the FormSubmit service. Read the",
+      "privacyLink": "Privacy Policy",
       "submit": "Send message",
-      "subject": "New website enquiry (EN)",
-      "interestOptions": [
-        "Process automation",
-        "Database / data engineering",
-        "BI and dashboards",
-        "Cloud platform (Fabric / Azure)",
-        "Applied AI",
-        "Public sector",
-        "Partnership or subcontracting",
-        "Other"
-      ]
+      "subject": "New website enquiry (EN)"
     }
   },
   "thanks": {
@@ -699,7 +723,7 @@
       },
       {
         "heading": "What we collect",
-        "text": "Name, email, phone, organisation, location and the message sent through the contact form, used solely to respond to your request."
+        "text": "In the contact form, your name, company, email and the problem you describe. In the tool forms, also your phone number, if you give it, and a summary of the calculated result. We use these details only to respond to your request."
       },
       {
         "heading": "How data is sent",
@@ -711,7 +735,7 @@
       },
       {
         "heading": "Cookies, Meta Pixel and Google",
-        "text": "With your consent in the cookie notice, this site uses the Meta Pixel (Meta Platforms) and Google tags (Google Analytics and Google Ads) to measure visits and clicks on booking, WhatsApp and e-mail, and to show ads to past visitors. Without consent these scripts are not loaded. You can change your choice at any time through the Cookies link in the footer."
+        "text": "With your consent in the cookie notice, this site uses the Meta Pixel (Meta Platforms) and Google tags (Google Analytics and Google Ads) to measure visits and clicks on booking, WhatsApp and e-mail, and to show ads to past visitors. Without consent these scripts are not loaded. You can change your choice at any time through the Cookies link in the footer. If you decline, we delete this site’s measurement cookies and reload the page without those scripts."
       },
       {
         "heading": "Legal basis and retention",

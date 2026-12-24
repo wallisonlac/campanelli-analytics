@@ -399,3 +399,17 @@ p { margin: 0 0 1em; color: var(--gray-700); }
 .status--bad { background: #FDECEC; color: #A32020; }
 [hidden] { display: none !important; }
 @media (max-width: 1000px) and (min-width: 761px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Main offer scope */
+.offer-scope .checklist { margin-top: 14px; }
+.checklist--no li::before { background: #FDECEC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B4232C' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center/14px no-repeat; }
+.checklist--need li::before { background: var(--gray-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1D3A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h12M13 7l5 5-5 5'/%3E%3C/svg%3E") center/14px no-repeat; }
+@media (max-width: 1000px) { .offer-scope { grid-template-columns: 1fr; } }
+.form-note { margin: 0; font-size: .88rem; color: var(--gray-700); }
+.link-btn { font: inherit; color: var(--gray-500); background: none; border: 0; padding: 0; cursor: pointer; }
+.link-btn:hover { color: var(--teal-dark); }
+@media (max-width: 480px) { .btn { white-space: normal; text-align: center; } }
+/* The hidden anti-spam field inherited width:100% and made form pages scroll sideways. */
+.contact-form input.visually-hidden { position: absolute; left: 0; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
+.contact-form { position: relative; }
+.panel.fields, .panel { min-width: 0; max-width: 100%; }

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
+import OfferScope from "../components/OfferScope.astro";
 import CTABand from "../components/CTABand.astro";
 import { t, href, BOOKING, whatsappHref, SITE, routes, type Lang } from "../i18n";
 import { landings, type LandingKey } from "../i18n/landings";
@@ -61,7 +62,16 @@ const schema = [
     </div>
   </section>
 
-  <section class="section">
+  {page === "svcPowerBI" && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><h2>{c.home.offer.title}</h2><p>{c.home.offer.intro}</p></div>
+        <OfferScope lang={lang} />
+      </div>
+    </section>
+  )}
+
+  <section class:list={["section", { "section--alt": page === "svcPowerBI" }]}>
     <div class="container">
       <div class="section-head">
         <h2>{l.steps.title}</h2>
@@ -74,7 +84,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section class:list={["section", { "section--alt": page !== "svcPowerBI" }]}>
     <div class="container narrow">
       <h2>{c.ui.faq}</h2>
       <div class="faq">

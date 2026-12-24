@@ -1,0 +1,14 @@
+---
+// Main offer (Excel to Power BI): what is included, what is not, what we need from the client.
+import { t, type Lang } from "../i18n";
+export interface Props { lang: Lang; }
+const { cols } = t(Astro.props.lang).home.offer;
+---
+<div class="grid grid--3 offer-scope">
+  {cols.map((c, i) => (
+    <div class="model">
+      <h3>{c.title}</h3>
+      <ul class:list={["checklist", { "checklist--no": i === 1, "checklist--need": i === 2 }]}>{c.items.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  ))}
+</div>
