@@ -2,8 +2,8 @@
 // Lead form used at the end of each free tool. Posts to FormSubmit (same inbox as the contact form).
 // The tool's script fills the hidden "resultado" field with a summary of what the visitor calculated.
 import { SITE, EMAIL, href, type Lang } from "../i18n";
-export interface Props { lang: Lang; tool: string; title: string; text: string; button: string; id?: string; }
-const { lang, tool, title, text, button, id = "lead" } = Astro.props;
+export interface Props { lang: Lang; tool: string; title: string; text: string; button: string; id?: string; resultado?: string; }
+const { lang, tool, title, text, button, id = "lead", resultado = "" } = Astro.props;
 const L = lang === "pt"
   ? { name: "Nome", email: "E-mail", org: "Empresa ou órgão", phone: "WhatsApp (opcional)", consent: "Autorizo a Campanelli Analytics a me contatar sobre este resultado." }
   : { name: "Name", email: "Email", org: "Company or organisation", phone: "Phone (optional)", consent: "I agree that Campanelli Analytics may contact me about this result." };
@@ -17,7 +17,7 @@ const L = lang === "pt"
     <input type="hidden" name="_template" value="table" />
     <input type="hidden" name="_captcha" value="false" />
     <input type="hidden" name="ferramenta" value={tool} />
-    <input type="hidden" name="resultado" value="" data-lead-result />
+    <input type="hidden" name="resultado" value={resultado} data-lead-result />
     <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <div class="form-grid">
       <label>{L.name} *<input name="name" type="text" autocomplete="name" required /></label>
