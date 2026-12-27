@@ -51,6 +51,11 @@ const kpis = temDados ? [
   { l: "Gasto com tecnologia da informação", v: brl(i.tiPc, 2), n: "por habitante, na subfunção TI" },
 ] : [];
 
+// Resumo enviado com o pedido de demonstração (campo "resultado" do formulário).
+const leadResumo = temDados
+  ? `${m.nome} (${m.uf}), dados ${m.ano}, ${num(m.pop)} hab.: ` + kpis.map((k) => `${k.l}: ${k.v}`).join("; ") + ` · Página: ${path}`
+  : `${m.nome} (${m.uf}): sem dados fiscais publicados no SICONFI · Página: ${path}`;
+
 // Texto próprio de cada página (resumo em linguagem natural, gerado a partir dos números).
 const medUF = (k: "recPc" | "saudePc" | "educPc" | "autonomia" | "pessoal") => mediana(k, todos.filter((t) => t.uf === m.uf));
 const compara = (v: number | null, ref: number | null, alto = "acima", baixo = "abaixo") => v == null || ref == null ? "" : Math.abs(v - ref) / ref < 0.05 ? "em linha com" : v > ref ? alto + " da" : baixo + " da";
@@ -162,7 +167,7 @@ const comp = [
   <section class="section section--alt">
     <div class="container narrow">
       <ToolLeadForm lang="pt" tool={`Raio-X do Município: ${m.nome} (${m.uf})`} title={`Trabalha na prefeitura de ${m.nome}?`}
-        text="Montamos o painel completo da sua prefeitura no Power BI: saúde, educação, finanças e metas, atualizado sozinho com os seus sistemas e os dados públicos. Peça uma demonstração com os dados do seu município." button="Quero a demonstração" />
+        text="Montamos o painel completo da sua prefeitura no Power BI: saúde, educação, finanças e metas, atualizado sozinho com os seus sistemas e os dados públicos. Peça uma demonstração com os dados do seu município." button="Quero a demonstração" resultado={leadResumo} />
     </div>
   </section>
 </BaseLayout>
